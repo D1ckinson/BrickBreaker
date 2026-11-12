@@ -1,12 +1,24 @@
 using Assets.Game.Scripts.Configs;
+using Assets.Game.Scripts.Services;
+using Assets.Game.Scripts.StateMachineLogic.Base;
+using Assets.Game.Scripts.StateMachineLogic.GameStates;
 using UnityEngine;
 
-public class Bootstrap : MonoBehaviour
+namespace Assets.Game.Scripts.Core
 {
-    [SerializeField] private GameConfig _gameConfig;
-
-    private void Start()
+    public class Bootstrap : MonoBehaviour
     {
+        [SerializeField] private GameConfig _gameConfig;
+        [SerializeField] private UIConfig _uiConfig;
 
+        private void Start()
+        {
+            WindowProvider windowProvider = new(_uiConfig);
+            ISaveData saveData = null;
+
+            StateMachine gameStateMachine = new();
+            gameStateMachine.Add(new MenuState(gameStateMachine, windowProvider, saveData));
+            gameStateMachine.SetState<MenuState>();
+        }
     }
 }
