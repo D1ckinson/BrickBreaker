@@ -88,6 +88,7 @@ GameObject:
   - component: {fileID: 5132846718918252908}
   - component: {fileID: 4533171252347504065}
   - component: {fileID: 7009948206935346749}
+  - component: {fileID: 6945454421872576767}
   m_Layer: 5
   m_Name: Menu Button
   m_TagString: Untagged
@@ -218,6 +219,19 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &6945454421872576767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6263910600195206434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0e9d80cb4703014fb4c9842379a9cf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 5292866863581853487}
 --- !u!1001 &1768267206758759294
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b7b91b0f429fcb4595354ccd027dfbd, type: 3}
+  m_Name: Audio Config
+  m_EditorClassIdentifier: 
+  _sound:
+    _serializedList:
+    - Key: 1
+      Value: {fileID: 8300000, guid: 1514154e93aaba645bc01d0972e685e4, type: 3}
+  _ambient:
+    _serializedList:
+    - Key: 1
+      Value: {fileID: 8300000, guid: d2978ae021331654b84d803348167c0f, type: 3}
+    - Key: 2
+      Value: {fileID: 8300000, guid: 03cd743f5895ac8429a371da85b0b1d3, type: 3}
+    - Key: 3
+      Value: {fileID: 8300000, guid: 9cb94b18d5ea5b448806256e5d9c9db3, type: 3}
+  <SoundGroup>k__BackingField: {fileID: -1578810019939672583, guid: 90a00a316a29e164da933e5dd0cd97d7, type: 2}
+  <AmbientGroup>k__BackingField: {fileID: 5467244456950852089, guid: 90a00a316a29e164da933e5dd0cd97d7, type: 2}

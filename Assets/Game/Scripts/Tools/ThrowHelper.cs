@@ -15,6 +15,17 @@ namespace Assets.Game.Scripts.Tools
             return argument;
         }
 
+        public static T ThrowIfDefault<T>(this T argument)
+            where T : struct
+        {
+            if (argument.Equals(default))
+            {
+                throw new ArgumentException();
+            }
+
+            return argument;
+        }
+
         public static void ThrowIfTrue(this bool isTrue)
         {
             if (isTrue)

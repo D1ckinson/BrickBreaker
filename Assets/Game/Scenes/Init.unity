@@ -131,7 +131,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 977476652}
-  - component: {fileID: 977476653}
+  - component: {fileID: 977476654}
   m_Layer: 0
   m_Name: Bootstrap
   m_TagString: Untagged
@@ -154,7 +154,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &977476653
+--- !u!114 &977476654
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -163,11 +163,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 977476651}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b60ed39308101344a81c02fe6789ebb4, type: 3}
+  m_Script: {fileID: 11500000, guid: 5376b6078bb5a0d43a2e2c05dba6c2e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _gameConfig: {fileID: 11400000, guid: 3d5068377b48c2c468346b8d42e4f048, type: 2}
+  parentReference:
+    TypeName: 
+  autoRun: 1
+  autoInjectGameObjects: []
   _uiConfig: {fileID: 11400000, guid: 087e20e1e4aeb2f449d6e9862a296cac, type: 2}
+  _gameConfig: {fileID: 11400000, guid: 3d5068377b48c2c468346b8d42e4f048, type: 2}
+  _audioConfig: {fileID: 11400000, guid: 28281fb182caaab428ab3fc370cc0054, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

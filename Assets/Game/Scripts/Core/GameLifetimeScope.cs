@@ -1,0 +1,47 @@
+using Assets.Game.Scripts.Configs;
+using Assets.Game.Scripts.Core;
+using Assets.Game.Scripts.Extensions;
+using Assets.Game.Scripts.Factories;
+using Assets.Game.Scripts.Services;
+using Assets.Game.Scripts.StateMachineLogic.Base;
+using Assets.Game.Scripts.StateMachineLogic.GameStates;
+using Assets.Game.Scripts.UI.Presenters;
+using UnityEngine;
+using VContainer;
+using VContainer.Unity;
+
+public class GameLifetimeScope : LifetimeScope
+{
+    [SerializeField] private UIConfig _uiConfig;
+    [SerializeField] private GameConfig _gameConfig;
+    [SerializeField] private AudioConfig _audioConfig;
+
+    protected override void Awake()
+    {
+        this.DontDestroyOnLoad();
+        base.Awake();
+    }
+
+    protected override void Configure(IContainerBuilder builder)
+    {
+        builder.RegisterInstance(_uiConfig);
+        builder.RegisterInstance(_gameConfig);
+        builder.RegisterInstance(_audioConfig);
+
+        builder.Register<SceneLoader>(Lifetime.Singleton);
+        builder.Register<AudioPlayer>(Lifetime.Singleton);
+        builder.Register<WindowFactory>(Lifetime.Singleton);
+        builder.Register<WindowProvider>(Lifetime.Singleton);
+        builder.Register<TransitionRequest>(Lifetime.Singleton);
+        builder.Register<SaveData>(Lifetime.Singleton).As<ISaveData>();
+
+        builder.Register<MenuHUDPresenter>(Lifetime.Singleton);
+        builder.Register<MenuWindowPresenter>(Lifetime.Singleton);
+
+        builder.Register<MenuState>(Lifetime.Singleton);
+
+        builder.Register<StateMachine>(Lifetime.Singleton);
+
+        builder.RegisterEntryPoint<GameLauncher>();
+    }
+}

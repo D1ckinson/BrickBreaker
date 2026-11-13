@@ -1,9 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using Assets.Game.Scripts.Configs;
-using Assets.Game.Scripts.Extensions;
+using Assets.Game.Scripts.Factories;
 using Assets.Game.Scripts.Tools;
-using Assets.Game.Scripts.UI.Elements;
 using Assets.Game.Scripts.UI.Windows;
 
 namespace Assets.Game.Scripts.Services
@@ -11,13 +10,13 @@ namespace Assets.Game.Scripts.Services
     public class WindowProvider
     {
         private readonly UIConfig _uiConfig;
+        private readonly WindowFactory _windowFactory;
         private readonly Dictionary<Type, WindowData> _windows = new();
 
-        private GameCanvas _canvas;
-
-        public WindowProvider(UIConfig uiConfig)
+        public WindowProvider(UIConfig uiConfig, WindowFactory windowFactory)
         {
             _uiConfig = uiConfig.ThrowIfNull();
+            _windowFactory = windowFactory.ThrowIfNull();
 
             foreach (Window window in _uiConfig.Windows)
             {
@@ -32,20 +31,10 @@ namespace Assets.Game.Scripts.Services
 
             if (data.Instance == null)
             {
-                data.Instance = Create(data.Prefab);
+                data.Instance = _windowFactory.Create(data.Prefab);
             }
 
             return (T)data.Instance;
-        }
-
-        private Window Create(Window prefab)
-        {
-            if (_canvas == null)
-            {
-                _canvas = _uiConfig.Canvas.Instantiate();
-            }
-
-            return prefab.Instantiate(_canvas.GetParent(prefab.WindowLayer));
         }
 
         private class WindowData

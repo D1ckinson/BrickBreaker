@@ -13,30 +13,35 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
     public class MenuState : IState, IDisposable
     {
         private readonly SceneLoader _sceneLoader;
+        private readonly AudioPlayer _audioPlayer;
         private readonly WindowProvider _windowProvider;
-        private readonly MenuHUDPresenter _hudPresenter;
-        private readonly MenuWindowPresenter _menuPresenter;
+        private readonly MenuHUDPresenter _menuHUDPresenter;
         private readonly TransitionRequest _transitionRequest;
+        private readonly MenuWindowPresenter _menuWindowPresenter;
 
         public MenuState(
             SceneLoader sceneLoader,
+            AudioPlayer audioPlayer,
             WindowProvider windowProvider,
-            MenuHUDPresenter hudPresenter,
-            MenuWindowPresenter menuPresenter,
-            TransitionRequest transitionRequest)
+            MenuHUDPresenter menuHUDPresenter,
+            TransitionRequest transitionRequest,
+            MenuWindowPresenter menuWindowPresenter)
         {
             _sceneLoader = sceneLoader.ThrowIfNull();
+            _audioPlayer = audioPlayer.ThrowIfNull();
             _windowProvider = windowProvider.ThrowIfNull();
-            _hudPresenter = hudPresenter.ThrowIfNull();
-            _menuPresenter = menuPresenter.ThrowIfNull();
+            _menuHUDPresenter = menuHUDPresenter.ThrowIfNull();
             _transitionRequest = transitionRequest.ThrowIfNull();
+            _menuWindowPresenter = menuWindowPresenter.ThrowIfNull();
 
-            _menuPresenter.PlayButtonClicked += _transitionRequest.Request<MenuState>;
+            _menuWindowPresenter.PlayButtonClicked += _transitionRequest.Request<MenuState>;
         }
 
         public void Enter()
         {
             _sceneLoader.SceneLoaded += OnSceneLoaded;
+
+            _audioPlayer.Play(Ambient.Menu);
             _sceneLoader.Load(GameScene.Menu);
         }
 
@@ -44,8 +49,8 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         {
             _sceneLoader.SceneLoaded -= OnSceneLoaded;
 
-            _hudPresenter.StopView();
-            _menuPresenter.StopView();
+            _menuHUDPresenter.StopView();
+            _menuWindowPresenter.StopView();
         }
 
         public void Dispose()
@@ -57,9 +62,9 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         {
             _sceneLoader.SceneLoaded -= OnSceneLoaded;
 
-            _hudPresenter.View(_windowProvider.Get<MenuHUD>());
-            _menuPresenter.View(_windowProvider.Get<MenuWindow>());
-            _hudPresenter.HideBackButton();
+            _menuHUDPresenter.View(_windowProvider.Get<MenuHUD>());
+            _menuWindowPresenter.View(_windowProvider.Get<MenuWindow>());
+            _menuHUDPresenter.HideBackButton();
         }
     }
 }

@@ -737,6 +737,7 @@ GameObject:
   - component: {fileID: 3730189201076239452}
   - component: {fileID: 1784277312887051258}
   - component: {fileID: 2802506209744985936}
+  - component: {fileID: 3664416329133131145}
   m_Layer: 5
   m_Name: Back Button
   m_TagString: Untagged
@@ -845,6 +846,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3664416329133131145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3034864367686787316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0e9d80cb4703014fb4c9842379a9cf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 3730189201076239452}
 --- !u!1 &3353964210405615374
 GameObject:
   m_ObjectHideFlags: 0
@@ -857,6 +871,7 @@ GameObject:
   - component: {fileID: 1344837822072469075}
   - component: {fileID: 2462480283500940404}
   - component: {fileID: 4078314087915502944}
+  - component: {fileID: 1711714478090115791}
   m_Layer: 5
   m_Name: Settings Button
   m_TagString: Untagged
@@ -967,6 +982,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1711714478090115791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3353964210405615374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0e9d80cb4703014fb4c9842379a9cf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 1344837822072469075}
 --- !u!1 &3719009745469540014
 GameObject:
   m_ObjectHideFlags: 0
@@ -1175,6 +1203,7 @@ GameObject:
   - component: {fileID: 2194159636885988034}
   - component: {fileID: 8231346783560450308}
   - component: {fileID: 5052148218161409274}
+  - component: {fileID: 7622360444686676185}
   m_Layer: 5
   m_Name: Play Button
   m_TagString: Untagged
@@ -1285,6 +1314,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7622360444686676185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4802804726950237111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0e9d80cb4703014fb4c9842379a9cf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 2194159636885988034}
 --- !u!1 &5368576589282385259
 GameObject:
   m_ObjectHideFlags: 0

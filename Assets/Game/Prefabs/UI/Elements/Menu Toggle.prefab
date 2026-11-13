@@ -355,6 +355,7 @@ GameObject:
   - component: {fileID: 8987722325613690010}
   - component: {fileID: 4404178092357621839}
   - component: {fileID: 8790261402810610427}
+  - component: {fileID: 8244203619784297015}
   m_Layer: 5
   m_Name: Menu Toggle
   m_TagString: Untagged
@@ -468,6 +469,19 @@ MonoBehaviour:
   _offText: Off
   _toggle: {fileID: 8987722325613690010}
   _text: {fileID: 1649494920613437961}
+--- !u!114 &8244203619784297015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5562644126294026603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0bb6d2cc851bcc4483ca1517adb2550, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _toggle: {fileID: 8987722325613690010}
 --- !u!1001 &4933803488479918361
 PrefabInstance:
   m_ObjectHideFlags: 0
