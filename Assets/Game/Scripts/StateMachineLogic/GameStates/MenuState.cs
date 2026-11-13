@@ -14,21 +14,24 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
     {
         private readonly SceneLoader _sceneLoader;
         private readonly WindowProvider _windowProvider;
-        private readonly MenuWindowPresenter _presenter;
+        private readonly MenuHUDPresenter _hudPresenter;
+        private readonly MenuWindowPresenter _menuPresenter;
         private readonly TransitionRequest _transitionRequest;
 
         public MenuState(
             SceneLoader sceneLoader,
             WindowProvider windowProvider,
-            MenuWindowPresenter presenter,
+            MenuHUDPresenter hudPresenter,
+            MenuWindowPresenter menuPresenter,
             TransitionRequest transitionRequest)
         {
-            _transitionRequest = transitionRequest.ThrowIfNull();
             _sceneLoader = sceneLoader.ThrowIfNull();
             _windowProvider = windowProvider.ThrowIfNull();
-            _presenter = presenter.ThrowIfNull();
+            _hudPresenter = hudPresenter.ThrowIfNull();
+            _menuPresenter = menuPresenter.ThrowIfNull();
+            _transitionRequest = transitionRequest.ThrowIfNull();
 
-            _presenter.PlayButtonClicked += _transitionRequest.Request<MenuState>;
+            _menuPresenter.PlayButtonClicked += _transitionRequest.Request<MenuState>;
         }
 
         public void Enter()
@@ -40,7 +43,9 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         public void Exit()
         {
             _sceneLoader.SceneLoaded -= OnSceneLoaded;
-            _presenter.StopView();
+
+            _hudPresenter.StopView();
+            _menuPresenter.StopView();
         }
 
         public void Dispose()
@@ -51,7 +56,10 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         private void OnSceneLoaded()
         {
             _sceneLoader.SceneLoaded -= OnSceneLoaded;
-            _presenter.View(_windowProvider.Get<MenuWindow>());
+
+            _hudPresenter.View(_windowProvider.Get<MenuHUD>());
+            _menuPresenter.View(_windowProvider.Get<MenuWindow>());
+            _hudPresenter.HideBackButton();
         }
     }
 }

@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using Assets.Game.Scripts.Configs;
 using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Tools;
+using Assets.Game.Scripts.UI.Elements;
 using Assets.Game.Scripts.UI.Windows;
-using UnityEngine;
 
 namespace Assets.Game.Scripts.Services
 {
@@ -13,7 +13,7 @@ namespace Assets.Game.Scripts.Services
         private readonly UIConfig _uiConfig;
         private readonly Dictionary<Type, WindowData> _windows = new();
 
-        private Canvas _canvas;
+        private GameCanvas _canvas;
 
         public WindowProvider(UIConfig uiConfig)
         {
@@ -45,7 +45,7 @@ namespace Assets.Game.Scripts.Services
                 _canvas = _uiConfig.Canvas.Instantiate();
             }
 
-            return prefab.Instantiate(_canvas);
+            return prefab.Instantiate(_canvas.GetParent(prefab.WindowLayer));
         }
 
         private class WindowData

@@ -15,5 +15,15 @@ namespace Assets.Game.Scripts.Extensions
         {
             return Object.Instantiate(component, parent.transform);
         }
+
+        public static void Enable(this Component component)
+        {
+            component.gameObject.SetActive(true);
+        }
+
+        public static void Disable(this Component component)
+        {
+            component.gameObject.SetActive(false);
+        }
     }
 }

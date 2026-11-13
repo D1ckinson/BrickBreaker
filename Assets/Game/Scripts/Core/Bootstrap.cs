@@ -23,11 +23,18 @@ namespace Assets.Game.Scripts.Core
             SaveData saveData = new();
             SceneLoader sceneLoader = new();
             TransitionRequest transitionRequest = new();
-            MenuWindowPresenter presenter = new(saveData);
             WindowProvider windowProvider = new(_uiConfig);
 
+            MenuHUDPresenter hudPresenter = new(saveData);
+            MenuWindowPresenter menuPresenter = new(saveData);
+
             StateMachine gameStateMachine = new(transitionRequest);
-            gameStateMachine.Add(new MenuState(sceneLoader, windowProvider, presenter, transitionRequest));
+            gameStateMachine.Add(new MenuState(
+                sceneLoader,
+                windowProvider,
+                hudPresenter,
+                menuPresenter,
+                transitionRequest));
             gameStateMachine.SetState<MenuState>();
 
             _disposables.Add(gameStateMachine);

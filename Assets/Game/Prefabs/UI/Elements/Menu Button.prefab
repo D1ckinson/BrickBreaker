@@ -89,7 +89,7 @@ GameObject:
   - component: {fileID: 4533171252347504065}
   - component: {fileID: 7009948206935346749}
   m_Layer: 5
-  m_Name: Menu Tab Button
+  m_Name: Menu Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

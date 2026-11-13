@@ -1,0 +1,19 @@
+﻿using System.Collections.Generic;
+using Assets.Game.Scripts.Enums;
+using AYellowpaper.SerializedCollections;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Assets.Game.Scripts.UI.Windows
+{
+    public class MenuHUD : Window
+    {
+        [SerializeField] private SerializedDictionary<MenuTab, Button> _tabButtons;
+
+        [field: SerializeField] public Button BackButton { get; private set; }
+        [field: SerializeField] public TMP_Text MoneyValueText { get; private set; }
+
+        public IReadOnlyDictionary<MenuTab, Button> TabButtons => _tabButtons;
+    }
+}
