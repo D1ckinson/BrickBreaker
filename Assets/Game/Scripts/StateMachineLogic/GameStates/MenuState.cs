@@ -1,38 +1,57 @@
 ﻿using System;
-using Assets.Game.Scripts.Core;
+using Assets.Game.Scripts.Enums;
 using Assets.Game.Scripts.Services;
 using Assets.Game.Scripts.StateMachineLogic.Base;
 using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.UI.Presenters;
+using Assets.Game.Scripts.UI.Windows;
+using UnityEngine.Scripting;
 
 namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 {
-    public class MenuState : IState
+    [Preserve]
+    public class MenuState : IState, IDisposable
     {
-        private readonly StateMachine _stateMachine;
+        private readonly SceneLoader _sceneLoader;
         private readonly WindowProvider _windowProvider;
         private readonly MenuWindowPresenter _presenter;
+        private readonly TransitionRequest _transitionRequest;
 
         public MenuState(
-            StateMachine stateMachine,
+            SceneLoader sceneLoader,
             WindowProvider windowProvider,
-            ISaveData saveData)
+            MenuWindowPresenter presenter,
+            TransitionRequest transitionRequest)
         {
-            _stateMachine = stateMachine.ThrowIfNull();
+            _transitionRequest = transitionRequest.ThrowIfNull();
+            _sceneLoader = sceneLoader.ThrowIfNull();
             _windowProvider = windowProvider.ThrowIfNull();
-            saveData.ThrowIfNull();
+            _presenter = presenter.ThrowIfNull();
 
-            _presenter = new(saveData);
+            _presenter.PlayButtonClicked += _transitionRequest.Request<MenuState>;
         }
 
         public void Enter()
         {
-            throw new NotImplementedException();
+            _sceneLoader.SceneLoaded += OnSceneLoaded;
+            _sceneLoader.Load(GameScene.Menu);
         }
 
         public void Exit()
         {
-            throw new NotImplementedException();
+            _sceneLoader.SceneLoaded -= OnSceneLoaded;
+            _presenter.StopView();
+        }
+
+        public void Dispose()
+        {
+            _sceneLoader.SceneLoaded -= OnSceneLoaded;
+        }
+
+        private void OnSceneLoaded()
+        {
+            _sceneLoader.SceneLoaded -= OnSceneLoaded;
+            _presenter.View(_windowProvider.Get<MenuWindow>());
         }
     }
 }

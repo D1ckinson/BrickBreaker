@@ -1,8 +1,11 @@
-﻿namespace Assets.Game.Scripts.StateMachineLogic.Base
+﻿using System;
+
+namespace Assets.Game.Scripts.StateMachineLogic.Base
 {
     public interface IState
     {
-        public void Enter();
-        public void Exit();
+        void Enter();
+
+        void Exit();
     }
 }
