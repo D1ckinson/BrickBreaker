@@ -18,7 +18,7 @@ namespace Assets.Game.Scripts.Core
 
         private void Start()
         {
-            DontDestroyOnLoad(this);
+            DontDestroyOnLoad(gameObject);
 
             SaveData saveData = new();
             SceneLoader sceneLoader = new();
@@ -30,13 +30,15 @@ namespace Assets.Game.Scripts.Core
 
             StateMachine gameStateMachine = new(transitionRequest);
             gameStateMachine.Add(new MenuState(
-                sceneLoader,
-                windowProvider,
-                hudPresenter,
-                menuPresenter,
-                transitionRequest));
-            gameStateMachine.SetState<MenuState>();
+                    sceneLoader,
+                    windowProvider,
+                    hudPresenter,
+                    menuPresenter,
+                    transitionRequest))
+                .SetState<MenuState>();
 
+            _disposables.Add(sceneLoader);
+            _disposables.Add(menuPresenter);
             _disposables.Add(gameStateMachine);
         }
 
