@@ -14,16 +14,19 @@ namespace Assets.Game.Scripts.Core
         private readonly SettingApplier _settingApplier;
 
         private readonly MenuState _menuState;
+        private readonly LevelSelectionState _levelSelectionState;
 
         public GameLauncher(
             StateMachine stateMachine,
             SettingApplier settingApplier,
-            MenuState menuState)
+            MenuState menuState,
+            LevelSelectionState levelSelectionState)
         {
             _stateMachine = stateMachine.ThrowIfNull();
             _settingApplier = settingApplier.ThrowIfNull();
 
             _menuState = menuState.ThrowIfNull();
+            _levelSelectionState = levelSelectionState.ThrowIfNull();
         }
 
         public void Start()
@@ -32,6 +35,7 @@ namespace Assets.Game.Scripts.Core
 
             _stateMachine
                 .Add(_menuState)
+                .Add(_levelSelectionState)
                 .SetState<MenuState>();
         }
     }

@@ -1,0 +1,66 @@
+﻿using System;
+using Assets.Game.Scripts.Generated;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Scripting;
+
+namespace Assets.Game.Scripts.Services
+{
+    [Preserve]
+    public class InputReader : IDisposable
+    {
+        private readonly PlayerControls _inputs = new();
+
+        public event Action<Vector2> Dragging;
+        public event Action<Vector2> Hovering;
+
+        public void Enable()
+        {
+            _inputs.Enable();
+            Subscribe();
+        }
+
+        public void Disable()
+        {
+            _inputs.Disable();
+            Unsubscribe();
+        }
+
+        public void Dispose()
+        {
+            Unsubscribe();
+
+            _inputs?.Disable();
+            _inputs?.Dispose();
+
+            Dragging = null;
+            Hovering = null;
+        }
+
+        private void Subscribe()
+        {
+            _inputs.Actionmap.Drag.performed += OnDragPerformed;
+            _inputs.Actionmap.Hover.performed += OnHoverPerformed;
+        }
+
+        private void Unsubscribe()
+        {
+            _inputs.Actionmap.Drag.performed -= OnDragPerformed;
+            _inputs.Actionmap.Hover.performed -= OnHoverPerformed;
+        }
+
+        private void OnDragPerformed(InputAction.CallbackContext context)
+        {
+            Vector2 delta = context.ReadValue<Vector2>();
+
+            Dragging?.Invoke(delta);
+        }
+
+        private void OnHoverPerformed(InputAction.CallbackContext context)
+        {
+            Vector2 position = context.ReadValue<Vector2>();
+
+            Hovering?.Invoke(position);
+        }
+    }
+}

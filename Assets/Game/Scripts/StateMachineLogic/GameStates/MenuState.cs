@@ -33,13 +33,12 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _menuHUDPresenter = menuHUDPresenter.ThrowIfNull();
             _transitionRequest = transitionRequest.ThrowIfNull();
             _menuWindowPresenter = menuWindowPresenter.ThrowIfNull();
-
-            _menuWindowPresenter.PlayButtonClicked += _transitionRequest.Request<MenuState>;
         }
 
         public void Enter()
         {
             _sceneLoader.SceneLoaded += OnSceneLoaded;
+            _menuWindowPresenter.PlayButtonClicked += _transitionRequest.Request<LevelSelectionState>;
 
             _audioPlayer.Play(Ambient.Menu);
             _sceneLoader.Load(GameScene.Menu);
@@ -47,15 +46,16 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
         public void Exit()
         {
-            _sceneLoader.SceneLoaded -= OnSceneLoaded;
+            Unsubscribe();
 
             _menuHUDPresenter.StopView();
             _menuWindowPresenter.StopView();
+
         }
 
         public void Dispose()
         {
-            _sceneLoader.SceneLoaded -= OnSceneLoaded;
+            Unsubscribe();
         }
 
         private void OnSceneLoaded()
@@ -64,7 +64,14 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
             _menuHUDPresenter.View(_windowProvider.Get<MenuHUD>());
             _menuWindowPresenter.View(_windowProvider.Get<MenuWindow>());
+
             _menuHUDPresenter.HideBackButton();
+        }
+
+        private void Unsubscribe()
+        {
+            _sceneLoader.SceneLoaded -= OnSceneLoaded;
+            _menuWindowPresenter.PlayButtonClicked -= _transitionRequest.Request<LevelSelectionState>;
         }
     }
 }
