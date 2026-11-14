@@ -4,5 +4,8 @@
     {
         int MoneyCount { get; }
         int BricksSmashCount { get; }
+
+        bool IsSFXEnable { get; }
+        bool IsMusicEnable { get; }
     }
 }

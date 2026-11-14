@@ -1,18 +1,79 @@
-﻿using Assets.Game.Scripts.Core;
+﻿using System;
+using Assets.Game.Scripts.Core;
+using UnityEngine;
+using UnityEngine.Scripting;
+using VContainer.Unity;
 using YG;
 
 namespace Assets.Game.Scripts.Services
 {
-    public class SaveData : ISaveData
+    [Preserve]
+    public class SaveData : ISaveData, ITickable, IDisposable
     {
-        private readonly SavesYG _saves;
+        private const float SaveInterval = 2f;
+
+        private bool _isDirty;
+        private float _timeSinceSave;
 
         public SaveData()
         {
-            _saves = YG2.saves;
+            Saves = YG2.saves;
+            YG2.onPauseGame += OnGamePause;
         }
 
-        public int MoneyCount => _saves.MoneyCount;
-        public int BricksSmashCount => _saves.BricksSmashCount;
+        public SavesYG Saves { get; }
+
+        public int MoneyCount => Saves.MoneyCount;
+        public int BricksSmashCount => Saves.BricksSmashCount;
+
+        public bool IsSFXEnable => Saves.IsSFXEnable;
+        public bool IsMusicEnable => Saves.IsMusicEnable;
+
+        public void Tick()
+        {
+            if (_isDirty == false)
+            {
+                _timeSinceSave = 0f;
+
+                return;
+            }
+
+            _timeSinceSave += Time.unscaledDeltaTime;
+
+            if (_timeSinceSave >= SaveInterval)
+            {
+                Save();
+                _timeSinceSave = 0f;
+            }
+        }
+
+        public void MarkDirty()
+        {
+            _isDirty = true;
+        }
+
+        public void Dispose()
+        {
+            YG2.onPauseGame -= OnGamePause;
+        }
+
+        private void Save()
+        {
+            if (_isDirty == false)
+            {
+                return;
+            }
+
+            _isDirty = false;
+            YG2.SaveProgress();
+        }
+
+        private void OnGamePause(bool isPaused)
+        {
+            if (isPaused)
+            {
+                Save();
+            }
+        }
     }
 }

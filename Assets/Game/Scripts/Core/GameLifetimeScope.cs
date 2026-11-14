@@ -30,10 +30,15 @@ public class GameLifetimeScope : LifetimeScope
 
         builder.Register<SceneLoader>(Lifetime.Singleton);
         builder.Register<AudioPlayer>(Lifetime.Singleton);
+        builder.Register<SettingsSaver>(Lifetime.Singleton);
+        builder.Register<SettingApplier>(Lifetime.Singleton);
         builder.Register<WindowFactory>(Lifetime.Singleton);
         builder.Register<WindowProvider>(Lifetime.Singleton);
         builder.Register<TransitionRequest>(Lifetime.Singleton);
-        builder.Register<SaveData>(Lifetime.Singleton).As<ISaveData>();
+
+        builder.Register<SaveData>(Lifetime.Singleton)
+            .AsSelf()
+            .As<ISaveData>();
 
         builder.Register<MenuHUDPresenter>(Lifetime.Singleton);
         builder.Register<MenuWindowPresenter>(Lifetime.Singleton);

@@ -1,23 +1,28 @@
 ﻿using System;
 using Assets.Game.Scripts.Core;
 using Assets.Game.Scripts.Extensions;
+using Assets.Game.Scripts.Services;
 using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.UI.Windows;
 using DG.Tweening;
+using UnityEngine.Scripting;
 
 namespace Assets.Game.Scripts.UI.Presenters
 {
+    [Preserve]
     public class MenuWindowPresenter : IDisposable
     {
         private const float SizeChangeDuration = 0.5f;
 
+        private readonly SettingsSaver _settingsSaver;
         private readonly ISaveData _saveData;
 
         private Tween _maskTween;
         private MenuWindow _window;
 
-        public MenuWindowPresenter(ISaveData saveData)
+        public MenuWindowPresenter(SettingsSaver settingsSaver, ISaveData saveData)
         {
+            _settingsSaver = settingsSaver.ThrowIfNull();
             _saveData = saveData.ThrowIfNull();
         }
 
@@ -61,9 +66,22 @@ namespace Assets.Game.Scripts.UI.Presenters
 
         private void Subscribe()
         {
+            _window.SFXToggle.Subscribe(OnSFXToggleClick);
+            _window.MusicToggle.Subscribe(OnMusicToggleClick);
+
             _window.PlayButton.Subscribe(OnPlayButtonClick);
             _window.BackButton.Subscribe(OnBackButtonClick);
             _window.SettingsButton.Subscribe(OnSettingsButtonClick);
+        }
+
+        private void OnMusicToggleClick(bool isOn)
+        {
+            _settingsSaver.SaveMusic(isOn);
+        }
+
+        private void OnSFXToggleClick(bool isOn)
+        {
+            _settingsSaver.SaveSFX(isOn);
         }
 
         private void Unsubscribe()
@@ -72,6 +90,9 @@ namespace Assets.Game.Scripts.UI.Presenters
             {
                 return;
             }
+
+            _window.SFXToggle.Unsubscribe(OnSFXToggleClick);
+            _window.MusicToggle.Unsubscribe(OnMusicToggleClick);
 
             _window.PlayButton.Unsubscribe(OnPlayButtonClick);
             _window.BackButton.Unsubscribe(OnBackButtonClick);

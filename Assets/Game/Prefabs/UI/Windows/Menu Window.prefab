@@ -1049,6 +1049,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <WindowLayer>k__BackingField: 1
+  <SFXToggle>k__BackingField: {fileID: 867779691089066365}
+  <MusicToggle>k__BackingField: {fileID: 4775316070017103551}
   <PlayButton>k__BackingField: {fileID: 2194159636885988034}
   <BackButton>k__BackingField: {fileID: 3730189201076239452}
   <SettingsButton>k__BackingField: {fileID: 1344837822072469075}
@@ -1619,6 +1621,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3153028342402067341, guid: 007d32f4ffba56b4482be7b5eaf39d36, type: 3}
   m_PrefabInstance: {fileID: 4539515708166916645}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4775316070017103551 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8987722325613690010, guid: 007d32f4ffba56b4482be7b5eaf39d36, type: 3}
+  m_PrefabInstance: {fileID: 4539515708166916645}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &7561345306451858209
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1822,6 +1835,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 007d32f4ffba56b4482be7b5eaf39d36, type: 3}
+--- !u!114 &867779691089066365 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8987722325613690010, guid: 007d32f4ffba56b4482be7b5eaf39d36, type: 3}
+  m_PrefabInstance: {fileID: 8120048256381371879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &6589322935808913002 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3153028342402067341, guid: 007d32f4ffba56b4482be7b5eaf39d36, type: 3}

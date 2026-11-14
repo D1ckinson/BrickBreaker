@@ -1,4 +1,5 @@
-﻿using Assets.Game.Scripts.StateMachineLogic.Base;
+﻿using Assets.Game.Scripts.Services;
+using Assets.Game.Scripts.StateMachineLogic.Base;
 using Assets.Game.Scripts.StateMachineLogic.GameStates;
 using Assets.Game.Scripts.Tools;
 using UnityEngine.Scripting;
@@ -10,18 +11,25 @@ namespace Assets.Game.Scripts.Core
     public class GameLauncher : IStartable
     {
         private readonly StateMachine _stateMachine;
+        private readonly SettingApplier _settingApplier;
 
         private readonly MenuState _menuState;
 
-        public GameLauncher(StateMachine stateMachine, MenuState menuState)
+        public GameLauncher(
+            StateMachine stateMachine,
+            SettingApplier settingApplier,
+            MenuState menuState)
         {
             _stateMachine = stateMachine.ThrowIfNull();
+            _settingApplier = settingApplier.ThrowIfNull();
 
             _menuState = menuState.ThrowIfNull();
         }
 
         public void Start()
         {
+            _settingApplier.ApplyAll();
+
             _stateMachine
                 .Add(_menuState)
                 .SetState<MenuState>();

@@ -12,6 +12,7 @@ namespace Assets.Game.Scripts.Configs
         [SerializeField] private SerializedDictionary<Sound, AudioClip> _sound;
         [SerializeField] private SerializedDictionary<Ambient, AudioClip> _ambient;
 
+        [field: SerializeField] public AudioMixer AudioMixer { get; private set; }
         [field: SerializeField] public AudioMixerGroup SoundGroup { get; private set; }
         [field: SerializeField] public AudioMixerGroup AmbientGroup { get; private set; }
 

@@ -24,5 +24,6 @@ MonoBehaviour:
       Value: {fileID: 8300000, guid: 03cd743f5895ac8429a371da85b0b1d3, type: 3}
     - Key: 3
       Value: {fileID: 8300000, guid: 9cb94b18d5ea5b448806256e5d9c9db3, type: 3}
+  <AudioMixer>k__BackingField: {fileID: 24100000, guid: 90a00a316a29e164da933e5dd0cd97d7, type: 2}
   <SoundGroup>k__BackingField: {fileID: -1578810019939672583, guid: 90a00a316a29e164da933e5dd0cd97d7, type: 2}
   <AmbientGroup>k__BackingField: {fileID: 5467244456950852089, guid: 90a00a316a29e164da933e5dd0cd97d7, type: 2}

@@ -12,3 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 329709d9dc1d6144f9db203747ef3b27, type: 3}
   m_Name: Game Config
   m_EditorClassIdentifier: 
+  <SettingApplierSettings>k__BackingField:
+    <EnableSoundValue>k__BackingField: 0
+    <DisableSoundValue>k__BackingField: -80
