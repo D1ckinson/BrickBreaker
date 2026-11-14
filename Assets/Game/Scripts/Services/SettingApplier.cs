@@ -3,9 +3,11 @@ using Assets.Game.Scripts.Core;
 using Assets.Game.Scripts.Settings;
 using Assets.Game.Scripts.Tools;
 using UnityEngine.Audio;
+using UnityEngine.Scripting;
 
 namespace Assets.Game.Scripts.Services
 {
+    [Preserve]
     public class SettingApplier
     {
         private readonly AudioMixer _audioMixer;

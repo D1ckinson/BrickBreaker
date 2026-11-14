@@ -4,9 +4,11 @@ using Assets.Game.Scripts.Configs;
 using Assets.Game.Scripts.Factories;
 using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.UI.Windows;
+using UnityEngine.Scripting;
 
 namespace Assets.Game.Scripts.Services
 {
+    [Preserve]
     public class WindowProvider
     {
         private readonly UIConfig _uiConfig;

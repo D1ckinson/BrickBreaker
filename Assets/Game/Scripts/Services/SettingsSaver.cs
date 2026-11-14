@@ -1,7 +1,9 @@
 ﻿using Assets.Game.Scripts.Tools;
+using UnityEngine.Scripting;
 
 namespace Assets.Game.Scripts.Services
 {
+    [Preserve]
     public class SettingsSaver
     {
         private readonly SaveData _saveData;
