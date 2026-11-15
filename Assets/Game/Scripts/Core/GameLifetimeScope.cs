@@ -35,7 +35,9 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<WindowFactory>(Lifetime.Singleton);
         builder.Register<SettingApplier>(Lifetime.Singleton);
         builder.Register<WindowProvider>(Lifetime.Singleton);
+        builder.Register<SaveInitializer>(Lifetime.Singleton);
         builder.Register<TransitionRequest>(Lifetime.Singleton);
+        builder.Register<LevelsGraphViewBuilder>(Lifetime.Singleton);
 
         builder.Register<SaveData>(Lifetime.Singleton)
             .AsSelf()

@@ -7,5 +7,7 @@
 
         bool IsSFXEnable { get; }
         bool IsMusicEnable { get; }
+
+        IReadOnlyLevelData[] LevelData { get; }
     }
 }

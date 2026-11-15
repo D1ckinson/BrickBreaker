@@ -1,4 +1,6 @@
-﻿using Assets.Game.Scripts.Settings;
+﻿using Assets.Game.Scripts.Core;
+using Assets.Game.Scripts.Services;
+using Assets.Game.Scripts.Settings;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Configs
@@ -7,6 +9,12 @@ namespace Assets.Game.Scripts.Configs
     public class GameConfig : ScriptableObject
     {
         [field: SerializeField]
+        public LevelsGraph LevelsGraph { get; private set; }
+
+        [field: SerializeField]
         public SettingApplierSettings SettingApplierSettings { get; private set; }
+
+        [field: SerializeField]
+        public LevelsGraphViewBuilderSettings LevelsGraphViewBuilderSettings { get; private set; }
     }
 }

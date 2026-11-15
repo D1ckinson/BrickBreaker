@@ -17,19 +17,22 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         private readonly WindowProvider _windowProvider;
         private readonly MenuHUDPresenter _menuHUDPresenter;
         private readonly TransitionRequest _transitionRequest;
+        private readonly LevelsGraphViewBuilder _levelsGraphViewBuilder;
 
         public LevelSelectionState(
             SceneLoader sceneLoader,
             AudioPlayer audioPlayer,
             WindowProvider windowProvider,
             MenuHUDPresenter menuHUDPresenter,
-            TransitionRequest transitionRequest)
+            TransitionRequest transitionRequest,
+            LevelsGraphViewBuilder levelsGraphViewBuilder)
         {
             _sceneLoader = sceneLoader.ThrowIfNull();
             _audioPlayer = audioPlayer.ThrowIfNull();
             _windowProvider = windowProvider.ThrowIfNull();
             _menuHUDPresenter = menuHUDPresenter.ThrowIfNull();
             _transitionRequest = transitionRequest.ThrowIfNull();
+            _levelsGraphViewBuilder = levelsGraphViewBuilder.ThrowIfNull();
         }
 
         public void Enter()
@@ -57,6 +60,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
             _menuHUDPresenter.View(_windowProvider.Get<MenuHUD>());
             _menuHUDPresenter.ShowBackButton();
+            _levelsGraphViewBuilder.Build(new UnityEngine.GameObject().transform);
         }
 
         private void Unsubscribe()

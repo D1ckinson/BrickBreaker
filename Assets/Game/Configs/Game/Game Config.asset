@@ -12,6 +12,59 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 329709d9dc1d6144f9db203747ef3b27, type: 3}
   m_Name: Game Config
   m_EditorClassIdentifier: 
+  <LevelsGraph>k__BackingField:
+    _nodes:
+    - _levelConfigs:
+      - {fileID: 11400000, guid: 9b5448813f8168c4bbcf3772da8d2bcc, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: 650e003601c16984f8cfe0589883752c, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: 43d81fcea4d719142a623718df010bcb, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: 9ab41d3012350bc42ba243e9a739e320, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: 69cd493914b84e849b4c451a2fff93c3, type: 2}
+      - {fileID: 11400000, guid: f83f700a27499dc4cbfadb74f0c3e866, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: 6c3e7a63a181aa048abcd59d0eac0136, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: 7e2b73bd28bbe724db508070b9466bdd, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: 2af35834a0816da499a5effa1d7f2a7a, type: 2}
+      - {fileID: 11400000, guid: e999bdceddde8d846b10e669deb97511, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: 2324c0831c7b1cc48a62d2c60cffef25, type: 2}
+      - {fileID: 11400000, guid: 11c0dfeb96e83044d9cab6a59952c91d, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: 7fbe6bc8cc93e864d8a49c5cbe2ddc45, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: 5473b3eddac1c4e46bc9505b911b9ab5, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: 77669e12783fbec429e4d70db09dd2bf, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: 94f739f1672aede479b3706f319461af, type: 2}
+      - {fileID: 11400000, guid: 3d3f2f78214139a4bb1c0102daa30237, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: ea616b95eb78d304683660efd7f44ff2, type: 2}
+      - {fileID: 11400000, guid: b0b11084148e77e44b631b309036a445, type: 2}
+      - {fileID: 11400000, guid: 6bdf4442a39575f4195c6454b1335604, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: c2caabe778b77624fba60d8cf3646edc, type: 2}
+      - {fileID: 11400000, guid: 6be76401c7b093241ac893e297dd7cc1, type: 2}
+      - {fileID: 11400000, guid: f6c3e4d5fb6d9014f9fb916a7dc4e0fc, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: 72e010d107181fc47838b5baad68283f, type: 2}
+      - {fileID: 11400000, guid: d9611240b12658c4e8f49415b945ea95, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: 406718b2f3104a0418f75ec05807c772, type: 2}
+    - _levelConfigs:
+      - {fileID: 11400000, guid: 24c820ec684dad04092bec5b87447741, type: 2}
   <SettingApplierSettings>k__BackingField:
     <EnableSoundValue>k__BackingField: 0
     <DisableSoundValue>k__BackingField: -80
+  <LevelsGraphViewBuilderSettings>k__BackingField:
+    <NodeOffset>k__BackingField: {x: 0, y: 0}
+    <ViewPrefab>k__BackingField: {fileID: 293096661149469099, guid: 18d2d7e958193b54e89424a1e0797856, type: 3}
+    <DefaultLineColor>k__BackingField: {r: 0, g: 1, b: 1, a: 1}
+    <CompletedLineColor>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
+    <LineOffset>k__BackingField: 0

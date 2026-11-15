@@ -12,6 +12,7 @@ namespace Assets.Game.Scripts.Core
     {
         private readonly StateMachine _stateMachine;
         private readonly SettingApplier _settingApplier;
+        private readonly SaveInitializer _saveInitializer;
 
         private readonly MenuState _menuState;
         private readonly LevelSelectionState _levelSelectionState;
@@ -19,11 +20,13 @@ namespace Assets.Game.Scripts.Core
         public GameLauncher(
             StateMachine stateMachine,
             SettingApplier settingApplier,
+            SaveInitializer saveInitializer,
             MenuState menuState,
             LevelSelectionState levelSelectionState)
         {
             _stateMachine = stateMachine.ThrowIfNull();
             _settingApplier = settingApplier.ThrowIfNull();
+            _saveInitializer = saveInitializer.ThrowIfNull();
 
             _menuState = menuState.ThrowIfNull();
             _levelSelectionState = levelSelectionState.ThrowIfNull();
@@ -32,6 +35,7 @@ namespace Assets.Game.Scripts.Core
         public void Start()
         {
             _settingApplier.ApplyAll();
+            _saveInitializer.Initialize();
 
             _stateMachine
                 .Add(_menuState)

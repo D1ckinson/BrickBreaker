@@ -29,6 +29,8 @@ namespace Assets.Game.Scripts.Services
         public bool IsSFXEnable => Saves.IsSFXEnable;
         public bool IsMusicEnable => Saves.IsMusicEnable;
 
+        public IReadOnlyLevelData[] LevelData => Saves.LevelData;
+
         public void Tick()
         {
             if (_isDirty == false)
@@ -43,7 +45,6 @@ namespace Assets.Game.Scripts.Services
             if (_timeSinceSave >= SaveInterval)
             {
                 Save();
-                _timeSinceSave = 0f;
             }
         }
 
@@ -59,12 +60,14 @@ namespace Assets.Game.Scripts.Services
 
         private void Save()
         {
-            if (_isDirty == false)
+            if (_isDirty == false || YG2.isSDKEnabled == false)
             {
                 return;
             }
 
             _isDirty = false;
+            _timeSinceSave = 0f;
+
             YG2.SaveProgress();
         }
 

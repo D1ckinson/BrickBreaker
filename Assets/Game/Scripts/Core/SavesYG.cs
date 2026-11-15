@@ -1,4 +1,6 @@
-﻿namespace YG
+﻿using Assets.Game.Scripts.Core;
+
+namespace YG
 {
     public partial class SavesYG
     {
@@ -7,5 +9,8 @@
 
         public bool IsSFXEnable = true;
         public bool IsMusicEnable = true;
+        public bool IsFirstLaunch = true;
+
+        public LevelData[] LevelData;
     }
 }
