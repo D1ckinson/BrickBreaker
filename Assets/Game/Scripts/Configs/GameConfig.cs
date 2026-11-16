@@ -10,18 +10,27 @@ namespace Assets.Game.Scripts.Configs
         [field: SerializeField]
         public LevelsGraph LevelsGraph { get; private set; }
 
+        [field: Space]
         [field: SerializeField]
         public NodePainterSettings NodePainterSettings { get; private set; }
 
+        [field: Space]
+        [field: SerializeField]
+        public CameraFactorySettings CameraFactorySettings { get; private set; }
+
+        [field: Space]
         [field: SerializeField]
         public SettingApplierSettings SettingApplierSettings { get; private set; }
 
+        [field: Space]
         [field: SerializeField]
         public CameraAnimatorSettings CameraAnimatorSettings { get; private set; }
 
+        [field: Space]
         [field: SerializeField]
         public CameraControllerSettings CameraControllerSettings { get; private set; }
 
+        [field: Space]
         [field: SerializeField]
         public LevelsGraphViewBuilderSettings LevelsGraphViewBuilderSettings { get; private set; }
     }

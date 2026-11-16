@@ -62,6 +62,9 @@ MonoBehaviour:
   <NodePainterSettings>k__BackingField:
     <CompleteColor>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
     <NotCompleteColor>k__BackingField: {r: 0, g: 0.505898, b: 1, a: 1}
+  <CameraFactorySettings>k__BackingField:
+    <CameraPrefab>k__BackingField: {fileID: 1339883269367539990, guid: 07170e62488981f4fb8e2274099b356f, type: 3}
+    <FOV>k__BackingField: 60
   <SettingApplierSettings>k__BackingField:
     <EnableSoundValue>k__BackingField: 0
     <DisableSoundValue>k__BackingField: -80

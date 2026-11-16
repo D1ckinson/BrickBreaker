@@ -8,7 +8,7 @@ using VContainer.Unity;
 namespace Assets.Game.Scripts.Core
 {
     [Preserve]
-    public class GameLauncher : IStartable
+    public class Bootstrap : IStartable
     {
         private readonly StateMachine _stateMachine;
         private readonly SettingApplier _settingApplier;
@@ -17,7 +17,7 @@ namespace Assets.Game.Scripts.Core
         private readonly MenuState _menuState;
         private readonly LevelSelectionState _levelSelectionState;
 
-        public GameLauncher(
+        public Bootstrap(
             StateMachine stateMachine,
             SettingApplier settingApplier,
             SaveInitializer saveInitializer,

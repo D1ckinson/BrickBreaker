@@ -1,6 +1,7 @@
 ﻿using System;
 using Assets.Game.Scripts.Core;
 using Assets.Game.Scripts.Enums;
+using Assets.Game.Scripts.Factories;
 using Assets.Game.Scripts.Services;
 using Assets.Game.Scripts.StateMachineLogic.Base;
 using Assets.Game.Scripts.Tools;
@@ -15,31 +16,34 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
     {
         private readonly SceneLoader _sceneLoader;
         private readonly AudioPlayer _audioPlayer;
+        private readonly InputReader _inputReader;
+        private readonly CameraFactory _cameraFactory;
         private readonly WindowProvider _windowProvider;
         private readonly MenuHUDPresenter _menuHUDPresenter;
-        private readonly CameraController _cameraController;//
+        private readonly CameraController _cameraController;
         private readonly TransitionRequest _transitionRequest;
         private readonly LevelsGraphViewBuilder _levelsGraphViewBuilder;
-        private readonly InputReader _inputReader;//
 
         public LevelSelectionState(
             SceneLoader sceneLoader,
             AudioPlayer audioPlayer,
+            InputReader inputReader,
+            CameraFactory cameraFactory,
             WindowProvider windowProvider,
             MenuHUDPresenter menuHUDPresenter,
-            CameraController cameraController,//
-            InputReader inputReader,//
+            CameraController cameraController,
             TransitionRequest transitionRequest,
             LevelsGraphViewBuilder levelsGraphViewBuilder)
         {
             _sceneLoader = sceneLoader.ThrowIfNull();
             _audioPlayer = audioPlayer.ThrowIfNull();
+            _inputReader = inputReader.ThrowIfNull();
+            _cameraFactory = cameraFactory.ThrowIfNull();
             _windowProvider = windowProvider.ThrowIfNull();
             _menuHUDPresenter = menuHUDPresenter.ThrowIfNull();
-            _cameraController = cameraController.ThrowIfNull();//
+            _cameraController = cameraController.ThrowIfNull();
             _transitionRequest = transitionRequest.ThrowIfNull();
             _levelsGraphViewBuilder = levelsGraphViewBuilder.ThrowIfNull();
-            _inputReader = inputReader;//
         }
 
         public void Enter()
@@ -70,11 +74,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
             _levelsGraphViewBuilder.Build();
 
-            var a = new UnityEngine.GameObject().AddComponent<Unity.Cinemachine.CinemachineCamera>();
-            var b = a.Lens;
-            b.FieldOfView = 60f;
-            a.Lens = b;
-            _cameraController.SetCamera(a);
+            _cameraController.SetCamera(_cameraFactory.Create());
             _inputReader.Enable();
         }
 

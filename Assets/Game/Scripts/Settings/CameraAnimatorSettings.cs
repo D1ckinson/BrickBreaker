@@ -13,9 +13,11 @@ namespace Assets.Game.Scripts.Settings
 
         [field: SerializeField] public Ease Ease { get; private set; } = Ease.InOutSine;
 
+        [field: Space]
         [field: SerializeField] public Vector3 StartOffset { get; private set; }
         [field: SerializeField] public Vector3 StartRotation { get; private set; }
 
+        [field: Space]
         [field: SerializeField] public Vector3 EndOffset { get; private set; }
         [field: SerializeField] public Vector3 EndRotation { get; private set; }
     }

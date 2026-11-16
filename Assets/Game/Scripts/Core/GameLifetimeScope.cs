@@ -1,6 +1,5 @@
 using Assets.Game.Scripts.Configs;
 using Assets.Game.Scripts.Core;
-using Assets.Game.Scripts.Data;
 using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Factories;
 using Assets.Game.Scripts.Services;
@@ -32,6 +31,7 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<SceneLoader>(Lifetime.Singleton);
         builder.Register<AudioPlayer>(Lifetime.Singleton);
         builder.Register<NodePainter>(Lifetime.Singleton);
+        builder.Register<CameraFactory>(Lifetime.Singleton);
         builder.Register<SettingsSaver>(Lifetime.Singleton);
         builder.Register<WindowFactory>(Lifetime.Singleton);
         builder.Register<SettingApplier>(Lifetime.Singleton);
@@ -56,6 +56,6 @@ public class GameLifetimeScope : LifetimeScope
 
         builder.Register<StateMachine>(Lifetime.Singleton);
 
-        builder.RegisterEntryPoint<GameLauncher>();
+        builder.RegisterEntryPoint<Bootstrap>();
     }
 }

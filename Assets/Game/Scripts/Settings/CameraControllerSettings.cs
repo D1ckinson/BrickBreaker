@@ -18,6 +18,7 @@ namespace Assets.Game.Scripts.Settings
         [field: SerializeField]
         public float StopSpeedSquared { get; internal set; } = 1e-6f;
 
+        [field: Space]
         [field: SerializeField] public Vector2 BoundsX { get; private set; } = new(-10f, 10f);
         [field: SerializeField] public Vector2 BoundsZ { get; private set; } = new(-10f, 10f);
     }
