@@ -12,6 +12,9 @@ namespace Assets.Game.Scripts.Configs
         public LevelsGraph LevelsGraph { get; private set; }
 
         [field: SerializeField]
+        public NodePainterSettings NodePainterSettings { get; private set; }
+
+        [field: SerializeField]
         public SettingApplierSettings SettingApplierSettings { get; private set; }
 
         [field: SerializeField]

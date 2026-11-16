@@ -31,6 +31,7 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<SceneLoader>(Lifetime.Singleton);
         builder.Register<AudioPlayer>(Lifetime.Singleton);
         builder.Register<InputReader>(Lifetime.Singleton);
+        builder.Register<NodePainter>(Lifetime.Singleton);
         builder.Register<SettingsSaver>(Lifetime.Singleton);
         builder.Register<WindowFactory>(Lifetime.Singleton);
         builder.Register<SettingApplier>(Lifetime.Singleton);

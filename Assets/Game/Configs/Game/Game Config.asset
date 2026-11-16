@@ -59,12 +59,14 @@ MonoBehaviour:
       - {fileID: 11400000, guid: 406718b2f3104a0418f75ec05807c772, type: 2}
     - _levelConfigs:
       - {fileID: 11400000, guid: 24c820ec684dad04092bec5b87447741, type: 2}
+  <NodePainterSettings>k__BackingField:
+    <CompleteColor>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
+    <NotCompleteColor>k__BackingField: {r: 0, g: 0.505898, b: 1, a: 1}
   <SettingApplierSettings>k__BackingField:
     <EnableSoundValue>k__BackingField: 0
     <DisableSoundValue>k__BackingField: -80
   <LevelsGraphViewBuilderSettings>k__BackingField:
-    <NodeOffset>k__BackingField: {x: 0, y: 0}
-    <ViewPrefab>k__BackingField: {fileID: 293096661149469099, guid: 18d2d7e958193b54e89424a1e0797856, type: 3}
-    <DefaultLineColor>k__BackingField: {r: 0, g: 1, b: 1, a: 1}
-    <CompletedLineColor>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
-    <LineOffset>k__BackingField: 0
+    <NodeOffset>k__BackingField: {x: 10, y: 6}
+    <NodeViewPrefab>k__BackingField: {fileID: 293096661149469099, guid: 18d2d7e958193b54e89424a1e0797856, type: 3}
+    <LinePrefab>k__BackingField: {fileID: 2358905161430111053, guid: 6714f874278522544a110294b3102f40, type: 3}
+    <LineOffset>k__BackingField: 1

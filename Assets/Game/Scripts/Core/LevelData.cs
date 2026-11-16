@@ -8,15 +8,7 @@ namespace Assets.Game.Scripts.Core
         public bool IsOpen;
         public bool IsCompleted;
 
-        public int Number;
-        public char Suffix;
-        public string Prefix;
-
         bool IReadOnlyLevelData.IsOpen => IsOpen;
         bool IReadOnlyLevelData.IsCompleted => IsCompleted;
-
-        int IReadOnlyLevelData.Number => Number;
-        char IReadOnlyLevelData.Suffix => Suffix;
-        string IReadOnlyLevelData.Prefix => Prefix;
     }
 }

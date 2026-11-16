@@ -1,42 +1,63 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using Assets.Game.Scripts.Tools;
+using UnityEngine;
 
 namespace Assets.Game.Scripts.Services
 {
     public class NodeView : MonoBehaviour
     {
-        [SerializeField] private Renderer[] _materials;
-        [SerializeField] private LineRenderer _linePrefab; // Префаб линии
+        private readonly List<NeighborData> _nextNodes = new();
+        private readonly List<NeighborData> _previousNodes = new();
 
-        [field: SerializeField] public Transform TopBlock { get; private set; }
-        [field: SerializeField] public Transform BottomBlock { get; private set; }
+        [SerializeField] private MeshRenderer[] _meshRenderers;
+        [SerializeField] private SpriteRenderer[] _spriteRenderers;
 
-        public void SetCompletedState(bool isCompleted)
+        [field: SerializeField] public Transform TopCube { get; private set; }
+        [field: SerializeField] public Transform BottomCube { get; private set; }
+
+        public int LevelIndex { get; private set; }
+        public string Name { get; private set; } = string.Empty;
+
+        public IReadOnlyList<MeshRenderer> MeshRenderers => _meshRenderers;
+        public IReadOnlyList<SpriteRenderer> SpriteRenderers => _spriteRenderers;
+
+        public IReadOnlyList<NeighborData> NextNodes => _nextNodes;
+        public IReadOnlyList<NeighborData> PreviousNodes => _previousNodes;
+
+        public void SetData(string name, int levelIndex)
         {
-            // Тут логика перекраски кубика (например, смена материала)
-            // _materials[0] = isCompleted ? completedMat : defaultMat;
+            name.ThrowIfNull();
+            levelIndex.ThrowIfNegative();
+
+            if (string.IsNullOrEmpty(Name) == false)
+            {
+                return;
+            }
+
+            Name = name;
+            LevelIndex = levelIndex;
         }
 
-        public NodeView AddNeighbor(NodeView neighbor, Color color, float lineOffset)
+        public void AddNextNode(NodeView nodeView, LineRenderer line)
         {
-            if (_linePrefab == null) return this;
+            _nextNodes.Add(new(nodeView, line));
+        }
 
-            LineRenderer line = Instantiate(_linePrefab, transform.parent);
-            line.positionCount = 2;
+        public void AddPreviousNode(NodeView previousNode, LineRenderer line)
+        {
+            _previousNodes.Add(new(previousNode, line));
+        }
 
-            // Берем позиции из нижней точки текущего и верхней точки соседа
-            // + lineOffset для отступа (чтобы линия не входила в куб)
-            Vector3 startPos = BottomBlock.position;
-            Vector3 endPos = neighbor.TopBlock.position;
+        public readonly struct NeighborData
+        {
+            public readonly NodeView NodeView;
+            public readonly LineRenderer Line;
 
-            // Применяем отступ (lineOffset)
-            Vector3 direction = (endPos - startPos).normalized;
-            line.SetPosition(0, startPos + direction * lineOffset);
-            line.SetPosition(1, endPos - direction * lineOffset);
-
-            line.startColor = color;
-            line.endColor = color;
-
-            return this;
+            public NeighborData(NodeView nodeView, LineRenderer line)
+            {
+                NodeView = nodeView.ThrowIfNull();
+                Line = line.ThrowIfNull();
+            }
         }
     }
 }

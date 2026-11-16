@@ -60,7 +60,8 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
             _menuHUDPresenter.View(_windowProvider.Get<MenuHUD>());
             _menuHUDPresenter.ShowBackButton();
-            _levelsGraphViewBuilder.Build(new UnityEngine.GameObject().transform);
+
+            _levelsGraphViewBuilder.Build();
         }
 
         private void Unsubscribe()

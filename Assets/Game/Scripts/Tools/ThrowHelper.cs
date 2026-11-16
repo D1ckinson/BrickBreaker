@@ -33,5 +33,15 @@ namespace Assets.Game.Scripts.Tools
                 throw new ArgumentException();
             }
         }
+
+        public static int ThrowIfNegative(this int value)
+        {
+            if (value < 0)
+            {
+                throw new ArgumentOutOfRangeException();
+            }
+
+            return value;
+        }
     }
 }

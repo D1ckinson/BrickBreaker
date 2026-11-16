@@ -298,14 +298,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7b4b2e730301ce4aac3a092bb6912f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _materials:
-  - {fileID: 7718126570360056998}
-  - {fileID: 3472499059763284365}
+  _meshRenderers:
   - {fileID: 6196590705824967575}
   - {fileID: 9138984752949624313}
-  _linePrefab: {fileID: 2358905161430111053, guid: 6714f874278522544a110294b3102f40, type: 3}
-  <TopBlock>k__BackingField: {fileID: 6576391876318441109}
-  <BottomBlock>k__BackingField: {fileID: 3498735851221542829}
+  _spriteRenderers:
+  - {fileID: 7718126570360056998}
+  - {fileID: 3472499059763284365}
+  <TopCube>k__BackingField: {fileID: 6576391876318441109}
+  <BottomCube>k__BackingField: {fileID: 3498735851221542829}
 --- !u!1 &6895733835684207726
 GameObject:
   m_ObjectHideFlags: 0
@@ -396,7 +396,7 @@ Transform:
   m_GameObject: {fileID: 7705068527181435277}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.01, z: 0}
   m_LocalScale: {x: 0.45, y: 0.45, z: 0.45}
   m_ConstrainProportionsScale: 1
   m_Children: []

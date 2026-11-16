@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b027ba4899f8fc4fa03441654d4f7c3, type: 3}
   m_Name: Level 1
   m_EditorClassIdentifier: 
+  <IsOpen>k__BackingField: 1
   <Prefix>k__BackingField: 'training '

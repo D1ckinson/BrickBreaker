@@ -4,9 +4,5 @@
     {
         bool IsOpen { get; }
         bool IsCompleted { get; }
-
-        int Number { get; }
-        char Suffix { get; }
-        string Prefix { get; }
     }
 }

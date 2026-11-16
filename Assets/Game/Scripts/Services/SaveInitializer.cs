@@ -38,14 +38,10 @@ namespace Assets.Game.Scripts.Services
 
                 for (int j = 0; j < configsCount; j++)
                 {
-                    char suffix = (char)('a' + j);
-
                     LevelConfig levelConfig = node.LevelConfigs[j];
                     LevelData data = new()
                     {
-                        Number = i + 1,
-                        Prefix = levelConfig.Prefix,
-                        Suffix = configsCount > 1 ? suffix : ' ',
+                        IsOpen = levelConfig.IsOpen,
                     };
 
                     levelData.Add(data);
