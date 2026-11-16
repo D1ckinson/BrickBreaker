@@ -1,9 +1,11 @@
 ﻿using System;
+using System.Threading;
 using Assets.Game.Scripts.Configs;
 using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Services;
 using Assets.Game.Scripts.Settings;
 using Assets.Game.Scripts.Tools;
+using Cysharp.Threading.Tasks;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Scripting;
@@ -14,25 +16,58 @@ namespace Assets.Game.Scripts.Core
     [Preserve]
     public class CameraController : ITickable, IDisposable
     {
+        private readonly CameraAnimator _cameraAnimator;
         private readonly CameraControllerSettings _settings;
+        private readonly CancellationTokenSource _tokenSource = new();
         private readonly IReadOnlyInputReader _inputReader;
 
         private Vector2 _input;
         private Vector3 _velocity;
         private CinemachineCamera _camera;
 
-        public CameraController(GameConfig gameConfig, IReadOnlyInputReader inputReader)
+        public CameraController(
+            GameConfig gameConfig,
+            CameraAnimator cameraAnimator,
+            IReadOnlyInputReader inputReader)
         {
             gameConfig.ThrowIfNull();
+            _cameraAnimator = cameraAnimator.ThrowIfNull();
             _inputReader = inputReader.ThrowIfNull();
-            _settings = gameConfig.CameraControllerSettings;
 
-            _inputReader.Dragging += OnDragging;
+            _settings = gameConfig.CameraControllerSettings;
         }
 
         public void SetCamera(CinemachineCamera camera)
         {
             _camera = camera.ThrowIfNull();
+
+            _input = Vector2.zero;
+            _velocity = Vector3.zero;
+
+            StartAnimationAsync().Forget();
+        }
+
+        private async UniTaskVoid StartAnimationAsync()
+        {
+            try
+            {
+                await _cameraAnimator.PlayFlyover(
+                    _camera.transform,
+                    Vector3.zero,
+                    _tokenSource.Token); //Vector3.zero
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+
+            if (_tokenSource.IsCancellationRequested)
+            {
+                return;
+            }
+
+            _inputReader.Dragging -= OnDragging;
+            _inputReader.Dragging += OnDragging;
         }
 
         public void Tick()
@@ -45,15 +80,15 @@ namespace Assets.Game.Scripts.Core
 
             Vector3 targetVelocity = new Vector3(_input.x, 0f, _input.y) * _settings.MoveSpeed;
 
-            float smoothingFactor = 1f - Mathf.Exp(-Time.deltaTime / _settings.SmoothTime);
-            _velocity = Vector3.Lerp(_velocity, targetVelocity, smoothingFactor);
+            float smooth = 1f - Mathf.Exp(-_settings.DecayRate * Time.deltaTime);
+            _velocity = Vector3.Lerp(_velocity, targetVelocity, smooth);
 
             if (_velocity.sqrMagnitude < _settings.StopSpeedSquared)
             {
                 return;
             }
 
-            Vector3 position = _camera.transform.position + _velocity * Time.deltaTime;
+            Vector3 position = _camera.transform.position + (_velocity * Time.deltaTime);
             position.x = position.x.Clamp(_settings.BoundsX);
             position.z = position.z.Clamp(_settings.BoundsZ);
             _camera.transform.position = position;
@@ -61,15 +96,13 @@ namespace Assets.Game.Scripts.Core
 
         public void Dispose()
         {
-            if (_inputReader != null)
-            {
-                _inputReader.Dragging -= OnDragging;
-            }
+            _tokenSource?.Cancel();
+            _inputReader.Dragging -= OnDragging;
         }
 
         private void OnDragging(Vector2 delta)
         {
-            _input = delta;
+            _input = -delta;
         }
     }
 }

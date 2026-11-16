@@ -35,6 +35,7 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<SettingsSaver>(Lifetime.Singleton);
         builder.Register<WindowFactory>(Lifetime.Singleton);
         builder.Register<SettingApplier>(Lifetime.Singleton);
+        builder.Register<CameraAnimator>(Lifetime.Singleton);
         builder.Register<WindowProvider>(Lifetime.Singleton);
         builder.Register<SaveInitializer>(Lifetime.Singleton);
         builder.Register<TransitionRequest>(Lifetime.Singleton);

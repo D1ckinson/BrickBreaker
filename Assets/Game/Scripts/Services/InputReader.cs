@@ -39,6 +39,7 @@ namespace Assets.Game.Scripts.Services
 
         private void Subscribe()
         {
+            _inputs.Actionmap.Drag.started += OnDrag;
             _inputs.Actionmap.Drag.canceled += OnDrag;
             _inputs.Actionmap.Drag.performed += OnDrag;
             _inputs.Actionmap.Hover.performed += OnHoverPerformed;
@@ -46,6 +47,7 @@ namespace Assets.Game.Scripts.Services
 
         private void Unsubscribe()
         {
+            _inputs.Actionmap.Drag.started -= OnDrag;
             _inputs.Actionmap.Drag.canceled -= OnDrag;
             _inputs.Actionmap.Drag.performed -= OnDrag;
             _inputs.Actionmap.Hover.performed -= OnHoverPerformed;

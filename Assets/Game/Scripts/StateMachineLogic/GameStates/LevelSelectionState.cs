@@ -71,6 +71,9 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _levelsGraphViewBuilder.Build();
 
             var a = new UnityEngine.GameObject().AddComponent<Unity.Cinemachine.CinemachineCamera>();
+            var b = a.Lens;
+            b.FieldOfView = 60f;
+            a.Lens = b;
             _cameraController.SetCamera(a);
             _inputReader.Enable();
         }

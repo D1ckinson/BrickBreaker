@@ -12,7 +12,7 @@ namespace Assets.Game.Scripts.Settings
 
         [field: Min(0.1f)]
         [field: SerializeField]
-        public float SmoothTime { get; private set; } = 0.3f;
+        public float DecayRate { get; private set; } = 0.3f;
 
         [field: Min(0f)]
         [field: SerializeField]
