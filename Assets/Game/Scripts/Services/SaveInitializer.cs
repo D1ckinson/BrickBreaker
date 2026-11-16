@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using Assets.Game.Scripts.Configs;
-using Assets.Game.Scripts.Core;
+using Assets.Game.Scripts.Data;
 using Assets.Game.Scripts.Tools;
 using UnityEngine.Scripting;
 using YG;
@@ -33,7 +33,7 @@ namespace Assets.Game.Scripts.Services
 
             for (int i = 0; i < levelsGraph.Nodes.Count; i++)
             {
-                LevelsGraph.Node node = levelsGraph.Nodes[i];
+                Node node = levelsGraph.Nodes[i];
                 int configsCount = node.LevelConfigs.Count;
 
                 for (int j = 0; j < configsCount; j++)

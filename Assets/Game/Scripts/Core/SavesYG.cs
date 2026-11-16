@@ -1,4 +1,4 @@
-﻿using Assets.Game.Scripts.Core;
+﻿using Assets.Game.Scripts.Data;
 
 namespace YG
 {

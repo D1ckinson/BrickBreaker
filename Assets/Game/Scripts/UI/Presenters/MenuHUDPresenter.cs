@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using Assets.Game.Scripts.Core;
+using Assets.Game.Scripts.Data;
 using Assets.Game.Scripts.Enums;
 using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Tools;

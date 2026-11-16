@@ -1,5 +1,5 @@
 ﻿using System;
-using Assets.Game.Scripts.Core;
+using Assets.Game.Scripts.Data;
 using UnityEngine;
 using UnityEngine.Scripting;
 using VContainer.Unity;

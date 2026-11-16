@@ -1,5 +1,4 @@
-﻿using Assets.Game.Scripts.Core;
-using Assets.Game.Scripts.Services;
+﻿using Assets.Game.Scripts.Data;
 using Assets.Game.Scripts.Settings;
 using UnityEngine;
 

@@ -1,9 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Assets.Game.Scripts.Configs;
-using Assets.Game.Scripts.Core;
+using Assets.Game.Scripts.Data;
 using Assets.Game.Scripts.Extensions;
+using Assets.Game.Scripts.Settings;
 using Assets.Game.Scripts.Tools;
+using Assets.Game.Scripts.Views;
 using UnityEngine;
 using UnityEngine.Scripting;
 
@@ -27,165 +28,119 @@ namespace Assets.Game.Scripts.Services
 
         public void Build()
         {
-            LevelsGraphView levelsGraphView = new GameObject(nameof(LevelsGraphView))
+            LevelsGraphView graphView = new GameObject(nameof(LevelsGraphView))
                 .AddComponent<LevelsGraphView>();
 
             int levelIndex = 0;
-            int levelsCount = _levelsGraph.LevelsCount;
-
             List<NodeView> previousNodes = new();
-            Vector2 nodeOffset = _settings.NodeOffset;
 
             for (int i = 0; i < _levelsGraph.Nodes.Count; i++)
             {
-                List<NodeView> currentNodes = new();
+                Node node = _levelsGraph.Nodes[i];
+                int levelsInRow = node.LevelConfigs.Count;
+                List<NodeView> currentNodes = new(levelsInRow);
 
-                LevelsGraph.Node node = _levelsGraph.Nodes[i];
-                int nodeLevelsCount = node.LevelConfigs.Count;
-                float startPositionX = (nodeLevelsCount - 1) * nodeOffset.x / 2f * -1f;
-
-                for (int j = 0; j < nodeLevelsCount; j++)
+                for (int j = 0; j < levelsInRow; j++)
                 {
-                    LevelConfig levelConfig = node.LevelConfigs[j];
+                    LevelConfig config = node.LevelConfigs[j];
+                    LevelSlot slot = new(i, j, levelsInRow);
 
-                    int number = i + 1;
-                    char suffix = levelsCount > 1 ? (char)('a' + j) : ' ';
-                    string name = $"{levelConfig.Prefix}{number}{suffix}";
-
-                    NodeView nodeView = _settings.NodeViewPrefab.Instantiate(levelsGraphView);
-
-                    float positionX = startPositionX + (nodeOffset.x * j);
-                    Vector3 position = new(positionX, 0f, nodeOffset.y * i);
-
-                    nodeView.SetData(name, levelIndex);
-                    nodeView.SetPosition(position);
-
-                    if (previousNodes.Count > 0)
-                    {
-                        foreach (NodeView previousNode in previousNodes)
-                        {
-                            Vector3 previousPosition = previousNode.transform.position;
-                            float differenceX = Mathf.Abs(previousPosition.x - position.x);
-
-                            if (differenceX <= nodeOffset.x / 2f)
-                            {
-                                LineRenderer line = _settings.LinePrefab.Instantiate();
-
-                                Vector3 direction = (position - previousPosition).normalized;
-                                float offset = _settings.LineOffset;
-
-                                Vector3 startPosition = previousPosition + (direction * offset);
-                                Vector3 endPosition = position - (direction * offset);
-
-                                line.SetPosition(0, startPosition);
-                                line.SetPosition(1, endPosition);
-
-                                previousNode.AddNextNode(nodeView, line);
-                                nodeView.AddPreviousNode(previousNode, line);
-                            }
-                        }
-                    }
-
-                    _nodePainter.Paint(nodeView);
+                    NodeView nodeView = CreateNodeView(config, slot, levelIndex, graphView);
+                    ConnectWithPreviousNodes(nodeView, previousNodes);
 
                     currentNodes.Add(nodeView);
-                    levelsGraphView.AddNode(nodeView);
+                    graphView.AddNode(nodeView);
+                    _nodePainter.Paint(nodeView);
+
                     levelIndex++;
                 }
 
                 previousNodes = currentNodes;
             }
         }
-    }
 
-    [Serializable]
-    public class LevelsGraphViewBuilderSettings
-    {
-        [field: SerializeField] public Vector2 NodeOffset { get; private set; }
-        [field: SerializeField] public NodeView NodeViewPrefab { get; private set; }
-        [field: SerializeField] public LineRenderer LinePrefab { get; private set; }
-
-        [field: Min(0f)]
-        [field: SerializeField]
-        public float LineOffset { get; private set; }
-    }
-
-    [Preserve]
-    public class NodeAnimator
-    {
-
-    }
-
-    [Preserve]
-    public class NodePainter
-    {
-        private const string ColorProperty = "_Color";
-
-        private readonly NodePainterSettings _settings;
-        private readonly MaterialPropertyBlock _properties = new();
-
-        private readonly ISaveData _saveData;
-
-        public NodePainter(GameConfig gameConfig, ISaveData saveData)
+        private NodeView CreateNodeView(
+            LevelConfig config,
+            LevelSlot slot,
+            int levelIndex,
+            Component parent)
         {
-            gameConfig.ThrowIfNull();
-            _saveData = saveData.ThrowIfNull();
+            NodeView nodeView = _settings.NodeViewPrefab.Instantiate(parent);
+            nodeView.SetData(BuildLevelName(config.Prefix, slot), levelIndex);
+            nodeView.SetPosition(CalculateNodePosition(slot));
 
-            _settings = gameConfig.NodePainterSettings;
+            return nodeView;
         }
 
-        public void Paint(NodeView nodeView)
+        private string BuildLevelName(string prefix, LevelSlot slot)
         {
-            nodeView.ThrowIfNull();
+            char suffix = _levelsGraph.LevelsCount > 1 ? (char)('a' + slot.LevelOffset) : ' ';
 
-            int levelIndex = nodeView.LevelIndex;
-            Color color = GetColor(levelIndex);
-
-            foreach (Renderer renderer in nodeView.MeshRenderers)
-            {
-                PaintRenderer(renderer, color);
-            }
-
-            foreach (SpriteRenderer renderer in nodeView.SpriteRenderers)
-            {
-                color.a = renderer.color.a;
-                renderer.color = color;
-            }
-
-            foreach (NodeView.NeighborData neighbor in nodeView.PreviousNodes)
-            {
-                int previousIndex = neighbor.NodeView.LevelIndex;
-                PaintRenderer(neighbor.Line, GetColor(levelIndex, previousIndex));
-            }
+            return $"{prefix}{slot.NodeIndex + 1}{suffix}";
         }
 
-        private Color GetColor(params int[] levelIndex)
+        private Vector3 CalculateNodePosition(LevelSlot slot)
         {
-            foreach (int index in levelIndex)
+            Vector2 offset = _settings.NodeOffset;
+            float startX = -(slot.LevelsInRow - 1) * offset.x / 2f;
+
+            float positionX = startX + (offset.x * slot.LevelOffset);
+            float positionZ = offset.y * slot.NodeIndex;
+
+            return new(positionX, 0f, positionZ);
+        }
+
+        private void ConnectWithPreviousNodes(NodeView nodeView, List<NodeView> previousNodes)
+        {
+            foreach (NodeView previousNode in previousNodes)
             {
-                if (_saveData.LevelData[index].IsCompleted)
+                if (ShouldConnect(previousNode, nodeView) == false)
                 {
                     continue;
                 }
 
-                return _settings.NotCompleteColor;
+                LineRenderer line = CreateConnectionLine(previousNode, nodeView);
+                previousNode.AddNextNode(nodeView, line);
+                nodeView.AddPreviousNode(previousNode, line);
             }
-
-            return _settings.CompleteColor;
         }
 
-        private void PaintRenderer(Renderer renderer, Color color)
+        private bool ShouldConnect(NodeView from, NodeView to)
         {
-            renderer.GetPropertyBlock(_properties);
-            _properties.SetColor(ColorProperty, color);
-            renderer.SetPropertyBlock(_properties);
-        }
-    }
+            float difference = Mathf.Abs(from.transform.position.x - to.transform.position.x);
 
-    [Serializable]
-    public class NodePainterSettings
-    {
-        [field: SerializeField] public Color CompleteColor { get; private set; }
-        [field: SerializeField] public Color NotCompleteColor { get; private set; }
+            return difference <= _settings.NodeOffset.x / 2f;
+        }
+
+        private LineRenderer CreateConnectionLine(NodeView from, NodeView to)
+        {
+            Vector3 fromPosition = from.transform.position;
+            Vector3 toPosition = to.transform.position;
+            Vector3 direction = (toPosition - fromPosition).normalized;
+
+            Vector3 offset = direction * _settings.LineOffset;
+            Vector3 startPosition = fromPosition + offset;
+            Vector3 endPosition = toPosition - offset;
+
+            LineRenderer line = _settings.LinePrefab.Instantiate();
+            line.SetPosition(0, startPosition);
+            line.SetPosition(1, endPosition);
+
+            return line;
+        }
+
+        private readonly struct LevelSlot
+        {
+            public readonly int NodeIndex;
+            public readonly int LevelOffset;
+            public readonly int LevelsInRow;
+
+            public LevelSlot(int nodeIndex, int levelOffset, int levelsInRow)
+            {
+                NodeIndex = nodeIndex;
+                LevelOffset = levelOffset;
+                LevelsInRow = levelsInRow;
+            }
+        }
     }
 }

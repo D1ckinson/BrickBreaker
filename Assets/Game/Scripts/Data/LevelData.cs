@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Assets.Game.Scripts.Core
+namespace Assets.Game.Scripts.Data
 {
     [Serializable]
     public class LevelData : IReadOnlyLevelData

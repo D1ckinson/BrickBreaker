@@ -1,8 +1,9 @@
 ﻿using System.Collections.Generic;
+using Assets.Game.Scripts.Data;
 using Assets.Game.Scripts.Tools;
 using UnityEngine;
 
-namespace Assets.Game.Scripts.Services
+namespace Assets.Game.Scripts.Views
 {
     public class NodeView : MonoBehaviour
     {
@@ -21,7 +22,7 @@ namespace Assets.Game.Scripts.Services
         public IReadOnlyList<MeshRenderer> MeshRenderers => _meshRenderers;
         public IReadOnlyList<SpriteRenderer> SpriteRenderers => _spriteRenderers;
 
-        public IReadOnlyList<NeighborData> NextNodes => _nextNodes;
+        //public IReadOnlyList<NeighborData> NextNodes => _nextNodes;
         public IReadOnlyList<NeighborData> PreviousNodes => _previousNodes;
 
         public void SetData(string name, int levelIndex)
@@ -46,18 +47,6 @@ namespace Assets.Game.Scripts.Services
         public void AddPreviousNode(NodeView previousNode, LineRenderer line)
         {
             _previousNodes.Add(new(previousNode, line));
-        }
-
-        public readonly struct NeighborData
-        {
-            public readonly NodeView NodeView;
-            public readonly LineRenderer Line;
-
-            public NeighborData(NodeView nodeView, LineRenderer line)
-            {
-                NodeView = nodeView.ThrowIfNull();
-                Line = line.ThrowIfNull();
-            }
         }
     }
 }

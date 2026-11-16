@@ -1,4 +1,4 @@
-﻿namespace Assets.Game.Scripts.Core
+﻿namespace Assets.Game.Scripts.Data
 {
     public interface IReadOnlyLevelData
     {

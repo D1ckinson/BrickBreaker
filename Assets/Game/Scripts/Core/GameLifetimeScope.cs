@@ -1,5 +1,6 @@
 using Assets.Game.Scripts.Configs;
 using Assets.Game.Scripts.Core;
+using Assets.Game.Scripts.Data;
 using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Factories;
 using Assets.Game.Scripts.Services;
