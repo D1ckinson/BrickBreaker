@@ -115,17 +115,6 @@ namespace Assets.Game.Scripts.Generated
             ],
             ""bindings"": [
                 {
-                    ""name"": """",
-                    ""id"": ""ce7b4a21-fdd6-46a2-b367-1c69de6c013f"",
-                    ""path"": ""<Mouse>/delta"",
-                    ""interactions"": ""Hold"",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Drag"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
                     ""name"": ""One Modifier"",
                     ""id"": ""432753e4-03ea-493d-9421-4c94342b3dd0"",
                     ""path"": ""OneModifier"",

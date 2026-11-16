@@ -65,6 +65,12 @@ MonoBehaviour:
   <SettingApplierSettings>k__BackingField:
     <EnableSoundValue>k__BackingField: 0
     <DisableSoundValue>k__BackingField: -80
+  <CameraControllerSettings>k__BackingField:
+    <MoveSpeed>k__BackingField: 5
+    <SmoothTime>k__BackingField: 0.3
+    <StopSpeedSquared>k__BackingField: 0.000001
+    <BoundsX>k__BackingField: {x: -10, y: 10}
+    <BoundsZ>k__BackingField: {x: -10, y: 10}
   <LevelsGraphViewBuilderSettings>k__BackingField:
     <NodeOffset>k__BackingField: {x: 10, y: 6}
     <NodeViewPrefab>k__BackingField: {fileID: 293096661149469099, guid: 18d2d7e958193b54e89424a1e0797856, type: 3}

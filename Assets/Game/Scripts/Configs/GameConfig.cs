@@ -17,6 +17,9 @@ namespace Assets.Game.Scripts.Configs
         public SettingApplierSettings SettingApplierSettings { get; private set; }
 
         [field: SerializeField]
+        public CameraControllerSettings CameraControllerSettings { get; private set; }
+
+        [field: SerializeField]
         public LevelsGraphViewBuilderSettings LevelsGraphViewBuilderSettings { get; private set; }
     }
 }

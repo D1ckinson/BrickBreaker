@@ -31,7 +31,6 @@ public class GameLifetimeScope : LifetimeScope
 
         builder.Register<SceneLoader>(Lifetime.Singleton);
         builder.Register<AudioPlayer>(Lifetime.Singleton);
-        builder.Register<InputReader>(Lifetime.Singleton);
         builder.Register<NodePainter>(Lifetime.Singleton);
         builder.Register<SettingsSaver>(Lifetime.Singleton);
         builder.Register<WindowFactory>(Lifetime.Singleton);
@@ -41,10 +40,12 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<TransitionRequest>(Lifetime.Singleton);
         builder.Register<LevelsGraphViewBuilder>(Lifetime.Singleton);
 
-        builder.Register<SaveData>(Lifetime.Singleton)
+        builder.Register<InputReader>(Lifetime.Singleton)
             .AsSelf()
-            .As<ISaveData>()
-            .As<ITickable>();
+            .As<IReadOnlyInputReader>();
+
+        builder.RegisterEntryPoint<SaveData>().AsSelf();
+        builder.RegisterEntryPoint<CameraController>().AsSelf();
 
         builder.Register<MenuHUDPresenter>(Lifetime.Singleton);
         builder.Register<MenuWindowPresenter>(Lifetime.Singleton);

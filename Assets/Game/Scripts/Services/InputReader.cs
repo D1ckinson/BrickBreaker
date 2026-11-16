@@ -7,7 +7,7 @@ using UnityEngine.Scripting;
 namespace Assets.Game.Scripts.Services
 {
     [Preserve]
-    public class InputReader : IDisposable
+    public class InputReader : IReadOnlyInputReader, IDisposable
     {
         private readonly PlayerControls _inputs = new();
 
@@ -39,17 +39,19 @@ namespace Assets.Game.Scripts.Services
 
         private void Subscribe()
         {
-            _inputs.Actionmap.Drag.performed += OnDragPerformed;
+            _inputs.Actionmap.Drag.canceled += OnDrag;
+            _inputs.Actionmap.Drag.performed += OnDrag;
             _inputs.Actionmap.Hover.performed += OnHoverPerformed;
         }
 
         private void Unsubscribe()
         {
-            _inputs.Actionmap.Drag.performed -= OnDragPerformed;
+            _inputs.Actionmap.Drag.canceled -= OnDrag;
+            _inputs.Actionmap.Drag.performed -= OnDrag;
             _inputs.Actionmap.Hover.performed -= OnHoverPerformed;
         }
 
-        private void OnDragPerformed(InputAction.CallbackContext context)
+        private void OnDrag(InputAction.CallbackContext context)
         {
             Vector2 delta = context.ReadValue<Vector2>();
 

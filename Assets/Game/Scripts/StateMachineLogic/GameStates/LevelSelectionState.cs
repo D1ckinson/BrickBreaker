@@ -1,4 +1,5 @@
 ﻿using System;
+using Assets.Game.Scripts.Core;
 using Assets.Game.Scripts.Enums;
 using Assets.Game.Scripts.Services;
 using Assets.Game.Scripts.StateMachineLogic.Base;
@@ -16,14 +17,18 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         private readonly AudioPlayer _audioPlayer;
         private readonly WindowProvider _windowProvider;
         private readonly MenuHUDPresenter _menuHUDPresenter;
+        private readonly CameraController _cameraController;//
         private readonly TransitionRequest _transitionRequest;
         private readonly LevelsGraphViewBuilder _levelsGraphViewBuilder;
+        private readonly InputReader _inputReader;//
 
         public LevelSelectionState(
             SceneLoader sceneLoader,
             AudioPlayer audioPlayer,
             WindowProvider windowProvider,
             MenuHUDPresenter menuHUDPresenter,
+            CameraController cameraController,//
+            InputReader inputReader,//
             TransitionRequest transitionRequest,
             LevelsGraphViewBuilder levelsGraphViewBuilder)
         {
@@ -31,8 +36,10 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _audioPlayer = audioPlayer.ThrowIfNull();
             _windowProvider = windowProvider.ThrowIfNull();
             _menuHUDPresenter = menuHUDPresenter.ThrowIfNull();
+            _cameraController = cameraController.ThrowIfNull();//
             _transitionRequest = transitionRequest.ThrowIfNull();
             _levelsGraphViewBuilder = levelsGraphViewBuilder.ThrowIfNull();
+            _inputReader = inputReader;//
         }
 
         public void Enter()
@@ -62,6 +69,10 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _menuHUDPresenter.ShowBackButton();
 
             _levelsGraphViewBuilder.Build();
+
+            var a = new UnityEngine.GameObject().AddComponent<Unity.Cinemachine.CinemachineCamera>();
+            _cameraController.SetCamera(a);
+            _inputReader.Enable();
         }
 
         private void Unsubscribe()
