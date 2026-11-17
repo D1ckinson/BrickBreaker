@@ -26,10 +26,11 @@ namespace Assets.Game.Scripts.Services
             _settings = gameConfig.LevelsGraphViewBuilderSettings;
         }
 
-        public void Build()
+        public LevelsGraphView Build()
         {
             LevelsGraphView graphView = new GameObject(nameof(LevelsGraphView))
-                .AddComponent<LevelsGraphView>();
+                .AddComponent<LevelsGraphView>()
+                .SetCapacity(_levelsGraph.LevelsCount);
 
             int levelIndex = 0;
             List<NodeView> previousNodes = new();
@@ -57,6 +58,8 @@ namespace Assets.Game.Scripts.Services
 
                 previousNodes = currentNodes;
             }
+
+            return graphView;
         }
 
         private NodeView CreateNodeView(
@@ -74,7 +77,7 @@ namespace Assets.Game.Scripts.Services
 
         private string BuildLevelName(string prefix, LevelSlot slot)
         {
-            char suffix = _levelsGraph.LevelsCount > 1 ? (char)('a' + slot.LevelOffset) : ' ';
+            char suffix = slot.LevelsInRow > 1 ? (char)('a' + slot.LevelOffset) : ' ';
 
             return $"{prefix}{slot.NodeIndex + 1}{suffix}";
         }

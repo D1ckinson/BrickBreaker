@@ -5,10 +5,12 @@ using Assets.Game.Scripts.Enums;
 using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.UI.Windows;
+using UnityEngine.Scripting;
 using UnityEngine.UI;
 
 namespace Assets.Game.Scripts.UI.Presenters
 {
+    [Preserve]
     public class MenuHUDPresenter
     {
         private readonly ISaveData _saveData;
@@ -25,8 +27,7 @@ namespace Assets.Game.Scripts.UI.Presenters
 
         public void View(MenuHUD window)
         {
-            _window = window.ThrowIfNull();
-            _window.ThrowIfNull();
+            window.ThrowIfNull();
 
             Unsubscribe();
 
@@ -100,13 +101,7 @@ namespace Assets.Game.Scripts.UI.Presenters
 
         private void Unsubscribe()
         {
-            if (_window == null)
-            {
-                return;
-            }
-
             _unsubscribeAction?.Invoke();
-            _unsubscribeAction = null;
         }
     }
 }

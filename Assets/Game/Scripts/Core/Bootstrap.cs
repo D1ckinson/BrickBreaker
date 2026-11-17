@@ -15,6 +15,7 @@ namespace Assets.Game.Scripts.Core
         private readonly SaveInitializer _saveInitializer;
 
         private readonly MenuState _menuState;
+        private readonly GameState _gameState;
         private readonly LevelSelectionState _levelSelectionState;
 
         public Bootstrap(
@@ -22,6 +23,7 @@ namespace Assets.Game.Scripts.Core
             SettingApplier settingApplier,
             SaveInitializer saveInitializer,
             MenuState menuState,
+            GameState gameState,
             LevelSelectionState levelSelectionState)
         {
             _stateMachine = stateMachine.ThrowIfNull();
@@ -29,6 +31,7 @@ namespace Assets.Game.Scripts.Core
             _saveInitializer = saveInitializer.ThrowIfNull();
 
             _menuState = menuState.ThrowIfNull();
+            _gameState = gameState.ThrowIfNull();
             _levelSelectionState = levelSelectionState.ThrowIfNull();
         }
 
@@ -39,6 +42,7 @@ namespace Assets.Game.Scripts.Core
 
             _stateMachine
                 .Add(_menuState)
+                .Add(_gameState)
                 .Add(_levelSelectionState)
                 .SetState<MenuState>();
         }

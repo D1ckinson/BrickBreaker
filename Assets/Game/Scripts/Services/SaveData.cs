@@ -1,5 +1,6 @@
 ﻿using System;
 using Assets.Game.Scripts.Data;
+using Assets.Game.Scripts.Extensions;
 using UnityEngine;
 using UnityEngine.Scripting;
 using VContainer.Unity;
@@ -25,6 +26,7 @@ namespace Assets.Game.Scripts.Services
 
         public int MoneyCount => Saves.MoneyCount;
         public int BricksSmashCount => Saves.BricksSmashCount;
+        public int FirstLockLevelIndex => GetFirstLockLevelIndex();
 
         public bool IsSFXEnable => Saves.IsSFXEnable;
         public bool IsMusicEnable => Saves.IsMusicEnable;
@@ -77,6 +79,13 @@ namespace Assets.Game.Scripts.Services
             {
                 Save();
             }
+        }
+
+        private int GetFirstLockLevelIndex()
+        {
+            int index = LevelData.IndexOf(data => data.IsCompleted == false);
+
+            return index < 0 ? LevelData.Length - 1 : index;
         }
     }
 }

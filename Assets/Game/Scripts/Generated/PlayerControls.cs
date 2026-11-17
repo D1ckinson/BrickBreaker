@@ -111,6 +111,15 @@ namespace Assets.Game.Scripts.Generated
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""Click"",
+                    ""type"": ""Value"",
+                    ""id"": ""f2352488-736f-4206-92a4-d2d9649bc7da"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
                 }
             ],
             ""bindings"": [
@@ -168,6 +177,39 @@ namespace Assets.Game.Scripts.Generated
                     ""action"": ""Hover"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""One Modifier"",
+                    ""id"": ""a9af3443-f12a-4498-8d26-1e7fa00618b6"",
+                    ""path"": ""OneModifier"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Click"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""modifier"",
+                    ""id"": ""6af17ff6-0a7f-434a-b17b-d4836fbf47be"",
+                    ""path"": ""<Pointer>/press"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Click"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""binding"",
+                    ""id"": ""5384aaf1-7859-4a7a-a751-5d8fe5d6d677"",
+                    ""path"": ""<Pointer>/position"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Click"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
                 }
             ]
         }
@@ -178,6 +220,7 @@ namespace Assets.Game.Scripts.Generated
             m_Actionmap = asset.FindActionMap("Action map", throwIfNotFound: true);
             m_Actionmap_Drag = m_Actionmap.FindAction("Drag", throwIfNotFound: true);
             m_Actionmap_Hover = m_Actionmap.FindAction("Hover", throwIfNotFound: true);
+            m_Actionmap_Click = m_Actionmap.FindAction("Click", throwIfNotFound: true);
         }
 
         ~@PlayerControls()
@@ -260,6 +303,7 @@ namespace Assets.Game.Scripts.Generated
         private List<IActionmapActions> m_ActionmapActionsCallbackInterfaces = new List<IActionmapActions>();
         private readonly InputAction m_Actionmap_Drag;
         private readonly InputAction m_Actionmap_Hover;
+        private readonly InputAction m_Actionmap_Click;
         /// <summary>
         /// Provides access to input actions defined in input action map "Action map".
         /// </summary>
@@ -279,6 +323,10 @@ namespace Assets.Game.Scripts.Generated
             /// Provides access to the underlying input action "Actionmap/Hover".
             /// </summary>
             public InputAction @Hover => m_Wrapper.m_Actionmap_Hover;
+            /// <summary>
+            /// Provides access to the underlying input action "Actionmap/Click".
+            /// </summary>
+            public InputAction @Click => m_Wrapper.m_Actionmap_Click;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -311,6 +359,9 @@ namespace Assets.Game.Scripts.Generated
                 @Hover.started += instance.OnHover;
                 @Hover.performed += instance.OnHover;
                 @Hover.canceled += instance.OnHover;
+                @Click.started += instance.OnClick;
+                @Click.performed += instance.OnClick;
+                @Click.canceled += instance.OnClick;
             }
 
             /// <summary>
@@ -328,6 +379,9 @@ namespace Assets.Game.Scripts.Generated
                 @Hover.started -= instance.OnHover;
                 @Hover.performed -= instance.OnHover;
                 @Hover.canceled -= instance.OnHover;
+                @Click.started -= instance.OnClick;
+                @Click.performed -= instance.OnClick;
+                @Click.canceled -= instance.OnClick;
             }
 
             /// <summary>
@@ -382,6 +436,13 @@ namespace Assets.Game.Scripts.Generated
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnHover(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Click" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnClick(InputAction.CallbackContext context);
         }
     }
 }

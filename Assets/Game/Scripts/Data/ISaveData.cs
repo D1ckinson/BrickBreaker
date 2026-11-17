@@ -4,6 +4,7 @@
     {
         int MoneyCount { get; }
         int BricksSmashCount { get; }
+        int FirstLockLevelIndex { get; }
 
         bool IsSFXEnable { get; }
         bool IsMusicEnable { get; }

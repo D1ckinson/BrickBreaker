@@ -6,6 +6,7 @@ namespace YG
     {
         public int MoneyCount;
         public int BricksSmashCount;
+        public int SelectedLevelIndex;
 
         public bool IsSFXEnable = true;
         public bool IsMusicEnable = true;

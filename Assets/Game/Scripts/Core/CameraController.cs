@@ -37,24 +37,24 @@ namespace Assets.Game.Scripts.Core
             _settings = gameConfig.CameraControllerSettings;
         }
 
-        public void SetCamera(CinemachineCamera camera)
+        public void SetCamera(CinemachineCamera camera, Vector3 position)
         {
             _camera = camera.ThrowIfNull();
 
             _input = Vector2.zero;
             _velocity = Vector3.zero;
 
-            StartAnimationAsync().Forget();
+            StartAnimationAsync(position).Forget();
         }
 
-        private async UniTaskVoid StartAnimationAsync()
+        private async UniTaskVoid StartAnimationAsync(Vector3 position)
         {
             try
             {
                 await _cameraAnimator.PlayFlyover(
                     _camera.transform,
-                    Vector3.zero,
-                    _tokenSource.Token); //Vector3.zero
+                    position,
+                    _tokenSource.Token);
             }
             catch (OperationCanceledException)
             {

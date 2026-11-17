@@ -1,198 +1,118 @@
 {
     "MoneyCount": 0,
     "BricksSmashCount": 0,
+    "SelectedLevelIndex": 4,
     "IsSFXEnable": true,
     "IsMusicEnable": true,
     "IsFirstLaunch": false,
     "LevelData": [
         {
-            "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 1,
-            "Suffix": 32,
-            "Prefix": "training "
+            "IsOpen": true,
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 2,
-            "Suffix": 32,
-            "Prefix": "training "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 3,
-            "Suffix": 32,
-            "Prefix": "training "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 4,
-            "Suffix": 32,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": true,
-            "Number": 5,
-            "Suffix": 97,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 5,
-            "Suffix": 98,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 6,
-            "Suffix": 32,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 7,
-            "Suffix": 32,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 8,
-            "Suffix": 97,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 8,
-            "Suffix": 98,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": true,
-            "Number": 9,
-            "Suffix": 97,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 9,
-            "Suffix": 98,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": true,
-            "Number": 10,
-            "Suffix": 32,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 11,
-            "Suffix": 32,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 12,
-            "Suffix": 32,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 13,
-            "Suffix": 97,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 13,
-            "Suffix": 98,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 14,
-            "Suffix": 97,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 14,
-            "Suffix": 98,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 14,
-            "Suffix": 99,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 15,
-            "Suffix": 97,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 15,
-            "Suffix": 98,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 15,
-            "Suffix": 99,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 16,
-            "Suffix": 97,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 16,
-            "Suffix": 98,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 17,
-            "Suffix": 32,
-            "Prefix": "level: "
+            "IsCompleted": false
         },
         {
             "IsOpen": false,
-            "IsCompleted": false,
-            "Number": 18,
-            "Suffix": 32,
-            "Prefix": "level: "
+            "IsCompleted": false
         }
     ],
     "idSave": 2

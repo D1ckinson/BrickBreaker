@@ -31,6 +31,8 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<SceneLoader>(Lifetime.Singleton);
         builder.Register<AudioPlayer>(Lifetime.Singleton);
         builder.Register<NodePainter>(Lifetime.Singleton);
+        builder.Register<NodeClicker>(Lifetime.Singleton);
+        builder.Register<ProgressSaver>(Lifetime.Singleton);
         builder.Register<CameraFactory>(Lifetime.Singleton);
         builder.Register<SettingsSaver>(Lifetime.Singleton);
         builder.Register<WindowFactory>(Lifetime.Singleton);
@@ -50,8 +52,10 @@ public class GameLifetimeScope : LifetimeScope
 
         builder.Register<MenuHUDPresenter>(Lifetime.Singleton);
         builder.Register<MenuWindowPresenter>(Lifetime.Singleton);
+        builder.Register<LevelPreviewWindowPresenter>(Lifetime.Singleton);
 
         builder.Register<MenuState>(Lifetime.Singleton);
+        builder.Register<GameState>(Lifetime.Singleton);
         builder.Register<LevelSelectionState>(Lifetime.Singleton);
 
         builder.Register<StateMachine>(Lifetime.Singleton);
