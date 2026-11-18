@@ -16,9 +16,10 @@ namespace Assets.Game.Scripts.Core
     [Preserve]
     public class CameraController : ITickable, IDisposable
     {
+        private readonly CancellationTokenSource _tokenSource = new();
+
         private readonly CameraAnimator _cameraAnimator;
         private readonly CameraControllerSettings _settings;
-        private readonly CancellationTokenSource _tokenSource = new();
         private readonly IReadOnlyInputReader _inputReader;
 
         private Vector2 _input;
@@ -37,6 +38,31 @@ namespace Assets.Game.Scripts.Core
             _settings = gameConfig.CameraControllerSettings;
         }
 
+        public void Tick()
+        {
+            if (_camera == null ||
+                (_velocity == Vector3.zero && _input == Vector2.zero))
+            {
+                return;
+            }
+
+            Vector3 targetVelocity = new Vector3(_input.x, 0f, _input.y) * _settings.MoveSpeed;
+
+            float smooth = 1f - Mathf.Exp(-_settings.DecayRate * Time.deltaTime);
+            _velocity = Vector3.Lerp(_velocity, targetVelocity, smooth);
+
+            if (_velocity.sqrMagnitude < _settings.StopSpeedSquared)
+            {
+                return;
+            }
+
+            Vector3 position = _camera.transform.position + (_velocity * Time.deltaTime);
+            position.x = position.x.Clamp(_settings.BoundsX);
+            position.z = position.z.Clamp(_settings.BoundsZ);
+
+            _camera.transform.position = position;
+        }
+
         public void SetCamera(CinemachineCamera camera, Vector3 position)
         {
             _camera = camera.ThrowIfNull();
@@ -45,6 +71,32 @@ namespace Assets.Game.Scripts.Core
             _velocity = Vector3.zero;
 
             StartAnimationAsync(position).Forget();
+        }
+
+        public void MoveTo(Vector3 position)
+        {
+            if (_camera == null)
+            {
+                return;
+            }
+
+            _input = Vector2.zero;
+            _velocity = Vector3.zero;
+
+            _inputReader.Dragging -= OnDragging;
+
+            MoveToAsync(position).Forget();
+        }
+
+        public void Dispose()
+        {
+            _tokenSource.Cancel();
+            _inputReader.Dragging -= OnDragging;
+        }
+
+        private void OnDragging(Vector2 delta)
+        {
+            _input = -delta;
         }
 
         private async UniTaskVoid StartAnimationAsync(Vector3 position)
@@ -70,39 +122,27 @@ namespace Assets.Game.Scripts.Core
             _inputReader.Dragging += OnDragging;
         }
 
-        public void Tick()
+        private async UniTaskVoid MoveToAsync(Vector3 position)
         {
-            if (_camera == null ||
-                (_velocity == Vector3.zero && _input == Vector2.zero))
+            try
+            {
+                await _cameraAnimator.PlayMoveTo(
+                    _camera.transform,
+                    position,
+                    _tokenSource.Token);
+            }
+            catch (OperationCanceledException)
             {
                 return;
             }
 
-            Vector3 targetVelocity = new Vector3(_input.x, 0f, _input.y) * _settings.MoveSpeed;
-
-            float smooth = 1f - Mathf.Exp(-_settings.DecayRate * Time.deltaTime);
-            _velocity = Vector3.Lerp(_velocity, targetVelocity, smooth);
-
-            if (_velocity.sqrMagnitude < _settings.StopSpeedSquared)
+            if (_tokenSource.IsCancellationRequested)
             {
                 return;
             }
 
-            Vector3 position = _camera.transform.position + (_velocity * Time.deltaTime);
-            position.x = position.x.Clamp(_settings.BoundsX);
-            position.z = position.z.Clamp(_settings.BoundsZ);
-            _camera.transform.position = position;
-        }
-
-        public void Dispose()
-        {
-            _tokenSource?.Cancel();
             _inputReader.Dragging -= OnDragging;
-        }
-
-        private void OnDragging(Vector2 delta)
-        {
-            _input = -delta;
+            _inputReader.Dragging += OnDragging;
         }
     }
 }

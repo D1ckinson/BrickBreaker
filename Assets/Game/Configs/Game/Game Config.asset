@@ -69,20 +69,20 @@ MonoBehaviour:
     <EnableSoundValue>k__BackingField: 0
     <DisableSoundValue>k__BackingField: -80
   <CameraAnimatorSettings>k__BackingField:
-    <AnimationDuration>k__BackingField: 1
+    <AnimationDuration>k__BackingField: 0.8
     <Ease>k__BackingField: 4
     <StartOffset>k__BackingField: {x: 0, y: 40, z: 18}
     <StartRotation>k__BackingField: {x: 90, y: 0, z: 0}
-    <EndOffset>k__BackingField: {x: 0, y: 22, z: -20}
+    <EndOffset>k__BackingField: {x: 0, y: 22, z: -24}
     <EndRotation>k__BackingField: {x: 39, y: 0, z: 0}
   <CameraControllerSettings>k__BackingField:
     <MoveSpeed>k__BackingField: 16
     <DecayRate>k__BackingField: 1.5
     <StopSpeedSquared>k__BackingField: 0.000001
     <BoundsX>k__BackingField: {x: -20, y: 20}
-    <BoundsZ>k__BackingField: {x: -21, y: 66}
+    <BoundsZ>k__BackingField: {x: -25, y: 66}
   <LevelsGraphViewBuilderSettings>k__BackingField:
+    <LineOffset>k__BackingField: 1
     <NodeOffset>k__BackingField: {x: 8.5, y: 5}
     <NodeViewPrefab>k__BackingField: {fileID: 293096661149469099, guid: 18d2d7e958193b54e89424a1e0797856, type: 3}
     <LinePrefab>k__BackingField: {fileID: 2358905161430111053, guid: 6714f874278522544a110294b3102f40, type: 3}
-    <LineOffset>k__BackingField: 1

@@ -1,7 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
+using System.Threading;
 using Assets.Game.Scripts.Enums;
+using Cysharp.Threading.Tasks;
 using UnityEngine.SceneManagement;
 using UnityEngine.Scripting;
 
@@ -16,7 +17,7 @@ namespace Assets.Game.Scripts.Services
         {
             SceneManager.sceneLoaded += OnSceneLoaded;
 
-            foreach (GameScene scene in Enum.GetValues(typeof(GameScene)).Cast<GameScene>())
+            foreach (GameScene scene in EnumExtension.GetValues<GameScene>())
             {
                 _loadKeys[scene] = scene.ToString();
             }
@@ -27,6 +28,12 @@ namespace Assets.Game.Scripts.Services
         public void Load(GameScene scene)
         {
             SceneManager.LoadScene(_loadKeys[scene]);
+        }
+
+        public UniTask LoadAsync(GameScene scene, CancellationToken token = default)
+        {
+            return SceneManager.LoadSceneAsync(_loadKeys[scene])
+                .ToUniTask(cancellationToken: token);
         }
 
         public void Dispose()

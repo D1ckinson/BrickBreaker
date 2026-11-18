@@ -74,6 +74,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         public void Exit()
         {
             Unsubscribe();
+            _nodeClicker.Disable();
         }
 
         public void Dispose()
@@ -119,6 +120,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
         private void OnNodeClicked(NodeView node)
         {
+            _cameraController.MoveTo(node.transform.position);
             _levelPreviewWindowPresenter.View(node);
         }
     }

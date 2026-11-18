@@ -15,7 +15,7 @@ namespace Assets.Game.Scripts.Services
     {
         private readonly CameraAnimatorSettings _settings;
 
-        private Sequence _tween;
+        private Tween _tween;
 
         public CameraAnimator(GameConfig gameConfig)
         {
@@ -31,8 +31,10 @@ namespace Assets.Game.Scripts.Services
         {
             camera.ThrowIfNull();
 
-            camera.position = startPoint + _settings.StartOffset;
-            camera.rotation = Quaternion.Euler(_settings.StartRotation);
+            Vector3 position = startPoint + _settings.StartOffset;
+            Quaternion rotation = Quaternion.Euler(_settings.StartRotation);
+
+            camera.SetPositionAndRotation(position, rotation);
 
             Ease ease = _settings.Ease;
             float duration = _settings.AnimationDuration;
@@ -47,6 +49,22 @@ namespace Assets.Game.Scripts.Services
                     _settings.EndRotation,
                     duration)
                 .SetEase(ease));
+
+            return _tween.ToUniTask(cancellationToken: token);
+        }
+
+        public UniTask PlayMoveTo(
+            Transform camera,
+            Vector3 targetPoint,
+            CancellationToken token = default)
+        {
+            camera.ThrowIfNull();
+
+            Vector3 position = targetPoint + _settings.EndOffset;
+
+            _tween?.Kill();
+            _tween = camera.DOMove(position, _settings.AnimationDuration)
+                .SetEase(_settings.Ease);
 
             return _tween.ToUniTask(cancellationToken: token);
         }
