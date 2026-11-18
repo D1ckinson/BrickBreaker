@@ -3,6 +3,7 @@
     public interface ISaveData
     {
         int MoneyCount { get; }
+        int PaddleIndex { get; }
         int BricksSmashCount { get; }
         int FirstLockLevelIndex { get; }
 

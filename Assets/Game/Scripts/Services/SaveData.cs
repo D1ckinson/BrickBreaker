@@ -25,6 +25,7 @@ namespace Assets.Game.Scripts.Services
         public SavesYG Saves { get; }
 
         public int MoneyCount => Saves.MoneyCount;
+        public int PaddleIndex => Saves.PaddleIndex;
         public int BricksSmashCount => Saves.BricksSmashCount;
         public int FirstLockLevelIndex => GetFirstLockLevelIndex();
 
