@@ -11,7 +11,7 @@ using UnityEngine;
 using UnityEngine.Scripting;
 using VContainer.Unity;
 
-namespace Assets.Game.Scripts.Core
+namespace Assets.Game.Scripts.Controllers
 {
     [Preserve]
     public class CameraController : ITickable, IDisposable

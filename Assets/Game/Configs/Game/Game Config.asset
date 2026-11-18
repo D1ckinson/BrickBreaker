@@ -12,6 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 329709d9dc1d6144f9db203747ef3b27, type: 3}
   m_Name: Game Config
   m_EditorClassIdentifier: 
+  _paddleConfigs:
+  - {fileID: 11400000, guid: f74ece93e9fd6d14c94f382eaf85e757, type: 2}
+  - {fileID: 11400000, guid: d0fd7d12b6d12e9439fd7045d167cf80, type: 2}
+  - {fileID: 11400000, guid: af6264e7791b4af4fbf1a17d160c14f7, type: 2}
+  - {fileID: 11400000, guid: 11eff866f9ea93c4889f5b0869e18d95, type: 2}
+  - {fileID: 11400000, guid: 898c32f702ed6bf4eb0fb77228255705, type: 2}
+  - {fileID: 11400000, guid: 6ed03dfc41b1a6942a31bcbce7dea91b, type: 2}
+  - {fileID: 11400000, guid: 7267a467aeb95d4429b6f8dfe5eeb02e, type: 2}
+  - {fileID: 11400000, guid: 2eb3d96725a0e144ebbab3d4c7044938, type: 2}
+  - {fileID: 11400000, guid: 537d08514d61d61448c0ded9be842625, type: 2}
+  - {fileID: 11400000, guid: 44d19043fbc49594bb6c3dd325d4d3f1, type: 2}
+  <Arena>k__BackingField: {fileID: 180816858414224827, guid: e37668347b1892845b30cad5ff621eaf, type: 3}
   <LevelsGraph>k__BackingField:
     _nodes:
     - _levelConfigs:

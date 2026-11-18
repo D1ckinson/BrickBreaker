@@ -1,4 +1,5 @@
 using Assets.Game.Scripts.Configs;
+using Assets.Game.Scripts.Controllers;
 using Assets.Game.Scripts.Core;
 using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Factories;
@@ -33,15 +34,17 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<NodePainter>(Lifetime.Singleton);
         builder.Register<NodeClicker>(Lifetime.Singleton);
         builder.Register<ProgressSaver>(Lifetime.Singleton);
-        builder.Register<CameraFactory>(Lifetime.Singleton);
         builder.Register<SettingsSaver>(Lifetime.Singleton);
-        builder.Register<WindowFactory>(Lifetime.Singleton);
         builder.Register<SettingApplier>(Lifetime.Singleton);
         builder.Register<CameraAnimator>(Lifetime.Singleton);
         builder.Register<WindowProvider>(Lifetime.Singleton);
         builder.Register<SaveInitializer>(Lifetime.Singleton);
         builder.Register<TransitionRequest>(Lifetime.Singleton);
         builder.Register<LevelsGraphViewBuilder>(Lifetime.Singleton);
+
+        builder.Register<CameraFactory>(Lifetime.Singleton);
+        builder.Register<WindowFactory>(Lifetime.Singleton);
+        builder.Register<PaddleFactory>(Lifetime.Singleton);
 
         builder.Register<InputReader>(Lifetime.Singleton)
             .AsSelf()
