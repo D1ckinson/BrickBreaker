@@ -11,8 +11,9 @@ GameObject:
   - component: {fileID: 7225071762134903847}
   - component: {fileID: 1797499139354935450}
   - component: {fileID: 6175993303440992053}
-  - component: {fileID: 2149307643745933914}
   - component: {fileID: 9086356748587506740}
+  - component: {fileID: 2149307643745933914}
+  - component: {fileID: 7852924316834363533}
   m_Layer: 0
   m_Name: Paddle 1
   m_TagString: Untagged
@@ -86,6 +87,20 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &9086356748587506740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8405928838071958135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8480fd2bfeb172e44aee3a31405bc1e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _meshRenderer: {fileID: 6175993303440992053}
+  <Rigidbody>k__BackingField: {fileID: 7852924316834363533}
 --- !u!136 &2149307643745933914
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -109,15 +124,30 @@ CapsuleCollider:
   m_Height: 1.3965977
   m_Direction: 0
   m_Center: {x: 0, y: 0.10104233, z: -1.5250858e-15}
---- !u!114 &9086356748587506740
-MonoBehaviour:
+--- !u!54 &7852924316834363533
+Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8405928838071958135}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8480fd2bfeb172e44aee3a31405bc1e2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0

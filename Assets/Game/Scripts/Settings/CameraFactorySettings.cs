@@ -12,5 +12,9 @@ namespace Assets.Game.Scripts.Settings
         [field: Min(30f)]
         [field: SerializeField]
         public float FOV { get; private set; } = 60f;
+
+        [field: Min(30f)]
+        [field: SerializeField]
+        public Vector3 GameCameraRotation { get; private set; } = new(52f, 0f, 0f);
     }
 }

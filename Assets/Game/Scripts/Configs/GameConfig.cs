@@ -1,7 +1,9 @@
 ﻿using System.Collections.Generic;
 using Assets.Game.Scripts.Data;
+using Assets.Game.Scripts.Enums;
 using Assets.Game.Scripts.Settings;
 using Assets.Game.Scripts.Views;
+using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Configs
@@ -11,6 +13,9 @@ namespace Assets.Game.Scripts.Configs
     {
         [field: SerializeField]
         private PaddleConfig[] _paddleConfigs;
+
+        [field: SerializeField]
+        private SerializedDictionary<Stat, float> _defaultStats;
 
         [field: Space]
         [field: SerializeField]
@@ -42,8 +47,13 @@ namespace Assets.Game.Scripts.Configs
 
         [field: Space]
         [field: SerializeField]
+        public PaddleControllerSettings PaddleControllerSettings { get; private set; }
+
+        [field: Space]
+        [field: SerializeField]
         public LevelsGraphViewBuilderSettings LevelsGraphViewBuilderSettings { get; private set; }
 
         public IReadOnlyList<PaddleConfig> PaddleConfigs => _paddleConfigs;
+        public IReadOnlyDictionary<Stat, float> DefaultStats => _defaultStats;
     }
 }

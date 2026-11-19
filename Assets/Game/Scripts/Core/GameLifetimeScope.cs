@@ -1,6 +1,7 @@
 using Assets.Game.Scripts.Configs;
 using Assets.Game.Scripts.Controllers;
 using Assets.Game.Scripts.Core;
+using Assets.Game.Scripts.Data;
 using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Factories;
 using Assets.Game.Scripts.Services;
@@ -46,12 +47,17 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<WindowFactory>(Lifetime.Singleton);
         builder.Register<PaddleFactory>(Lifetime.Singleton);
 
+        builder.Register<StatsContainer>(Lifetime.Singleton)
+            .As<IReadOnlyStatsContainer>()
+            .AsSelf();
+
         builder.Register<InputReader>(Lifetime.Singleton)
-            .AsSelf()
-            .As<IReadOnlyInputReader>();
+            .As<IReadOnlyInputReader>()
+            .AsSelf();
 
         builder.RegisterEntryPoint<SaveData>().AsSelf();
         builder.RegisterEntryPoint<CameraController>().AsSelf();
+        builder.RegisterEntryPoint<PaddleController>().AsSelf();
 
         builder.Register<MenuHUDPresenter>(Lifetime.Singleton);
         builder.Register<MenuWindowPresenter>(Lifetime.Singleton);

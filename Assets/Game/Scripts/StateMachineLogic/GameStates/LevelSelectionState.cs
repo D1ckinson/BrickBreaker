@@ -93,7 +93,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             LevelsGraphView graphView = _levelsGraphViewBuilder.Build();
 
             int levelIndex = _saveData.FirstLockLevelIndex;
-            CinemachineCamera camera = _cameraFactory.Create();
+            CinemachineCamera camera = _cameraFactory.CreateCamera();
             Vector3 position = graphView.Nodes[levelIndex].transform.position;
 
             _cameraController.SetCamera(camera, position);

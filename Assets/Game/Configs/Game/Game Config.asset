@@ -23,6 +23,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2eb3d96725a0e144ebbab3d4c7044938, type: 2}
   - {fileID: 11400000, guid: 537d08514d61d61448c0ded9be842625, type: 2}
   - {fileID: 11400000, guid: 44d19043fbc49594bb6c3dd325d4d3f1, type: 2}
+  _defaultStats:
+    _serializedList:
+    - Key: 1
+      Value: 10
   <Arena>k__BackingField: {fileID: 180816858414224827, guid: e37668347b1892845b30cad5ff621eaf, type: 3}
   <LevelsGraph>k__BackingField:
     _nodes:
@@ -77,6 +81,7 @@ MonoBehaviour:
   <CameraFactorySettings>k__BackingField:
     <CameraPrefab>k__BackingField: {fileID: 1339883269367539990, guid: 07170e62488981f4fb8e2274099b356f, type: 3}
     <FOV>k__BackingField: 60
+    <GameCameraRotation>k__BackingField: {x: 52, y: 0, z: 0}
   <SettingApplierSettings>k__BackingField:
     <EnableSoundValue>k__BackingField: 0
     <DisableSoundValue>k__BackingField: -80
@@ -93,6 +98,10 @@ MonoBehaviour:
     <StopSpeedSquared>k__BackingField: 0.000001
     <BoundsX>k__BackingField: {x: -20, y: 20}
     <BoundsZ>k__BackingField: {x: -25, y: 66}
+  <PaddleControllerSettings>k__BackingField:
+    <OffsetZ>k__BackingField: 1
+    <LockX>k__BackingField: {x: -8, y: 8}
+    <LockZ>k__BackingField: {x: -9.4, y: -3}
   <LevelsGraphViewBuilderSettings>k__BackingField:
     <LineOffset>k__BackingField: 1
     <NodeOffset>k__BackingField: {x: 8.5, y: 5}
