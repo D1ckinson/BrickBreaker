@@ -1,6 +1,5 @@
 using Assets.Game.Scripts.Configs;
 using Assets.Game.Scripts.Controllers;
-using Assets.Game.Scripts.Core;
 using Assets.Game.Scripts.Data;
 using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Factories;
@@ -12,63 +11,67 @@ using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
-public class GameLifetimeScope : LifetimeScope
+namespace Assets.Game.Scripts.Core
 {
-    [SerializeField] private UIConfig _uiConfig;
-    [SerializeField] private GameConfig _gameConfig;
-    [SerializeField] private AudioConfig _audioConfig;
-
-    protected override void Awake()
+    public class GameLifetimeScope : LifetimeScope
     {
-        this.DontDestroyOnLoad();
-        base.Awake();
-    }
+        [SerializeField] private UIConfig _uiConfig;
+        [SerializeField] private GameConfig _gameConfig;
+        [SerializeField] private AudioConfig _audioConfig;
 
-    protected override void Configure(IContainerBuilder builder)
-    {
-        builder.RegisterInstance(_uiConfig);
-        builder.RegisterInstance(_gameConfig);
-        builder.RegisterInstance(_audioConfig);
+        protected override void Awake()
+        {
+            this.DontDestroyOnLoad();
+            base.Awake();
+        }
 
-        builder.Register<SceneLoader>(Lifetime.Singleton);
-        builder.Register<AudioPlayer>(Lifetime.Singleton);
-        builder.Register<NodePainter>(Lifetime.Singleton);
-        builder.Register<NodeClicker>(Lifetime.Singleton);
-        builder.Register<ProgressSaver>(Lifetime.Singleton);
-        builder.Register<SettingsSaver>(Lifetime.Singleton);
-        builder.Register<SettingApplier>(Lifetime.Singleton);
-        builder.Register<CameraAnimator>(Lifetime.Singleton);
-        builder.Register<WindowProvider>(Lifetime.Singleton);
-        builder.Register<SaveInitializer>(Lifetime.Singleton);
-        builder.Register<TransitionRequest>(Lifetime.Singleton);
-        builder.Register<LevelsGraphViewBuilder>(Lifetime.Singleton);
+        protected override void Configure(IContainerBuilder builder)
+        {
+            builder.RegisterInstance(_uiConfig);
+            builder.RegisterInstance(_gameConfig);
+            builder.RegisterInstance(_audioConfig);
 
-        builder.Register<CameraFactory>(Lifetime.Singleton);
-        builder.Register<WindowFactory>(Lifetime.Singleton);
-        builder.Register<PaddleFactory>(Lifetime.Singleton);
+            builder.Register<SceneLoader>(Lifetime.Singleton);
+            builder.Register<AudioPlayer>(Lifetime.Singleton);
+            builder.Register<NodePainter>(Lifetime.Singleton);
+            builder.Register<NodeClicker>(Lifetime.Singleton);
+            builder.Register<ProgressSaver>(Lifetime.Singleton);
+            builder.Register<SettingsSaver>(Lifetime.Singleton);
+            builder.Register<SettingApplier>(Lifetime.Singleton);
+            builder.Register<CameraAnimator>(Lifetime.Singleton);
+            builder.Register<WindowProvider>(Lifetime.Singleton);
+            builder.Register<SaveInitializer>(Lifetime.Singleton);
+            builder.Register<TransitionRequest>(Lifetime.Singleton);
+            builder.Register<LevelsGraphViewBuilder>(Lifetime.Singleton);
 
-        builder.Register<StatsContainer>(Lifetime.Singleton)
-            .As<IReadOnlyStatsContainer>()
-            .AsSelf();
+            builder.Register<BallFactory>(Lifetime.Singleton);
+            builder.Register<CameraFactory>(Lifetime.Singleton);
+            builder.Register<WindowFactory>(Lifetime.Singleton);
+            builder.Register<PaddleFactory>(Lifetime.Singleton);
 
-        builder.Register<InputReader>(Lifetime.Singleton)
-            .As<IReadOnlyInputReader>()
-            .AsSelf();
+            builder.Register<StatsContainer>(Lifetime.Singleton)
+                .As<IReadOnlyStatsContainer>()
+                .AsSelf();
 
-        builder.RegisterEntryPoint<SaveData>().AsSelf();
-        builder.RegisterEntryPoint<CameraController>().AsSelf();
-        builder.RegisterEntryPoint<PaddleController>().AsSelf();
+            builder.Register<InputReader>(Lifetime.Singleton)
+                .As<IReadOnlyInputReader>()
+                .AsSelf();
 
-        builder.Register<MenuHUDPresenter>(Lifetime.Singleton);
-        builder.Register<MenuWindowPresenter>(Lifetime.Singleton);
-        builder.Register<LevelPreviewWindowPresenter>(Lifetime.Singleton);
+            builder.RegisterEntryPoint<SaveData>().AsSelf();
+            builder.RegisterEntryPoint<CameraController>().AsSelf();
+            builder.RegisterEntryPoint<PaddleController>().AsSelf();
 
-        builder.Register<MenuState>(Lifetime.Singleton);
-        builder.Register<GameState>(Lifetime.Singleton);
-        builder.Register<LevelSelectionState>(Lifetime.Singleton);
+            builder.Register<MenuHUDPresenter>(Lifetime.Singleton);
+            builder.Register<MenuWindowPresenter>(Lifetime.Singleton);
+            builder.Register<LevelPreviewWindowPresenter>(Lifetime.Singleton);
 
-        builder.Register<StateMachine>(Lifetime.Singleton);
+            builder.Register<MenuState>(Lifetime.Singleton);
+            builder.Register<GameState>(Lifetime.Singleton);
+            builder.Register<LevelSelectionState>(Lifetime.Singleton);
 
-        builder.RegisterEntryPoint<Bootstrap>();
+            builder.Register<StateMachine>(Lifetime.Singleton);
+
+            builder.RegisterEntryPoint<Bootstrap>();
+        }
     }
 }

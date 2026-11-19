@@ -35,5 +35,10 @@ namespace Assets.Game.Scripts.Extensions
         {
             component.transform.position = position;
         }
+
+        public static void SetParent(this Component component, Component parent = null)
+        {
+            component.transform.SetParent(parent == null ? null : parent.transform);
+        }
     }
 }

@@ -12,6 +12,9 @@ namespace Assets.Game.Scripts.Configs
     public class GameConfig : ScriptableObject
     {
         [field: SerializeField]
+        private Ball[] _ballPrefabs;
+
+        [field: SerializeField]
         private PaddleConfig[] _paddleConfigs;
 
         [field: SerializeField]
@@ -51,9 +54,15 @@ namespace Assets.Game.Scripts.Configs
 
         [field: Space]
         [field: SerializeField]
+        public BallSpeedNormalizerSettings BallSpeedNormalizerSettings { get; private set; }
+
+        [field: Space]
+        [field: SerializeField]
         public LevelsGraphViewBuilderSettings LevelsGraphViewBuilderSettings { get; private set; }
 
+        public IReadOnlyList<Ball> BallPrefabs => _ballPrefabs;
         public IReadOnlyList<PaddleConfig> PaddleConfigs => _paddleConfigs;
         public IReadOnlyDictionary<Stat, float> DefaultStats => _defaultStats;
+
     }
 }

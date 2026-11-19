@@ -49,8 +49,22 @@ namespace Assets.Game.Scripts.Controllers
             Vector3 position = _paddle.transform.position;
             _movePoint = new(position.x, position.z);
 
+            _inputReader.Click -= OnClick;
+            _inputReader.Click += OnClick;
+
             _inputReader.Hovering -= OnHovering;
             _inputReader.Hovering += OnHovering;
+        }
+
+        private void OnClick(Vector2 _)
+        {
+            if (_paddle == null)
+            {
+                return;
+            }
+
+            Vector3 launchForce = Vector3.forward * _statsContainer.Stats[Stat.LaunchForce];
+            _paddle.LaunchBall(launchForce);
         }
 
         public void FixedTick()
@@ -78,6 +92,7 @@ namespace Assets.Game.Scripts.Controllers
 
         public void Dispose()
         {
+            _inputReader.Click -= OnClick;
             _inputReader.Hovering -= OnHovering;
         }
 

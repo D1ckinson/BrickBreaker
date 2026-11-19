@@ -1,4 +1,5 @@
 {
+    "BallIndex": 0,
     "MoneyCount": 0,
     "PaddleIndex": 0,
     "BricksSmashCount": 0,
@@ -116,5 +117,5 @@
             "IsCompleted": false
         }
     ],
-    "idSave": 19
+    "idSave": 33
 }

@@ -2,6 +2,7 @@
 {
     public interface ISaveData
     {
+        int BallIndex { get; }
         int MoneyCount { get; }
         int PaddleIndex { get; }
         int BricksSmashCount { get; }

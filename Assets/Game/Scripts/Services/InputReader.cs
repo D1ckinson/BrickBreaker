@@ -85,11 +85,6 @@ namespace Assets.Game.Scripts.Services
 
         private void OnClickPerformed(InputAction.CallbackContext context)
         {
-            if (_pointerPosition == Vector2.zero)
-            {
-                Dragging?.Invoke(Vector2.zero);
-            }
-
             _pointerPosition = context.ReadValue<Vector2>();
         }
     }

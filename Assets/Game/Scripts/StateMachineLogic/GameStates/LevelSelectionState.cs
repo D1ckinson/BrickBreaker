@@ -74,6 +74,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         public void Exit()
         {
             Unsubscribe();
+            _inputReader.Disable();
             _nodeClicker.Disable();
         }
 

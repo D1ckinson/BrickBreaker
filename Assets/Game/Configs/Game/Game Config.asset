@@ -12,6 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 329709d9dc1d6144f9db203747ef3b27, type: 3}
   m_Name: Game Config
   m_EditorClassIdentifier: 
+  _ballPrefabs:
+  - {fileID: 4993807481207384449, guid: b213f1ee34a23fb4fb9fbbd36c74ec42, type: 3}
+  - {fileID: 4993807481207384449, guid: c8c970dd5ab47a74ea43e449953d3240, type: 3}
+  - {fileID: 4993807481207384449, guid: b993f76ee9e93a24b8a1ba5a8e503831, type: 3}
+  - {fileID: 4993807481207384449, guid: 4de3b4acf8d50e14ba329edd2e7e99b5, type: 3}
+  - {fileID: 4993807481207384449, guid: 94e6893f78db97b43be05f546ff00787, type: 3}
+  - {fileID: 4993807481207384449, guid: 54c05698e35b92e45bd33ae059c93258, type: 3}
+  - {fileID: 4993807481207384449, guid: dc3678c9dcebbcb4e838b84e0ecf0db2, type: 3}
+  - {fileID: 4993807481207384449, guid: 7149a68907de0534a9bb8878561f21b0, type: 3}
+  - {fileID: 4993807481207384449, guid: 7f134e85af3fa774aada745245b83152, type: 3}
   _paddleConfigs:
   - {fileID: 11400000, guid: f74ece93e9fd6d14c94f382eaf85e757, type: 2}
   - {fileID: 11400000, guid: d0fd7d12b6d12e9439fd7045d167cf80, type: 2}
@@ -26,6 +36,10 @@ MonoBehaviour:
   _defaultStats:
     _serializedList:
     - Key: 1
+      Value: 30
+    - Key: 2
+      Value: 14
+    - Key: 3
       Value: 10
   <Arena>k__BackingField: {fileID: 180816858414224827, guid: e37668347b1892845b30cad5ff621eaf, type: 3}
   <LevelsGraph>k__BackingField:
@@ -86,7 +100,7 @@ MonoBehaviour:
     <EnableSoundValue>k__BackingField: 0
     <DisableSoundValue>k__BackingField: -80
   <CameraAnimatorSettings>k__BackingField:
-    <AnimationDuration>k__BackingField: 0.8
+    <AnimationDuration>k__BackingField: 1
     <Ease>k__BackingField: 4
     <StartOffset>k__BackingField: {x: 0, y: 40, z: 18}
     <StartRotation>k__BackingField: {x: 90, y: 0, z: 0}
@@ -102,6 +116,9 @@ MonoBehaviour:
     <OffsetZ>k__BackingField: 1
     <LockX>k__BackingField: {x: -8, y: 8}
     <LockZ>k__BackingField: {x: -9.4, y: -3}
+  <BallSpeedNormalizerSettings>k__BackingField:
+    <SmoothingRate>k__BackingField: 4
+    <SpeedTolerance>k__BackingField: 0.01
   <LevelsGraphViewBuilderSettings>k__BackingField:
     <LineOffset>k__BackingField: 1
     <NodeOffset>k__BackingField: {x: 8.5, y: 5}

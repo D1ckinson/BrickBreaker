@@ -24,6 +24,8 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
         private readonly GameConfig _gameConfig;
         private readonly SceneLoader _sceneLoader;
+        private readonly InputReader _inputReader;
+        private readonly BallFactory _ballFactory;
         private readonly PaddleFactory _paddleFactory;
         private readonly CameraFactory _cameraFactory;
         private readonly PaddleController _paddleController;
@@ -32,6 +34,8 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         public GameState(
             GameConfig gameConfig,
             SceneLoader sceneLoader,
+            InputReader inputReader,
+            BallFactory ballFactory,
             PaddleFactory paddleFactory,
             CameraFactory cameraFactory,
             PaddleController paddleController,
@@ -39,6 +43,8 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         {
             _gameConfig = gameConfig.ThrowIfNull();
             _sceneLoader = sceneLoader.ThrowIfNull();
+            _inputReader = inputReader.ThrowIfNull();
+            _ballFactory = ballFactory.ThrowIfNull();
             _paddleFactory = paddleFactory.ThrowIfNull();
             _cameraFactory = cameraFactory.ThrowIfNull();
             _paddleController = paddleController.ThrowIfNull();
@@ -67,12 +73,16 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             }
 
             Arena arena = _gameConfig.Arena.Instantiate();
+            Ball ball = _ballFactory.Create(_saveData.BallIndex);
+
             Paddle paddle = _paddleFactory.Create(_saveData.PaddleIndex);
             paddle.SetPosition(arena.PaddlePoint);
+            paddle.AttachBall(ball);
 
             CinemachineCamera camera = _cameraFactory.CreateGameCamera();
             camera.SetPosition(arena.CameraPoint);
 
+            _inputReader.Enable();
             _paddleController.Control(paddle, Camera.main);
         }
 

@@ -24,6 +24,7 @@ namespace Assets.Game.Scripts.Services
 
         public SavesYG Saves { get; }
 
+        public int BallIndex => Saves.BallIndex;
         public int MoneyCount => Saves.MoneyCount;
         public int PaddleIndex => Saves.PaddleIndex;
         public int BricksSmashCount => Saves.BricksSmashCount;
@@ -33,6 +34,7 @@ namespace Assets.Game.Scripts.Services
         public bool IsMusicEnable => Saves.IsMusicEnable;
 
         public IReadOnlyLevelData[] LevelData => Saves.LevelData;
+
 
         public void Tick()
         {

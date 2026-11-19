@@ -4,6 +4,7 @@ namespace YG
 {
     public partial class SavesYG
     {
+        public int BallIndex;
         public int MoneyCount;
         public int PaddleIndex;
         public int BricksSmashCount;

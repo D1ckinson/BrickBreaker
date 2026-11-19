@@ -4,5 +4,7 @@
     {
         None,
         PaddleSpeed,
+        LaunchForce,
+        BallSpeed,
     }
 }
