@@ -20,7 +20,6 @@ namespace Assets.Game.Scripts.Components
         private void FixedUpdate()
         {
             if (_settings == null ||
-                _rigidbody == null ||
                 _statsContainer == null)
             {
                 return;

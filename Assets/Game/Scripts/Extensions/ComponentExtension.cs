@@ -40,5 +40,10 @@ namespace Assets.Game.Scripts.Extensions
         {
             component.transform.SetParent(parent == null ? null : parent.transform);
         }
+
+        public static void DestroyGameObject(this Component component)
+        {
+            Object.Destroy(component.gameObject);
+        }
     }
 }

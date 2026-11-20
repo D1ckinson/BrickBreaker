@@ -48,7 +48,8 @@ namespace Assets.Game.Scripts.Services
             .Join(camera.DORotate(
                     _settings.EndRotation,
                     duration)
-                .SetEase(ease));
+                .SetEase(ease))
+            .SetLink(camera.gameObject);
 
             return _tween.ToUniTask(cancellationToken: token);
         }
@@ -64,7 +65,8 @@ namespace Assets.Game.Scripts.Services
 
             _tween?.Kill();
             _tween = camera.DOMove(position, _settings.AnimationDuration)
-                .SetEase(_settings.Ease);
+                .SetEase(_settings.Ease)
+                .SetLink(camera.gameObject);
 
             return _tween.ToUniTask(cancellationToken: token);
         }

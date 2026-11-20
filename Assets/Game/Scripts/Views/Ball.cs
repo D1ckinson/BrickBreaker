@@ -1,10 +1,24 @@
-﻿using UnityEngine;
+﻿using System;
+using Assets.Game.Scripts.Tools;
+using UnityEngine;
 
 namespace Assets.Game.Scripts.Views
 {
-    public class Ball : MonoBehaviour
+    public class Ball : MonoBehaviour, IPoolable<Ball>
     {
         [SerializeField] private Rigidbody _rigidbody;
+
+        public event Action<Ball> Deactivated;
+
+        private void OnEnable()
+        {
+            _rigidbody.velocity = Vector3.zero;
+        }
+
+        private void OnDisable()
+        {
+            Deactivated?.Invoke(this);
+        }
 
         public void DisablePhysic()
         {

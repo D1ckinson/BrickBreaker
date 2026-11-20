@@ -22,29 +22,29 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
     {
         private readonly CancellationTokenSource _tokenSource = new();
 
+        private readonly Pool<Ball> _ballPool;
         private readonly GameConfig _gameConfig;
         private readonly SceneLoader _sceneLoader;
         private readonly InputReader _inputReader;
-        private readonly BallFactory _ballFactory;
         private readonly PaddleFactory _paddleFactory;
         private readonly CameraFactory _cameraFactory;
         private readonly PaddleController _paddleController;
         private readonly ISaveData _saveData;
 
         public GameState(
+            Pool<Ball> ballPool,
             GameConfig gameConfig,
             SceneLoader sceneLoader,
             InputReader inputReader,
-            BallFactory ballFactory,
             PaddleFactory paddleFactory,
             CameraFactory cameraFactory,
             PaddleController paddleController,
             ISaveData saveData)
         {
+            _ballPool = ballPool.ThrowIfNull();
             _gameConfig = gameConfig.ThrowIfNull();
             _sceneLoader = sceneLoader.ThrowIfNull();
             _inputReader = inputReader.ThrowIfNull();
-            _ballFactory = ballFactory.ThrowIfNull();
             _paddleFactory = paddleFactory.ThrowIfNull();
             _cameraFactory = cameraFactory.ThrowIfNull();
             _paddleController = paddleController.ThrowIfNull();
@@ -72,8 +72,8 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
                 return;
             }
 
+            Ball ball = _ballPool.Get();
             Arena arena = _gameConfig.Arena.Instantiate();
-            Ball ball = _ballFactory.Create(_saveData.BallIndex);
 
             Paddle paddle = _paddleFactory.Create(_saveData.PaddleIndex);
             paddle.SetPosition(arena.PaddlePoint);

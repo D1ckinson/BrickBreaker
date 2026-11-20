@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Assets.Game.Scripts.Configs;
+using Assets.Game.Scripts.Data;
 using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.Views;
@@ -9,24 +10,27 @@ using VContainer.Unity;
 namespace Assets.Game.Scripts.Factories
 {
     [UnityEngine.Scripting.Preserve]
-    public class BallFactory
+    public class BallFactory : IFactory<Ball>
     {
+        private readonly ISaveData _saveData;
         private readonly IObjectResolver _resolver;
         private readonly IReadOnlyList<Ball> _balls;
 
-        public BallFactory(GameConfig gameConfig, IObjectResolver resolver)
+        public BallFactory(
+            GameConfig gameConfig,
+            ISaveData saveData,
+            IObjectResolver resolver)
         {
             gameConfig.ThrowIfNull();
+            _saveData = saveData.ThrowIfNull();
             _resolver = resolver.ThrowIfNull();
 
             _balls = gameConfig.BallPrefabs;
         }
 
-        public Ball Create(int ballIndex)
+        public Ball Create()
         {
-            ballIndex.ThrowIfNegative();
-
-            return _resolver.Instantiate(_balls[ballIndex]);
+            return _resolver.Instantiate(_balls[_saveData.BallIndex]);
         }
     }
 }

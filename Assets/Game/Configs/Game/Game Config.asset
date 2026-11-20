@@ -115,10 +115,10 @@ MonoBehaviour:
   <PaddleControllerSettings>k__BackingField:
     <OffsetZ>k__BackingField: 1
     <LockX>k__BackingField: {x: -8, y: 8}
-    <LockZ>k__BackingField: {x: -9.4, y: -3}
+    <LockZ>k__BackingField: {x: -9, y: -3}
   <BallSpeedNormalizerSettings>k__BackingField:
     <SmoothingRate>k__BackingField: 4
-    <SpeedTolerance>k__BackingField: 0.01
+    <SpeedTolerance>k__BackingField: 0.05
   <LevelsGraphViewBuilderSettings>k__BackingField:
     <LineOffset>k__BackingField: 1
     <NodeOffset>k__BackingField: {x: 8.5, y: 5}

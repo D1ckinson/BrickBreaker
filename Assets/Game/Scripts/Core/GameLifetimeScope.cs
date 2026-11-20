@@ -6,7 +6,9 @@ using Assets.Game.Scripts.Factories;
 using Assets.Game.Scripts.Services;
 using Assets.Game.Scripts.StateMachineLogic.Base;
 using Assets.Game.Scripts.StateMachineLogic.GameStates;
+using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.UI.Presenters;
+using Assets.Game.Scripts.Views;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -31,6 +33,8 @@ namespace Assets.Game.Scripts.Core
             builder.RegisterInstance(_gameConfig);
             builder.RegisterInstance(_audioConfig);
 
+            builder.Register<Pool<Ball>>(Lifetime.Singleton);
+
             builder.Register<SceneLoader>(Lifetime.Singleton);
             builder.Register<AudioPlayer>(Lifetime.Singleton);
             builder.Register<NodePainter>(Lifetime.Singleton);
@@ -44,10 +48,10 @@ namespace Assets.Game.Scripts.Core
             builder.Register<TransitionRequest>(Lifetime.Singleton);
             builder.Register<LevelsGraphViewBuilder>(Lifetime.Singleton);
 
-            builder.Register<BallFactory>(Lifetime.Singleton);
             builder.Register<CameraFactory>(Lifetime.Singleton);
             builder.Register<WindowFactory>(Lifetime.Singleton);
             builder.Register<PaddleFactory>(Lifetime.Singleton);
+            builder.Register<IFactory<Ball>, BallFactory>(Lifetime.Singleton);
 
             builder.Register<StatsContainer>(Lifetime.Singleton)
                 .As<IReadOnlyStatsContainer>()
