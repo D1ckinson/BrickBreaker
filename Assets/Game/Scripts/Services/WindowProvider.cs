@@ -39,6 +39,15 @@ namespace Assets.Game.Scripts.Services
             return (T)data.Instance;
         }
 
+        public bool TryGet<T>(out T window)
+            where T : Window
+        {
+            WindowData data = _windows[typeof(T)];
+            window = (T)data.Instance;
+
+            return window != null;
+        }
+
         private class WindowData
         {
             public readonly Window Prefab;

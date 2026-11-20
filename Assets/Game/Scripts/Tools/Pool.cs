@@ -18,9 +18,16 @@ namespace Assets.Game.Scripts.Tools
             _factory = factory.ThrowIfNull();
         }
 
+        public int ActiveCount => _active.Count;
+
         public T Get()
         {
-            T item = _stack.Count > 0 ? _stack.Pop() : Create();
+            T item = null;
+
+            while (item == null)
+            {
+                item = _stack.Count > 0 ? _stack.Pop() : Create();
+            }
 
             _active.Add(item);
             item.Enable();

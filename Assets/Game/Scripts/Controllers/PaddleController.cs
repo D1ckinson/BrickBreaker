@@ -56,15 +56,13 @@ namespace Assets.Game.Scripts.Controllers
             _inputReader.Hovering += OnHovering;
         }
 
-        private void OnClick(Vector2 _)
+        public void Uncontrol()
         {
-            if (_paddle == null)
-            {
-                return;
-            }
+            _inputReader.Click -= OnClick;
+            _inputReader.Hovering -= OnHovering;
 
-            Vector3 launchForce = Vector3.forward * _statsContainer.Stats[Stat.LaunchForce];
-            _paddle.LaunchBall(launchForce);
+            _paddle = null;
+            _camera = null;
         }
 
         public void FixedTick()
@@ -92,8 +90,18 @@ namespace Assets.Game.Scripts.Controllers
 
         public void Dispose()
         {
-            _inputReader.Click -= OnClick;
-            _inputReader.Hovering -= OnHovering;
+            Uncontrol();
+        }
+
+        private void OnClick(Vector2 _)
+        {
+            if (_paddle == null)
+            {
+                return;
+            }
+
+            Vector3 launchForce = Vector3.forward * _statsContainer.Stats[Stat.LaunchForce];
+            _paddle.LaunchBall(launchForce);
         }
 
         private void OnHovering(Vector2 point)

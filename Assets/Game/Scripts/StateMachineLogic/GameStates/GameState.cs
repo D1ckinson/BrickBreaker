@@ -9,6 +9,7 @@ using Assets.Game.Scripts.Factories;
 using Assets.Game.Scripts.Services;
 using Assets.Game.Scripts.StateMachineLogic.Base;
 using Assets.Game.Scripts.Tools;
+using Assets.Game.Scripts.UI.Windows;
 using Assets.Game.Scripts.Views;
 using Cysharp.Threading.Tasks;
 using Unity.Cinemachine;
@@ -28,8 +29,12 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         private readonly InputReader _inputReader;
         private readonly PaddleFactory _paddleFactory;
         private readonly CameraFactory _cameraFactory;
+        private readonly WindowProvider _windowProvider;
         private readonly PaddleController _paddleController;
+        private readonly TransitionRequest _transitionRequest;
         private readonly ISaveData _saveData;
+
+        private int _bricksSmashedCount = 0;
 
         public GameState(
             Pool<Ball> ballPool,
@@ -38,7 +43,9 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             InputReader inputReader,
             PaddleFactory paddleFactory,
             CameraFactory cameraFactory,
+            WindowProvider windowProvider,
             PaddleController paddleController,
+            TransitionRequest transitionRequest,
             ISaveData saveData)
         {
             _ballPool = ballPool.ThrowIfNull();
@@ -47,7 +54,9 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _inputReader = inputReader.ThrowIfNull();
             _paddleFactory = paddleFactory.ThrowIfNull();
             _cameraFactory = cameraFactory.ThrowIfNull();
+            _windowProvider = windowProvider.ThrowIfNull();
             _paddleController = paddleController.ThrowIfNull();
+            _transitionRequest = transitionRequest.ThrowIfNull();
             _saveData = saveData.ThrowIfNull();
         }
 
@@ -72,7 +81,10 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
                 return;
             }
 
+            _bricksSmashedCount = 0;
+
             Ball ball = _ballPool.Get();
+            ball.Deactivated += OnDeactivated;
             Arena arena = _gameConfig.Arena.Instantiate();
 
             Paddle paddle = _paddleFactory.Create(_saveData.PaddleIndex);
@@ -88,11 +100,53 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
         public void Exit()
         {
+            if (_windowProvider.TryGet(out GameOverWindow window))
+            {
+                window.ExitButton.Unsubscribe(OnExitButtonClick);
+                window.RestartButton.Unsubscribe(OnRestartButtonClick);
+            }
+
+            _paddleController.Uncontrol();
         }
 
         public void Dispose()
         {
             _tokenSource.Cancel();
+
+            if (_windowProvider.TryGet(out GameOverWindow window))
+            {
+                window.ExitButton.Unsubscribe(OnExitButtonClick);
+                window.RestartButton.Unsubscribe(OnRestartButtonClick);
+            }
+        }
+
+        private void OnDeactivated(Ball _)
+        {
+            if (_ballPool.ActiveCount > 0)
+            {
+                return;
+            }
+
+            _inputReader.Disable();
+
+            GameOverWindow gameOverWindow = _windowProvider.Get<GameOverWindow>();
+            gameOverWindow.BricksSmashedText.SetText(_bricksSmashedCount);
+
+            gameOverWindow.ExitButton.Unsubscribe(OnExitButtonClick);
+            gameOverWindow.RestartButton.Unsubscribe(OnRestartButtonClick);
+
+            gameOverWindow.ExitButton.Subscribe(OnExitButtonClick);
+            gameOverWindow.RestartButton.Subscribe(OnRestartButtonClick);
+        }
+
+        private void OnExitButtonClick()
+        {
+            _transitionRequest.Request<MenuState>();
+        }
+
+        private void OnRestartButtonClick()
+        {
+            OnEnter().Forget();
         }
     }
 }
