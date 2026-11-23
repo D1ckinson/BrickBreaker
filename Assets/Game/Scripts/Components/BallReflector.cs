@@ -12,14 +12,6 @@ namespace Assets.Game.Scripts.Components
 
         private Vector3 _velocity;
 
-        private void Awake()
-        {
-            if (_rigidbody == null)
-            {
-                _rigidbody = GetComponent<Rigidbody>();
-            }
-        }
-
         private void FixedUpdate()
         {
             if (_rigidbody.velocity.sqrMagnitude > 0.001f)

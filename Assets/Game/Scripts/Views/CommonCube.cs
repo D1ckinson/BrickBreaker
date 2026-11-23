@@ -1,4 +1,5 @@
-﻿using Assets.Game.Scripts.Extensions;
+﻿using System;
+using Assets.Game.Scripts.Extensions;
 
 namespace Assets.Game.Scripts.Views
 {
@@ -6,6 +7,8 @@ namespace Assets.Game.Scripts.Views
     {
         public override void Hit()
         {
+            CallHited();
+
             this.DestroyGameObject();
         }
     }

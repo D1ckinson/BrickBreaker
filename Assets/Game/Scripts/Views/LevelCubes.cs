@@ -1,5 +1,8 @@
 ﻿using System;
+using Assets.Game.Scripts.Components;
 using Assets.Game.Scripts.Extensions;
+using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Views
@@ -34,6 +37,24 @@ namespace Assets.Game.Scripts.Views
         {
             cube.Destroyed -= OnCubeDestroyed;
             CubeDestroyed?.Invoke(cube.transform.position);
+        }
+
+        //
+        [ContextMenu(nameof(AddCubesToMoveParts))]
+        public void AddCubesToMoveParts()
+        {
+            foreach (MovePart movePart in GetComponentsInChildren<MovePart>())
+            {
+                movePart.AddCubes();
+            }
+
+            EditorUtility.SetDirty(gameObject);
+            PrefabStage prefabStage = PrefabStageUtility.GetCurrentPrefabStage();
+
+            if (prefabStage != null)
+            {
+                EditorSceneManager.MarkSceneDirty(prefabStage.scene);
+            }
         }
     }
 }
