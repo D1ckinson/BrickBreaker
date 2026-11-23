@@ -33,7 +33,7 @@ namespace Assets.Game.Scripts.Core
             builder.RegisterInstance(_gameConfig);
             builder.RegisterInstance(_audioConfig);
 
-            builder.Register<Pool<Ball>>(Lifetime.Singleton);
+            builder.Register<GameSession>(Lifetime.Singleton);
 
             builder.Register<SceneLoader>(Lifetime.Singleton);
             builder.Register<AudioPlayer>(Lifetime.Singleton);

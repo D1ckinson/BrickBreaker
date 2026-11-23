@@ -22,12 +22,7 @@ namespace Assets.Game.Scripts.Tools
 
         public T Get()
         {
-            T item = null;
-
-            while (item == null)
-            {
-                item = _stack.Count > 0 ? _stack.Pop() : Create();
-            }
+            T item = _stack.Count > 0 ? _stack.Pop() : Create();
 
             _active.Add(item);
             item.Enable();

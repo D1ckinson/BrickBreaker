@@ -1,19 +1,13 @@
 ﻿using System;
 using System.Threading;
-using Assets.Game.Scripts.Configs;
-using Assets.Game.Scripts.Controllers;
-using Assets.Game.Scripts.Data;
+using Assets.Game.Scripts.Core;
 using Assets.Game.Scripts.Enums;
 using Assets.Game.Scripts.Extensions;
-using Assets.Game.Scripts.Factories;
 using Assets.Game.Scripts.Services;
 using Assets.Game.Scripts.StateMachineLogic.Base;
 using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.UI.Windows;
-using Assets.Game.Scripts.Views;
 using Cysharp.Threading.Tasks;
-using Unity.Cinemachine;
-using UnityEngine;
 using UnityEngine.Scripting;
 
 namespace Assets.Game.Scripts.StateMachineLogic.GameStates
@@ -23,41 +17,21 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
     {
         private readonly CancellationTokenSource _tokenSource = new();
 
-        private readonly Pool<Ball> _ballPool;
-        private readonly GameConfig _gameConfig;
+        private readonly GameSession _gameSession;
         private readonly SceneLoader _sceneLoader;
-        private readonly InputReader _inputReader;
-        private readonly PaddleFactory _paddleFactory;
-        private readonly CameraFactory _cameraFactory;
         private readonly WindowProvider _windowProvider;
-        private readonly PaddleController _paddleController;
         private readonly TransitionRequest _transitionRequest;
-        private readonly ISaveData _saveData;
-
-        private int _bricksSmashedCount = 0;
 
         public GameState(
-            Pool<Ball> ballPool,
-            GameConfig gameConfig,
+            GameSession gameSession,
             SceneLoader sceneLoader,
-            InputReader inputReader,
-            PaddleFactory paddleFactory,
-            CameraFactory cameraFactory,
             WindowProvider windowProvider,
-            PaddleController paddleController,
-            TransitionRequest transitionRequest,
-            ISaveData saveData)
+            TransitionRequest transitionRequest)
         {
-            _ballPool = ballPool.ThrowIfNull();
-            _gameConfig = gameConfig.ThrowIfNull();
+            _gameSession = gameSession.ThrowIfNull();
             _sceneLoader = sceneLoader.ThrowIfNull();
-            _inputReader = inputReader.ThrowIfNull();
-            _paddleFactory = paddleFactory.ThrowIfNull();
-            _cameraFactory = cameraFactory.ThrowIfNull();
             _windowProvider = windowProvider.ThrowIfNull();
-            _paddleController = paddleController.ThrowIfNull();
             _transitionRequest = transitionRequest.ThrowIfNull();
-            _saveData = saveData.ThrowIfNull();
         }
 
         public void Enter()
@@ -81,59 +55,39 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
                 return;
             }
 
-            _bricksSmashedCount = 0;
-
-            Ball ball = _ballPool.Get();
-            ball.Deactivated += OnDeactivated;
-            Arena arena = _gameConfig.Arena.Instantiate();
-
-            Paddle paddle = _paddleFactory.Create(_saveData.PaddleIndex);
-            paddle.SetPosition(arena.PaddlePoint);
-            paddle.AttachBall(ball);
-
-            CinemachineCamera camera = _cameraFactory.CreateGameCamera();
-            camera.SetPosition(arena.CameraPoint);
-
-            _inputReader.Enable();
-            _paddleController.Control(paddle, Camera.main);
+            _gameSession.GameOvered -= OnGameOvered;
+            _gameSession.GameOvered += OnGameOvered;
+            _gameSession.Start();
         }
 
         public void Exit()
         {
-            if (_windowProvider.TryGet(out GameOverWindow window))
+            if (_windowProvider.TryGet(out GameOverWindow gameOverWindow))
             {
-                window.ExitButton.Unsubscribe(OnExitButtonClick);
-                window.RestartButton.Unsubscribe(OnRestartButtonClick);
+                Unsubscribe(gameOverWindow);
             }
 
-            _paddleController.Uncontrol();
+            _gameSession.GameOvered -= OnGameOvered;
+            _gameSession.End();
         }
 
         public void Dispose()
         {
-            _tokenSource.Cancel();
-
-            if (_windowProvider.TryGet(out GameOverWindow window))
+            if (_windowProvider.TryGet(out GameOverWindow gameOverWindow))
             {
-                window.ExitButton.Unsubscribe(OnExitButtonClick);
-                window.RestartButton.Unsubscribe(OnRestartButtonClick);
+                Unsubscribe(gameOverWindow);
             }
+
+            _tokenSource.Cancel();
+            _gameSession.GameOvered -= OnGameOvered;
         }
 
-        private void OnDeactivated(Ball _)
+        private void OnGameOvered(int bricksSmashedCount)
         {
-            if (_ballPool.ActiveCount > 0)
-            {
-                return;
-            }
-
-            _inputReader.Disable();
-
             GameOverWindow gameOverWindow = _windowProvider.Get<GameOverWindow>();
-            gameOverWindow.BricksSmashedText.SetText(_bricksSmashedCount);
+            gameOverWindow.BricksSmashedText.SetText(bricksSmashedCount);
 
-            gameOverWindow.ExitButton.Unsubscribe(OnExitButtonClick);
-            gameOverWindow.RestartButton.Unsubscribe(OnRestartButtonClick);
+            Unsubscribe(gameOverWindow);
 
             gameOverWindow.ExitButton.Subscribe(OnExitButtonClick);
             gameOverWindow.RestartButton.Subscribe(OnRestartButtonClick);
@@ -147,6 +101,12 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         private void OnRestartButtonClick()
         {
             OnEnter().Forget();
+        }
+
+        private void Unsubscribe(GameOverWindow gameOverWindow)
+        {
+            gameOverWindow.ExitButton.Unsubscribe(OnExitButtonClick);
+            gameOverWindow.RestartButton.Unsubscribe(OnRestartButtonClick);
         }
     }
 }
