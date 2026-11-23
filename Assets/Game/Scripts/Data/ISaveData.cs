@@ -6,6 +6,7 @@
         int MoneyCount { get; }
         int PaddleIndex { get; }
         int BricksSmashCount { get; }
+        int SelectedLevelIndex { get; }
         int FirstLockLevelIndex { get; }
 
         bool IsSFXEnable { get; }

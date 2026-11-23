@@ -9,6 +9,7 @@ namespace Assets.Game.Scripts.Tools
     public class Pool<T> : IDisposable
         where T : Component, IPoolable<T>
     {
+        private readonly List<T> _all = new();
         private readonly Stack<T> _stack = new();
         private readonly HashSet<T> _active = new();
         private readonly IFactory<T> _factory;
@@ -30,6 +31,19 @@ namespace Assets.Game.Scripts.Tools
             return item;
         }
 
+        public void ForEach(Action<T> action)
+        {
+            action.ThrowIfNull();
+
+            foreach (T item in _all)
+            {
+                if (item != null)
+                {
+                    action.Invoke(item);
+                }
+            }
+        }
+
         public void Dispose()
         {
             _stack.ForEach(Destroy);
@@ -43,6 +57,8 @@ namespace Assets.Game.Scripts.Tools
         {
             T item = _factory.Create();
             item.Deactivated += OnDeactivated;
+
+            _all.Add(item);
 
             return item;
         }

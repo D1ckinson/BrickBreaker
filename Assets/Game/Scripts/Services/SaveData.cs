@@ -28,13 +28,13 @@ namespace Assets.Game.Scripts.Services
         public int MoneyCount => Saves.MoneyCount;
         public int PaddleIndex => Saves.PaddleIndex;
         public int BricksSmashCount => Saves.BricksSmashCount;
+        public int SelectedLevelIndex => Saves.SelectedLevelIndex;
         public int FirstLockLevelIndex => GetFirstLockLevelIndex();
 
         public bool IsSFXEnable => Saves.IsSFXEnable;
         public bool IsMusicEnable => Saves.IsMusicEnable;
 
         public IReadOnlyLevelData[] LevelData => Saves.LevelData;
-
 
         public void Tick()
         {

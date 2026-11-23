@@ -15,6 +15,16 @@ namespace Assets.Game.Scripts.Views
             _rigidbody.velocity = Vector3.zero;
         }
 
+        private void OnCollisionEnter(Collision collision)
+        {
+            collision.ThrowIfNull();
+
+            if (collision.gameObject.TryGetComponent(out Cube cube))
+            {
+                cube.Hit();
+            }
+        }
+
         private void OnDisable()
         {
             Deactivated?.Invoke(this);

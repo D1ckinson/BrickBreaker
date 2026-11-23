@@ -19,17 +19,20 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
         private readonly GameSession _gameSession;
         private readonly SceneLoader _sceneLoader;
+        private readonly ProgressSaver _progressSaver;
         private readonly WindowProvider _windowProvider;
         private readonly TransitionRequest _transitionRequest;
 
         public GameState(
             GameSession gameSession,
             SceneLoader sceneLoader,
+            ProgressSaver progressSaver,
             WindowProvider windowProvider,
             TransitionRequest transitionRequest)
         {
             _gameSession = gameSession.ThrowIfNull();
             _sceneLoader = sceneLoader.ThrowIfNull();
+            _progressSaver = progressSaver.ThrowIfNull();
             _windowProvider = windowProvider.ThrowIfNull();
             _transitionRequest = transitionRequest.ThrowIfNull();
         }
@@ -55,8 +58,12 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
                 return;
             }
 
-            _gameSession.GameOvered -= OnGameOvered;
-            _gameSession.GameOvered += OnGameOvered;
+            Unsubscribe();
+
+            _gameSession.GameWin += OnGameWin;
+            _gameSession.GameOver += OnGameOver;
+            _gameSession.BrickSmashed += OnBrickSmashed;
+
             _gameSession.Start();
         }
 
@@ -67,7 +74,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
                 Unsubscribe(gameOverWindow);
             }
 
-            _gameSession.GameOvered -= OnGameOvered;
+            Unsubscribe();
             _gameSession.End();
         }
 
@@ -78,11 +85,16 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
                 Unsubscribe(gameOverWindow);
             }
 
+            if (_windowProvider.TryGet(out GameWinWindow gameWinWindow))
+            {
+                Unsubscribe(gameWinWindow);
+            }
+
+            Unsubscribe();
             _tokenSource.Cancel();
-            _gameSession.GameOvered -= OnGameOvered;
         }
 
-        private void OnGameOvered(int bricksSmashedCount)
+        private void OnGameOver(int bricksSmashedCount)
         {
             GameOverWindow gameOverWindow = _windowProvider.Get<GameOverWindow>();
             gameOverWindow.BricksSmashedText.SetText(bricksSmashedCount);
@@ -91,6 +103,25 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
             gameOverWindow.ExitButton.Subscribe(OnExitButtonClick);
             gameOverWindow.RestartButton.Subscribe(OnRestartButtonClick);
+        }
+
+        private void OnBrickSmashed(int bricksSmashedCount)
+        {
+        }
+
+        private void OnGameWin(int bricksSmashedCount)
+        {
+            _gameSession.End();
+            _progressSaver.CompleteLevel();
+            _progressSaver.AddSmashedBricksCount(bricksSmashedCount);
+
+            GameWinWindow gameWinWindow = _windowProvider.Get<GameWinWindow>();
+            gameWinWindow.BricksSmashedText.SetText(bricksSmashedCount);
+
+            Unsubscribe(gameWinWindow);
+
+            gameWinWindow.RestartButton.Subscribe(OnRestartButtonClick);
+            gameWinWindow.ContinueButton.Subscribe(OnContinueButtonClick);
         }
 
         private void OnExitButtonClick()
@@ -103,10 +134,28 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             OnEnter().Forget();
         }
 
+        private void OnContinueButtonClick()
+        {
+            _transitionRequest.Request<LevelSelectionState>();
+        }
+
+        private void Unsubscribe()
+        {
+            _gameSession.GameWin -= OnGameWin;
+            _gameSession.GameOver -= OnGameOver;
+            _gameSession.BrickSmashed -= OnBrickSmashed;
+        }
+
         private void Unsubscribe(GameOverWindow gameOverWindow)
         {
             gameOverWindow.ExitButton.Unsubscribe(OnExitButtonClick);
             gameOverWindow.RestartButton.Unsubscribe(OnRestartButtonClick);
+        }
+
+        private void Unsubscribe(GameWinWindow gameWinWindow)
+        {
+            gameWinWindow.RestartButton.Unsubscribe(OnRestartButtonClick);
+            gameWinWindow.ContinueButton.Unsubscribe(OnContinueButtonClick);
         }
     }
 }

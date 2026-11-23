@@ -13,6 +13,9 @@ namespace Assets.Game.Scripts.Configs
     {
         [field: SerializeField]
         private Ball[] _ballPrefabs;
+        
+        [field: SerializeField]
+        private LevelCubes[] _levelCubes;
 
         [field: SerializeField]
         private PaddleConfig[] _paddleConfigs;
@@ -61,8 +64,8 @@ namespace Assets.Game.Scripts.Configs
         public LevelsGraphViewBuilderSettings LevelsGraphViewBuilderSettings { get; private set; }
 
         public IReadOnlyList<Ball> BallPrefabs => _ballPrefabs;
+        public IReadOnlyList<LevelCubes> LevelCubes => _levelCubes;
         public IReadOnlyList<PaddleConfig> PaddleConfigs => _paddleConfigs;
         public IReadOnlyDictionary<Stat, float> DefaultStats => _defaultStats;
-
     }
 }

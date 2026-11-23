@@ -22,6 +22,8 @@ MonoBehaviour:
   - {fileID: 4993807481207384449, guid: dc3678c9dcebbcb4e838b84e0ecf0db2, type: 3}
   - {fileID: 4993807481207384449, guid: 7149a68907de0534a9bb8878561f21b0, type: 3}
   - {fileID: 4993807481207384449, guid: 7f134e85af3fa774aada745245b83152, type: 3}
+  _levelCubes:
+  - {fileID: 6250972487250907749, guid: f89fd9e6849310443a2a0355d2ef1043, type: 3}
   _paddleConfigs:
   - {fileID: 11400000, guid: f74ece93e9fd6d14c94f382eaf85e757, type: 2}
   - {fileID: 11400000, guid: d0fd7d12b6d12e9439fd7045d167cf80, type: 2}

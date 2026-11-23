@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Assets.Game.Scripts.Configs;
 using Assets.Game.Scripts.Controllers;
 using Assets.Game.Scripts.Data;
@@ -23,9 +24,12 @@ namespace Assets.Game.Scripts.Core
         private readonly PaddleController _paddleController;
         private readonly ISaveData _saveData;
         private readonly IFactory<Ball> _ballFactory;
+        private readonly IReadOnlyList<LevelCubes> _levelsPrefabs;
+
+        private int _bricksSmashedCount;
 
         private Pool<Ball> _ballPool;
-        private int _bricksSmashedCount;
+        private LevelCubes _levelCubes;
 
         public GameSession(
             GameConfig gameConfig,
@@ -46,9 +50,12 @@ namespace Assets.Game.Scripts.Core
             _ballFactory = ballFactory.ThrowIfNull();
 
             _arenaPrefab = gameConfig.Arena;
+            _levelsPrefabs = gameConfig.LevelCubes;
         }
 
-        public event Action<int> GameOvered;
+        public event Action<int> GameWin;
+        public event Action<int> GameOver;
+        public event Action<int> BrickSmashed;
 
         public void Start()
         {
@@ -66,6 +73,9 @@ namespace Assets.Game.Scripts.Core
             paddle.SetPosition(arena.PaddlePoint);
             paddle.AttachBall(ball);
 
+            _levelCubes = _levelsPrefabs[_saveData.SelectedLevelIndex].Instantiate(arena.CubesPoint);
+            _levelCubes.CubeDestroyed += OnCubeDestroyed;
+
             CinemachineCamera camera = _cameraFactory.CreateGameCamera();
             camera.SetPosition(arena.CameraPoint);
 
@@ -78,8 +88,15 @@ namespace Assets.Game.Scripts.Core
             _inputReader.Disable();
             _paddleController.Uncontrol();
 
+            _ballPool?.ForEach(ball => ball.Deactivated -= OnDeactivated);
             _ballPool?.Dispose();
             _ballPool = null;
+
+            if (_levelCubes != null)
+            {
+                _levelCubes.CubeDestroyed -= OnCubeDestroyed;
+                _levelCubes = null;
+            }
         }
 
         public void OnBrickSmashed()
@@ -102,7 +119,18 @@ namespace Assets.Game.Scripts.Core
             }
 
             _inputReader.Disable();
-            GameOvered?.Invoke(_bricksSmashedCount);
+            GameOver?.Invoke(_bricksSmashedCount);
+        }
+
+        private void OnCubeDestroyed(Vector3 vector)
+        {
+            _bricksSmashedCount++;
+            BrickSmashed?.Invoke(_bricksSmashedCount);
+
+            if (_bricksSmashedCount >= _levelCubes.CubesCount)
+            {
+                GameWin?.Invoke(_bricksSmashedCount);
+            }
         }
     }
 }
