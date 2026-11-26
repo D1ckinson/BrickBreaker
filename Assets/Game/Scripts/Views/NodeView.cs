@@ -13,17 +13,12 @@ namespace Assets.Game.Scripts.Views
         [SerializeField] private MeshRenderer[] _meshRenderers;
         [SerializeField] private SpriteRenderer[] _spriteRenderers;
 
-        [field: SerializeField] public Transform TopCube { get; private set; }
-        [field: SerializeField] public Transform BottomCube { get; private set; }
-
         public int LevelIndex { get; private set; }
         public string Name { get; private set; } = string.Empty;
 
         public IReadOnlyList<MeshRenderer> MeshRenderers => _meshRenderers;
-        public IReadOnlyList<SpriteRenderer> SpriteRenderers => _spriteRenderers;
-
-        //public IReadOnlyList<NeighborData> NextNodes => _nextNodes;
         public IReadOnlyList<NeighborData> PreviousNodes => _previousNodes;
+        public IReadOnlyList<SpriteRenderer> SpriteRenderers => _spriteRenderers;
 
         public void SetData(string name, int levelIndex)
         {

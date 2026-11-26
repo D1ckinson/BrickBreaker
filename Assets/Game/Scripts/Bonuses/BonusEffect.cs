@@ -7,8 +7,6 @@ namespace Assets.Game.Scripts.Bonuses
 {
     public abstract class BonusEffect
     {
-        public readonly EffectContext Context;
-
         protected BonusEffect(Bonus bonus, BonusSettings settings)
         {
             Bonus = bonus.ThrowIfDefault();

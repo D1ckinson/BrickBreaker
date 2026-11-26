@@ -7,7 +7,7 @@ using Assets.Game.Scripts.Views;
 
 namespace Assets.Game.Scripts.Services
 {
-    public sealed class BallPoolService : IDisposable
+    public class BallPoolService : IDisposable
     {
         private readonly IFactory<Ball> _factory;
 

@@ -5,7 +5,7 @@ using Assets.Game.Scripts.Tools;
 
 namespace Assets.Game.Scripts.Bonuses
 {
-    public sealed class PaddleBlockEffect : BonusEffect
+    public class PaddleBlockEffect : BonusEffect
     {
         private readonly PaddleState _state;
 

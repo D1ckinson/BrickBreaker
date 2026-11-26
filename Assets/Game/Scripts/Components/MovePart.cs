@@ -10,7 +10,11 @@ namespace Assets.Game.Scripts.Components
 
         private void Awake()
         {
-            _cubes.ForEach(cube => cube.Hited += OnHited);
+            foreach (Cube cube in _cubes)
+            {
+                cube.Hited += OnHited;
+                cube.Destroyed += OnDestroyed;
+            }
         }
 
         private void OnDestroy()
@@ -22,8 +26,10 @@ namespace Assets.Game.Scripts.Components
         {
             foreach (Cube cube in _cubes)
             {
-                cube.SetParent();
-                cube.EnablePhysic();
+                if (cube != null)
+                {
+                    ActivateCube(cube);
+                }
             }
 
             Unsubscribe();
@@ -36,8 +42,26 @@ namespace Assets.Game.Scripts.Components
                 if (cube != null)
                 {
                     cube.Hited -= OnHited;
+                    cube.Destroyed -= OnDestroyed;
                 }
             }
+        }
+
+        private void OnDestroyed(Cube calledCube)
+        {
+            foreach (Cube cube in _cubes)
+            {
+                if (cube != null && cube != calledCube)
+                {
+                    ActivateCube(cube);
+                }
+            }
+        }
+
+        private void ActivateCube(Cube cube)
+        {
+            cube.SetParent();
+            cube.EnablePhysic();
         }
 
         //

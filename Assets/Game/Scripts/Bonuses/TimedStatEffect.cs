@@ -4,7 +4,7 @@ using Assets.Game.Scripts.Settings;
 
 namespace Assets.Game.Scripts.Bonuses
 {
-    public sealed class TimedStatEffect : BonusEffect
+    public class TimedStatEffect : BonusEffect
     {
         private readonly StatsContainer _stats;
         private readonly Stat _stat;

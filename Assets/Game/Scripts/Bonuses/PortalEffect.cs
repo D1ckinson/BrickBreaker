@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Assets.Game.Scripts.Bonuses
 {
-    public sealed class PortalEffect : BonusEffect
+    public class PortalEffect : BonusEffect
     {
         private readonly Transform _portal;
 

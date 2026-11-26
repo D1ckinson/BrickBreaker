@@ -5,7 +5,7 @@ using Assets.Game.Scripts.Views;
 
 namespace Assets.Game.Scripts.Bonuses
 {
-    public sealed class UnbreakableEffect : BonusEffect
+    public class UnbreakableEffect : BonusEffect
     {
         private readonly LevelCubes _levelCubes;
 

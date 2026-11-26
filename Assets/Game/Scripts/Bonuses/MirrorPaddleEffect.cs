@@ -1,43 +1,41 @@
 ﻿using Assets.Game.Scripts.Components;
 using Assets.Game.Scripts.Enums;
+using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Factories;
 using Assets.Game.Scripts.Settings;
 using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.Views;
-using UnityEngine;
 
 namespace Assets.Game.Scripts.Bonuses
 {
-    public sealed class MirrorPaddleEffect : BonusEffect
+    public class MirrorPaddleEffect : BonusEffect
     {
+        private readonly Paddle _mainPaddle;
         private readonly PaddleFactory _paddleFactory;
         private readonly PaddleControllerSettings _controllerSettings;
-        private readonly Paddle _mainPaddle;
 
         private Paddle _mirrorPaddle;
 
         public MirrorPaddleEffect(
             Bonus bonus,
+            Paddle mainPaddle,
             BonusSettings settings,
             PaddleFactory paddleFactory,
-            PaddleControllerSettings controllerSettings,
-            Paddle mainPaddle)
+            PaddleControllerSettings controllerSettings)
             : base(bonus, settings)
         {
+            _mainPaddle = mainPaddle.ThrowIfNull();
             _paddleFactory = paddleFactory.ThrowIfNull();
             _controllerSettings = controllerSettings.ThrowIfNull();
-            _mainPaddle = mainPaddle.ThrowIfNull();
         }
 
         public override void OnApply()
         {
-            // Создаем платформу (используем индекс 0 как дефолтный, или можно передавать текущий индекс игрока)
             _mirrorPaddle = _paddleFactory.Create(0);
 
-            // Добавляем компонент синхронизации
-            var sync = _mirrorPaddle.gameObject.AddComponent<MirrorPaddleSync>();
-            sync.Initialize(
-                _mainPaddle,
+            MirrorPaddleSync MirrorPaddle = _mirrorPaddle.gameObject.AddComponent<MirrorPaddleSync>();
+            MirrorPaddle.Initialize(
+                _mainPaddle.transform,
                 _controllerSettings.LockX,
                 _controllerSettings.LockZ);
         }
@@ -46,7 +44,7 @@ namespace Assets.Game.Scripts.Bonuses
         {
             if (_mirrorPaddle != null)
             {
-                Object.Destroy(_mirrorPaddle.gameObject);
+                _mirrorPaddle.DestroyGameObject();
                 _mirrorPaddle = null;
             }
         }

@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Assets.Game.Scripts.Bonuses
 {
-    public sealed class VisionFailureEffect : BonusEffect
+    public class VisionFailureEffect : BonusEffect
     {
         private readonly CinemachineBasicMultiChannelPerlin _noise;
 

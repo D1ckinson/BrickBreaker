@@ -3,12 +3,9 @@ using System.Collections.Generic;
 using Assets.Game.Scripts.Configs;
 using Assets.Game.Scripts.Data;
 using Assets.Game.Scripts.Enums;
-using Assets.Game.Scripts.Factories;
-using Assets.Game.Scripts.Services;
 using Assets.Game.Scripts.Settings;
 using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.UI.Presenters;
-using Assets.Game.Scripts.Views;
 using UnityEngine;
 using UnityEngine.Scripting;
 using VContainer.Unity;
@@ -16,48 +13,43 @@ using VContainer.Unity;
 namespace Assets.Game.Scripts.Bonuses
 {
     [Preserve]
-    public sealed class ActiveEffectsService : ITickable, IDisposable
+    public class ActiveEffectsService : ITickable, IDisposable
     {
         private readonly BonusConfig _config;
-        private readonly LinkLine _linkPrefab;
         private readonly EffectContext _context;
-        private readonly PaddleState _paddleState;
         private readonly BonusRandomService _random;
-        private readonly BonusDropService _bonusDrop;
-        private readonly PaddleFactory _paddleFactory;
+        private readonly BallSpawnService _ballSpawn;
         private readonly StatsContainer _statsContainer;
+        private readonly BonusTargetService _bonusTarget;
+        private readonly BonusEffectFactory _effectFactory;
+        private readonly FallingCubesService _fallingCubes;
         private readonly GameHUDPresenter _gameHUDPresenter;
-        private readonly PaddleControllerSettings _paddleSettings;
+
         private readonly List<BonusEffect> _active = new();
 
         public ActiveEffectsService(
             BonusConfig config,
-            GameConfig gameConfig,
             EffectContext context,
-            PaddleState paddleState,
             BonusRandomService random,
-            BonusDropService bonusDrop,
-            PaddleFactory paddleFactory,
+            BallSpawnService ballSpawn,
             StatsContainer statsContainer,
+            BonusTargetService bonusTarget,
+            BonusEffectFactory effectFactory,
+            FallingCubesService fallingCubes,
             GameHUDPresenter gameHUDPresenter)
         {
             _config = config.ThrowIfNull();
             _random = random.ThrowIfNull();
             _context = context.ThrowIfNull();
-            _bonusDrop = bonusDrop.ThrowIfNull();
-            _paddleState = paddleState.ThrowIfNull();
-            _paddleFactory = paddleFactory.ThrowIfNull();
+            _ballSpawn = ballSpawn.ThrowIfNull();
+            _bonusTarget = bonusTarget.ThrowIfNull();
+            _fallingCubes = fallingCubes.ThrowIfNull();
+            _effectFactory = effectFactory.ThrowIfNull();
             _statsContainer = statsContainer.ThrowIfNull();
             _gameHUDPresenter = gameHUDPresenter.ThrowIfNull();
-
-            gameConfig.ThrowIfNull();
-            _paddleSettings = gameConfig.PaddleControllerSettings;
-            _linkPrefab = gameConfig.LinkPrefab;
         }
 
         public event Action Changed;
-
-        public IReadOnlyList<BonusEffect> Active => _active;
 
         public void Apply(Bonus bonus)
         {
@@ -74,7 +66,7 @@ namespace Assets.Game.Scripts.Bonuses
                 return;
             }
 
-            ApplyStateful(bonus, settings);
+            ApplyStateful(bonus);
         }
 
         public void OnBallLost()
@@ -179,11 +171,11 @@ namespace Assets.Game.Scripts.Bonuses
             switch (bonus)
             {
                 case Bonus.Credits10:
-                    _context.OnMoneyEarned?.Invoke(10);
+                    _context.OnMoneyEarned?.Invoke((int)settings.Value);
                     break;
 
                 case Bonus.Credits100:
-                    _context.OnMoneyEarned?.Invoke(100);
+                    _context.OnMoneyEarned?.Invoke((int)settings.Value);
                     break;
 
                 case Bonus.OneUp:
@@ -191,8 +183,7 @@ namespace Assets.Game.Scripts.Bonuses
                     break;
 
                 case Bonus.Reset:
-                    _statsContainer.Reset();
-                    CancelAll();
+                    Reset();
                     break;
 
                 case Bonus.ZapBricks:
@@ -200,29 +191,23 @@ namespace Assets.Game.Scripts.Bonuses
                     break;
 
                 case Bonus.MultiBall:
-                    SpawnMultiple((int)settings.Value);
+                    _ballSpawn.SpawnMultiple((int)settings.Value);
                     break;
 
                 case Bonus.EightBalls:
-                    SpawnMultiple((int)settings.Value);
+                    _ballSpawn.SpawnMultiple((int)settings.Value);
                     break;
 
                 case Bonus.BonusTarget:
-                    ApplyBonusTarget();
+                    _bonusTarget.Apply();
                     break;
 
                 case Bonus.FallingCubes:
-                    ApplyFallingCubes();
+                    _fallingCubes.Apply();
                     break;
 
                 case Bonus.RandomBonus:
-                    Bonus random = _random.GetRandom();
-
-                    if (random != Bonus.None)
-                    {
-                        Apply(random);
-                    }
-
+                    ApplyRandomBonus();
                     break;
 
                 default:
@@ -234,51 +219,25 @@ namespace Assets.Game.Scripts.Bonuses
             return true;
         }
 
-        private void ApplyStateful(Bonus bonus, BonusSettings settings)
+        private void Reset()
         {
-            BonusEffect effect = bonus switch
-            {
-                Bonus.Laser => new LaserEffect(bonus, settings, _context.Paddle.Weapon),
-                Bonus.AutoPaddle => new AutoPaddleEffect(bonus, settings, _paddleState),
-                Bonus.Shield => new ShieldEffect(bonus, settings, _context.Arena.Shield),
-                Bonus.Portal => new PortalEffect(bonus, settings, _context.Arena.Portal),
-                Bonus.PaddleBlock => new PaddleBlockEffect(bonus, settings, _paddleState),
-                Bonus.Gravity => new GravityEffect(bonus, settings, _context.Paddle.Gravity),
-                Bonus.InvertControl => new InvertControlEffect(bonus, settings, _paddleState),
-                Bonus.Link => new LinkEffect(bonus, settings, _linkPrefab, _context.BallPool),
-                Bonus.Unbreakable => new UnbreakableEffect(bonus, settings, _context.LevelCubes),
-                Bonus.VisionFailure => new VisionFailureEffect(bonus, settings, _context.Camera),
-                Bonus.Mirror => new MirrorPaddleEffect(bonus, settings, _paddleFactory, _paddleSettings, _context.Paddle),
-                Bonus.SlowDown => new TimedStatEffect(
-                    bonus,
-                    settings,
-                    _statsContainer,
-                    Stat.BallSpeed,
-                    settings.Value,
-                    true),
-                Bonus.PaddleLag => new TimedStatEffect(
-                    bonus,
-                    settings,
-                    _statsContainer,
-                    Stat.PaddleSpeed,
-                    settings.Value,
-                    false),
-                Bonus.PowerPaddle => new TimedStatEffect(
-                    bonus,
-                    settings,
-                    _statsContainer,
-                    Stat.LaunchForce,
-                    settings.Value,
-                    false),
-                _ => null,
-            };
+            _statsContainer.Reset();
+            CancelAll();
+        }
 
-            if (effect == null)
-            {
-                Debug.LogWarning($"Effect for {bonus} not implemented yet (MVP-2)");
+        private void ApplyRandomBonus()
+        {
+            Bonus random = _random.GetRandom();
 
-                return;
+            if (random != Bonus.None)
+            {
+                Apply(random);
             }
+        }
+
+        private void ApplyStateful(Bonus bonus)
+        {
+            BonusEffect effect = _effectFactory.Create(bonus);
 
             _active.Add(effect);
             effect.OnApply();
@@ -294,7 +253,7 @@ namespace Assets.Game.Scripts.Bonuses
         {
             BonusEffect effect = _active[index];
 
-            if (!effect.IsFinished)
+            if (effect.IsFinished == false)
             {
                 return false;
             }
@@ -303,62 +262,6 @@ namespace Assets.Game.Scripts.Bonuses
             _active.RemoveAt(index);
 
             return true;
-        }
-
-        private void SpawnMultiple(int count)
-        {
-            Ball spawnBall = _context.BallPool.FirstActive;
-
-            Vector3 origin = spawnBall != null
-                ? spawnBall.transform.position
-                : _context.Paddle.transform.position + Vector3.up * 0.5f;
-
-            float force = _statsContainer.Stats[Stat.LaunchForce];
-            float step = 360f / (count + 1);
-
-            for (int i = 0; i < count; i++)
-            {
-                float angle = step * (i + 1);
-                Vector3 direction = Quaternion.Euler(0f, angle, 0f) * Vector3.forward;
-
-                Ball ball = _context.BallPool.Get();
-                ball.DisablePhysic();
-                ball.transform.position = origin;
-                ball.EnablePhysic();
-                ball.Launch(direction * force);
-            }
-        }
-
-        private void ApplyBonusTarget()
-        {
-            Cube target = _context.LevelCubes.MarkTarget();
-
-            if (target == null)
-            {
-                return;
-            }
-
-            target.Destroyed += OnTargetDestroyed;
-
-            void OnTargetDestroyed(Cube cube)
-            {
-                cube.Destroyed -= OnTargetDestroyed;
-
-                Bonus random = _random.GetRandom();
-
-                if (random != Bonus.None)
-                {
-                    _bonusDrop.SpawnAt(random, cube.transform.position);
-                }
-            }
-        }
-
-        private void ApplyFallingCubes()
-        {
-            int count = Mathf.Max(1, _context.LevelCubes.CubesCount / 2);
-            Vector3 origin = _context.Arena.CubesPoint.position + (Vector3.up * 6f);
-
-            _context.LevelCubes.SpawnFallingCubes(origin, count);
         }
     }
 }

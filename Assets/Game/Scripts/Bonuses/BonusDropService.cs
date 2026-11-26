@@ -10,7 +10,7 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Game.Scripts.Bonuses
 {
-    public sealed class BonusDropService : ITickable, IDisposable
+    public class BonusDropService : ITickable, IDisposable
     {
         private const int LaserThreshold = 3;
         private const float LaserCooldown = 15f;

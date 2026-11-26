@@ -4,7 +4,7 @@ using Assets.Game.Scripts.Settings;
 
 namespace Assets.Game.Scripts.Bonuses
 {
-    public sealed class LaserEffect : BonusEffect
+    public class LaserEffect : BonusEffect
     {
         private readonly Weapon _weapon;
 

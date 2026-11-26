@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace Assets.Game.Scripts.Bonuses
 {
-    public sealed class BonusRandomService
+    public class BonusRandomService
     {
         private readonly BonusConfig _config;
 

@@ -99,8 +99,54 @@ namespace Assets.Game.Scripts.Views
 
         public void ReplaceAllToCommon()
         {
-            // TODO MVP-2: заменить не-CommonCube на CommonCube
-            Debug.Log("ZapBricks: not implemented yet");
+            if (_all.Count == 0)
+            {
+                return;
+            }
+
+            List<CubeData> replace = new();
+
+            foreach (Cube cube in _all)
+            {
+                if (cube is CommonCube)
+                {
+                    continue;
+                }
+
+                replace.Add(new(cube));
+            }
+
+            if (replace.Count == 0)
+            {
+                return;
+            }
+
+            foreach (CubeData cubeData in replace)
+            {
+                Cube cube = cubeData.Cube;
+
+                if (cube == null)
+                {
+                    continue;
+                }
+
+                cube.Destroyed -= OnCubeDestroyed;
+                _all.Remove(cube);
+
+                cube.DestroyGameObject();
+            }
+
+            foreach (CubeData cubeData in replace)
+            {
+                CommonCube cube = _fallingCubePrefab.Instantiate(
+                    cubeData.Position,
+                    cubeData.Rotation,
+                    transform);
+
+                cube.SetUnbreakable(cubeData.IsUnbreakable);
+                cube.EnablePhysic();
+                RegisterCube(cube);
+            }
         }
 
         private void RegisterCube(Cube cube)
@@ -136,6 +182,23 @@ namespace Assets.Game.Scripts.Views
             if (prefabStage != null)
             {
                 EditorSceneManager.MarkSceneDirty(prefabStage.scene);
+            }
+        }
+
+        private readonly struct CubeData
+        {
+            public readonly Cube Cube;
+            public readonly bool IsUnbreakable;
+
+            public readonly Vector3 Position;
+            public readonly Quaternion Rotation;
+
+            public CubeData(Cube cube)
+            {
+                Cube = cube;
+                IsUnbreakable = Cube.IsUnbreakable;
+                Position = Cube.transform.position;
+                Rotation = Cube.transform.rotation;
             }
         }
     }

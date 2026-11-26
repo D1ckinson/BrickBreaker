@@ -16,6 +16,16 @@ namespace Assets.Game.Scripts.Extensions
             return Object.Instantiate(component, parent.transform);
         }
 
+        public static T Instantiate<T>(
+            this T component, 
+            Vector3 position, 
+            Quaternion rotation, 
+            Component parent)
+            where T : Component
+        {
+            return Object.Instantiate(component, position, rotation, parent.transform);
+        }
+
         public static void Enable(this Component component)
         {
             component.gameObject.SetActive(true);

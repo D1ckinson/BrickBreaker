@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Assets.Game.Scripts.Services
 {
-    public sealed class PaddleState
+    public class PaddleState
     {
         private int _autoCount;
         private int _blockCount;

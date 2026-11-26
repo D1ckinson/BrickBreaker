@@ -5,7 +5,7 @@ using Assets.Game.Scripts.Tools;
 
 namespace Assets.Game.Scripts.Bonuses
 {
-    public sealed class GravityEffect : BonusEffect
+    public class GravityEffect : BonusEffect
     {
         private readonly Gravity _gravity;
 

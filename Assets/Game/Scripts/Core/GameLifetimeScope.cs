@@ -35,15 +35,16 @@ namespace Assets.Game.Scripts.Core
             builder.RegisterInstance(_audioConfig);
             builder.RegisterInstance(_bonusConfig);
 
-            //
             builder.Register<EffectContext>(Lifetime.Singleton);
 
+            builder.Register<BallSpawnService>(Lifetime.Singleton);
             builder.Register<BonusPickupFactory>(Lifetime.Singleton);
             builder.Register<BonusRandomService>(Lifetime.Singleton);
-
+            builder.Register<BonusTargetService>(Lifetime.Singleton);
+            builder.Register<BonusEffectFactory>(Lifetime.Singleton);
+            builder.Register<FallingCubesService>(Lifetime.Singleton);
             builder.RegisterEntryPoint<BonusDropService>().AsSelf();
             builder.RegisterEntryPoint<ActiveEffectsService>().AsSelf();
-            //
 
             builder.Register<GameSession>(Lifetime.Singleton);
 

@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace Assets.Game.Scripts.Bonuses
 {
-    public sealed class LinkEffect : BonusEffect
+    public class LinkEffect : BonusEffect
     {
         private readonly LinkLine _linkPrefab;
         private readonly BallPoolService _ballPool;

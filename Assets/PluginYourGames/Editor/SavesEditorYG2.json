@@ -2,7 +2,7 @@
     "BallIndex": 0,
     "MoneyCount": 0,
     "PaddleIndex": 0,
-    "BricksSmashCount": 270,
+    "BricksSmashCount": 300,
     "SelectedLevelIndex": 0,
     "IsSFXEnable": true,
     "IsMusicEnable": true,
@@ -117,5 +117,5 @@
             "IsCompleted": false
         }
     ],
-    "idSave": 120
+    "idSave": 126
 }
