@@ -1,0 +1,65 @@
+﻿using System;
+using Assets.Game.Scripts.Components;
+using Assets.Game.Scripts.Configs;
+using Assets.Game.Scripts.Enums;
+using Assets.Game.Scripts.Extensions;
+using Assets.Game.Scripts.Tools;
+using Assets.Game.Scripts.Views;
+using UnityEngine;
+using UnityEngine.UI;
+using VContainer;
+
+namespace Assets.Game.Scripts.Bonuses
+{
+    public class BonusPickup : MonoBehaviour, IPoolable<BonusPickup>
+    {
+        [SerializeField][Min(0f)] private float _speed = 2f;
+        [SerializeField] private Image _icon;
+
+        private BonusConfig _config;
+        private ActiveEffectsService _activeEffects;
+
+        public event Action<BonusPickup> Deactivated;
+
+        public Bonus Bonus { get; private set; } = Bonus.None;
+
+        [Inject]
+        public void Construct(BonusConfig config, ActiveEffectsService activeEffects)
+        {
+            _config = config.ThrowIfNull();
+            _activeEffects = activeEffects.ThrowIfNull();
+        }
+
+        private void Update()
+        {
+            transform.position += _speed * Time.deltaTime * Vector3.back;
+        }
+
+        private void OnTriggerEnter(Collider other)
+        {
+            if (other.TryGetComponent(out Paddle _))
+            {
+                _activeEffects.Apply(Bonus);
+                this.Disable();
+
+                return;
+            }
+
+            if (other.TryGetComponent(out DeathWall _))
+            {
+                this.Disable();
+            }
+        }
+
+        private void OnDisable()
+        {
+            Deactivated?.Invoke(this);
+        }
+
+        public void Initialize(Bonus bonus)
+        {
+            Bonus = bonus;
+            _icon.sprite = _config.Settings[bonus].Icon;
+        }
+    }
+}

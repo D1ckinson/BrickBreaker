@@ -33,6 +33,12 @@ namespace Assets.Game.Scripts.Views
             CubeDestroyed = null;
         }
 
+        public void ReplaceAllToCommon()
+        {
+            // TODO MVP-2: заменить не-CommonCube на CommonCube
+            Debug.Log("ZapBricks: not implemented yet");
+        }
+
         private void OnCubeDestroyed(Cube cube)
         {
             cube.Destroyed -= OnCubeDestroyed;

@@ -21,7 +21,7 @@ namespace Assets.Game.Scripts.Configs
         private PaddleConfig[] _paddleConfigs;
 
         [field: SerializeField]
-        private SerializedDictionary<Stat, float> _defaultStats;
+        private SerializedDictionary<Stat, StatValue> _stats;
 
         [field: Space]
         [field: SerializeField]
@@ -66,6 +66,6 @@ namespace Assets.Game.Scripts.Configs
         public IReadOnlyList<Ball> BallPrefabs => _ballPrefabs;
         public IReadOnlyList<LevelCubes> LevelCubes => _levelCubes;
         public IReadOnlyList<PaddleConfig> PaddleConfigs => _paddleConfigs;
-        public IReadOnlyDictionary<Stat, float> DefaultStats => _defaultStats;
+        public IReadOnlyDictionary<Stat, StatValue> Stats => _stats;
     }
 }

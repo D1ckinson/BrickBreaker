@@ -17,6 +17,7 @@ namespace Assets.Game.Scripts.Controllers
     public class PaddleController : IFixedTickable, IDisposable
     {
         private readonly Plane _plane;
+        private readonly PaddleState _state;
         private readonly PaddleControllerSettings _settings;
 
         private readonly IReadOnlyInputReader _inputReader;
@@ -28,11 +29,14 @@ namespace Assets.Game.Scripts.Controllers
         private Vector2 _movePoint;
 
         public PaddleController(
+            PaddleState state,
             GameConfig gameConfig,
             IReadOnlyInputReader inputReader,
             IReadOnlyStatsContainer statsContainer)
         {
+            _state = state.ThrowIfNull();
             gameConfig.ThrowIfNull();
+
             _inputReader = inputReader.ThrowIfNull();
             _statsContainer = statsContainer.ThrowIfNull();
 
@@ -67,7 +71,7 @@ namespace Assets.Game.Scripts.Controllers
 
         public void FixedTick()
         {
-            if (_paddle == null)
+            if (_paddle == null|| _state.IsBlocked)
             {
                 return;
             }
@@ -115,6 +119,12 @@ namespace Assets.Game.Scripts.Controllers
 
             Vector3 hitPoint = ray.GetPoint(enter);
             hitPoint.z += _settings.OffsetZ;
+
+            if (_state.IsInverted)
+            {
+                float center = (_settings.LockX.x + _settings.LockX.y) * 0.5f;
+                hitPoint.x = (2f * center) - hitPoint.x;
+            }
 
             _movePoint = new(hitPoint.x, hitPoint.z);
         }

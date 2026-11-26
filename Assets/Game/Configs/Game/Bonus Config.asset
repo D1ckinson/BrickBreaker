@@ -1,0 +1,316 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1f9c30a1f345ef4e916ac67e8b8b237, type: 3}
+  m_Name: Bonus Config
+  m_EditorClassIdentifier: 
+  _settings:
+    _serializedList:
+    - Key: 1
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: 0.3
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 5
+        <Type>k__BackingField: 1
+        <Icon>k__BackingField: {fileID: 21300000, guid: 2afac46da96b8b04ca30c52ac09548f9, type: 3}
+    - Key: 2
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: 0.3
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 4
+        <Type>k__BackingField: 1
+        <Icon>k__BackingField: {fileID: 21300000, guid: edd13158632a9f14fa8fbd61e8b845d7, type: 3}
+    - Key: 3
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 10
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 1
+        <Icon>k__BackingField: {fileID: 21300000, guid: 9a264b6cb3d53b641a6f637de7e6ba1d, type: 3}
+    - Key: 4
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 10
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 1
+        <Icon>k__BackingField: {fileID: 21300000, guid: f0841122842285142898dd2b3e4d7dc9, type: 3}
+    - Key: 5
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 10
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 1
+        <Icon>k__BackingField: {fileID: 21300000, guid: 45caa913079cbf546ad93881322b2b14, type: 3}
+    - Key: 6
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 1
+        <Icon>k__BackingField: {fileID: 21300000, guid: d3fcf7335e2f4a34aaab25236429fbe1, type: 3}
+    - Key: 7
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 10
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 1
+        <Icon>k__BackingField: {fileID: 21300000, guid: cc6f2c078a1be764c99ef7723273058e, type: 3}
+    - Key: 8
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: 3
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 1
+        <Icon>k__BackingField: {fileID: 21300000, guid: 66479f49ffdc8f34a824c641589b668c, type: 3}
+    - Key: 9
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 10
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 1
+        <Icon>k__BackingField: {fileID: 21300000, guid: fd597b5f69034b3478d22e1833e05432, type: 3}
+    - Key: 10
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 1
+        <Icon>k__BackingField: {fileID: 21300000, guid: 68e1b05794ce2d046bb867a7a82d6182, type: 3}
+    - Key: 11
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: 7
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 1
+        <Icon>k__BackingField: {fileID: 21300000, guid: 66479f49ffdc8f34a824c641589b668c, type: 3}
+    - Key: 12
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 1
+        <Icon>k__BackingField: {fileID: 21300000, guid: 5f027306014ac41498e394ab8b77f1d4, type: 3}
+    - Key: 13
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: -1
+        <Value>k__BackingField: -5
+        <FinishOnBallLost>k__BackingField: 1
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 1
+        <Icon>k__BackingField: {fileID: 21300000, guid: 52340b132d406624bba5b18a7887917c, type: 3}
+    - Key: 14
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 5
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 1
+        <Icon>k__BackingField: {fileID: 0}
+    - Key: 15
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: -0.1
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 5
+        <Type>k__BackingField: 2
+        <Icon>k__BackingField: {fileID: 0}
+    - Key: 16
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: -0.1
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 4
+        <Type>k__BackingField: 2
+        <Icon>k__BackingField: {fileID: 0}
+    - Key: 17
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: 2
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 3
+        <Type>k__BackingField: 2
+        <Icon>k__BackingField: {fileID: 0}
+    - Key: 18
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 10
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 2
+        <Icon>k__BackingField: {fileID: 0}
+    - Key: 19
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: -3
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 1
+        <Type>k__BackingField: 2
+        <Icon>k__BackingField: {fileID: 0}
+    - Key: 20
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 15
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 2
+        <Icon>k__BackingField: {fileID: 0}
+    - Key: 21
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 2
+        <Icon>k__BackingField: {fileID: 21300000, guid: 1f4b3a060f66b17408e247fda701ed5d, type: 3}
+    - Key: 22
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 5
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 2
+        <Icon>k__BackingField: {fileID: 0}
+    - Key: 23
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 2
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 2
+        <Icon>k__BackingField: {fileID: 0}
+    - Key: 24
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 10
+        <Value>k__BackingField: 100
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 2
+        <Type>k__BackingField: 2
+        <Icon>k__BackingField: {fileID: 0}
+    - Key: 25
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: 100
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 3
+        <Type>k__BackingField: 2
+        <Icon>k__BackingField: {fileID: 0}
+    - Key: 26
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: -100
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 4
+        <Type>k__BackingField: 2
+        <Icon>k__BackingField: {fileID: 0}
+    - Key: 27
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: -100
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 5
+        <Type>k__BackingField: 2
+        <Icon>k__BackingField: {fileID: 0}
+    - Key: 28
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 5
+        <Value>k__BackingField: -5
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 2
+        <Icon>k__BackingField: {fileID: 0}
+    - Key: 29
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 3
+        <Icon>k__BackingField: {fileID: 0}
+    - Key: 30
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 3
+        <Icon>k__BackingField: {fileID: 0}
+    - Key: 31
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 3
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 2
+        <Icon>k__BackingField: {fileID: 21300000, guid: 5f027306014ac41498e394ab8b77f1d4, type: 3}
+    - Key: 32
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 3
+        <Icon>k__BackingField: {fileID: 21300000, guid: 4c7dbcf992e64a745860cda9e767ef4f, type: 3}
+    - Key: 33
+      Value:
+        <Weight>k__BackingField: 1
+        <Duration>k__BackingField: 0
+        <Value>k__BackingField: 0
+        <FinishOnBallLost>k__BackingField: 0
+        <Stat>k__BackingField: 0
+        <Type>k__BackingField: 3
+        <Icon>k__BackingField: {fileID: 21300000, guid: 4c7dbcf992e64a745860cda9e767ef4f, type: 3}
+  <PickupPrefab>k__BackingField: {fileID: 1189580215252143195, guid: 8500c578488e6ab43ae746f9aae18ea8, type: 3}
+  <PowerupPrefab>k__BackingField: {fileID: 8734067082911475891, guid: fef39ead1e55afb4287b0587ab027a37, type: 3}
+  

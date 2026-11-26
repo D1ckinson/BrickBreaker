@@ -173,6 +173,7 @@ MonoBehaviour:
   _uiConfig: {fileID: 11400000, guid: 087e20e1e4aeb2f449d6e9862a296cac, type: 2}
   _gameConfig: {fileID: 11400000, guid: 3d5068377b48c2c468346b8d42e4f048, type: 2}
   _audioConfig: {fileID: 11400000, guid: 28281fb182caaab428ab3fc370cc0054, type: 2}
+  _bonusConfig: {fileID: 11400000, guid: 152023387f95a374ca0d6998b04253ee, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -6,5 +6,12 @@
         PaddleSpeed,
         LaunchForce,
         BallSpeed,
+        PaddleWidth,
+        BallScale,
+        MoneyMultiplier,
+        ResistChance,
+        ShieldOnHitChance,
+        NotLoseChance,
+        BonusDropChance,
     }
 }

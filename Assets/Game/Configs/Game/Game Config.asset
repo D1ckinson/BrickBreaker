@@ -35,14 +35,48 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2eb3d96725a0e144ebbab3d4c7044938, type: 2}
   - {fileID: 11400000, guid: 537d08514d61d61448c0ded9be842625, type: 2}
   - {fileID: 11400000, guid: 44d19043fbc49594bb6c3dd325d4d3f1, type: 2}
-  _defaultStats:
+  _stats:
     _serializedList:
     - Key: 1
-      Value: 30
+      Value:
+        <Value>k__BackingField: 40
+        <Clamp>k__BackingField: {x: 20, y: 40}
     - Key: 2
-      Value: 14
+      Value:
+        <Value>k__BackingField: 14
+        <Clamp>k__BackingField: {x: 10, y: 20}
     - Key: 3
-      Value: 10
+      Value:
+        <Value>k__BackingField: 10
+        <Clamp>k__BackingField: {x: 7, y: 20}
+    - Key: 4
+      Value:
+        <Value>k__BackingField: 1
+        <Clamp>k__BackingField: {x: 0.4, y: 4}
+    - Key: 5
+      Value:
+        <Value>k__BackingField: 1
+        <Clamp>k__BackingField: {x: 0.5, y: 3}
+    - Key: 6
+      Value:
+        <Value>k__BackingField: 1
+        <Clamp>k__BackingField: {x: 1, y: 2}
+    - Key: 7
+      Value:
+        <Value>k__BackingField: 0
+        <Clamp>k__BackingField: {x: 0, y: 1}
+    - Key: 8
+      Value:
+        <Value>k__BackingField: 0
+        <Clamp>k__BackingField: {x: 0, y: 1}
+    - Key: 9
+      Value:
+        <Value>k__BackingField: 0.2
+        <Clamp>k__BackingField: {x: 0, y: 1}
+    - Key: 10
+      Value:
+        <Value>k__BackingField: 0.2
+        <Clamp>k__BackingField: {x: 0, y: 1}
   <Arena>k__BackingField: {fileID: 180816858414224827, guid: e37668347b1892845b30cad5ff621eaf, type: 3}
   <LevelsGraph>k__BackingField:
     _nodes:

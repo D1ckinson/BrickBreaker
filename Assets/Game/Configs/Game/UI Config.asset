@@ -18,4 +18,5 @@ MonoBehaviour:
   - {fileID: 3796618188689072497, guid: 476479438f96654499a68c50dd077259, type: 3}
   - {fileID: 461853266648268126, guid: 4ea10dbb7ad9b0e4cadb8ddf433b78b4, type: 3}
   - {fileID: 9115742898424998362, guid: e28638304ef638b43bbb2a44e83658ef, type: 3}
+  - {fileID: 7294023695754371800, guid: aa46655883cff3842bf88c2f994c7799, type: 3}
   <Canvas>k__BackingField: {fileID: 2661937564680158274, guid: ac3972484c7a28d4aa92629ac2567586, type: 3}

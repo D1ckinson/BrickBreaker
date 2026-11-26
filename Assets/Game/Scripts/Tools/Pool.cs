@@ -20,6 +20,7 @@ namespace Assets.Game.Scripts.Tools
         }
 
         public int ActiveCount => _active.Count;
+        public IReadOnlyCollection<T> Active => _active;
 
         public T Get()
         {

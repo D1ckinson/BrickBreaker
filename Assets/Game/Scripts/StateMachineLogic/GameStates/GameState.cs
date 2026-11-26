@@ -6,6 +6,7 @@ using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Services;
 using Assets.Game.Scripts.StateMachineLogic.Base;
 using Assets.Game.Scripts.Tools;
+using Assets.Game.Scripts.UI.Presenters;
 using Assets.Game.Scripts.UI.Windows;
 using Cysharp.Threading.Tasks;
 using UnityEngine.Scripting;
@@ -21,6 +22,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         private readonly SceneLoader _sceneLoader;
         private readonly ProgressSaver _progressSaver;
         private readonly WindowProvider _windowProvider;
+        private readonly GameHUDPresenter _gameHUDPresenter;
         private readonly TransitionRequest _transitionRequest;
 
         public GameState(
@@ -28,12 +30,14 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             SceneLoader sceneLoader,
             ProgressSaver progressSaver,
             WindowProvider windowProvider,
+            GameHUDPresenter gameHUDPresenter,
             TransitionRequest transitionRequest)
         {
             _gameSession = gameSession.ThrowIfNull();
             _sceneLoader = sceneLoader.ThrowIfNull();
             _progressSaver = progressSaver.ThrowIfNull();
             _windowProvider = windowProvider.ThrowIfNull();
+            _gameHUDPresenter = gameHUDPresenter.ThrowIfNull();
             _transitionRequest = transitionRequest.ThrowIfNull();
         }
 
@@ -62,9 +66,10 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
             _gameSession.GameWin += OnGameWin;
             _gameSession.GameOver += OnGameOver;
-            _gameSession.BrickSmashed += OnBrickSmashed;
+            _gameSession.BrickSmashed += _gameHUDPresenter.Update;
 
             _gameSession.Start();
+            _gameHUDPresenter.View(_windowProvider.Get<GameHUD>());
         }
 
         public void Exit()
@@ -75,6 +80,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             }
 
             Unsubscribe();
+            _gameHUDPresenter.StopView();
             _gameSession.End();
         }
 
@@ -94,22 +100,21 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _tokenSource.Cancel();
         }
 
-        private void OnGameOver(int bricksSmashedCount)
+        private void OnGameOver(int bricksSmashedCount, int earnedMoney)
         {
             GameOverWindow gameOverWindow = _windowProvider.Get<GameOverWindow>();
             gameOverWindow.BricksSmashedText.SetText(bricksSmashedCount);
 
             Unsubscribe(gameOverWindow);
 
+            // earnedMoney — когда добавишь AddMoney в ProgressSaver:
+            // _progressSaver.AddMoney(earnedMoney);
+
             gameOverWindow.ExitButton.Subscribe(OnExitButtonClick);
             gameOverWindow.RestartButton.Subscribe(OnRestartButtonClick);
         }
 
-        private void OnBrickSmashed(int bricksSmashedCount)
-        {
-        }
-
-        private void OnGameWin(int bricksSmashedCount)
+        private void OnGameWin(int bricksSmashedCount, int earnedMoney)
         {
             _gameSession.End();
             _progressSaver.CompleteLevel();
@@ -117,6 +122,9 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
             GameWinWindow gameWinWindow = _windowProvider.Get<GameWinWindow>();
             gameWinWindow.BricksSmashedText.SetText(bricksSmashedCount);
+
+            // earnedMoney — когда добавишь AddMoney в ProgressSaver:
+            // _progressSaver.AddMoney(earnedMoney);
 
             Unsubscribe(gameWinWindow);
 
@@ -143,7 +151,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         {
             _gameSession.GameWin -= OnGameWin;
             _gameSession.GameOver -= OnGameOver;
-            _gameSession.BrickSmashed -= OnBrickSmashed;
+            _gameSession.BrickSmashed -= _gameHUDPresenter.Update;
         }
 
         private void Unsubscribe(GameOverWindow gameOverWindow)

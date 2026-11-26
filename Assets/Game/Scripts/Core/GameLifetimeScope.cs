@@ -1,3 +1,4 @@
+using Assets.Game.Scripts.Bonuses;
 using Assets.Game.Scripts.Configs;
 using Assets.Game.Scripts.Controllers;
 using Assets.Game.Scripts.Data;
@@ -6,7 +7,6 @@ using Assets.Game.Scripts.Factories;
 using Assets.Game.Scripts.Services;
 using Assets.Game.Scripts.StateMachineLogic.Base;
 using Assets.Game.Scripts.StateMachineLogic.GameStates;
-using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.UI.Presenters;
 using Assets.Game.Scripts.Views;
 using UnityEngine;
@@ -20,6 +20,7 @@ namespace Assets.Game.Scripts.Core
         [SerializeField] private UIConfig _uiConfig;
         [SerializeField] private GameConfig _gameConfig;
         [SerializeField] private AudioConfig _audioConfig;
+        [SerializeField] private BonusConfig _bonusConfig;
 
         protected override void Awake()
         {
@@ -32,6 +33,17 @@ namespace Assets.Game.Scripts.Core
             builder.RegisterInstance(_uiConfig);
             builder.RegisterInstance(_gameConfig);
             builder.RegisterInstance(_audioConfig);
+            builder.RegisterInstance(_bonusConfig);
+
+            //
+            builder.Register<EffectContext>(Lifetime.Singleton);
+
+            builder.Register<BonusPickupFactory>(Lifetime.Singleton);
+            builder.Register<BonusRandomService>(Lifetime.Singleton);
+
+            builder.RegisterEntryPoint<BonusDropService>().AsSelf();
+            builder.RegisterEntryPoint<ActiveEffectsService>().AsSelf();
+            //
 
             builder.Register<GameSession>(Lifetime.Singleton);
 
@@ -39,11 +51,13 @@ namespace Assets.Game.Scripts.Core
             builder.Register<AudioPlayer>(Lifetime.Singleton);
             builder.Register<NodePainter>(Lifetime.Singleton);
             builder.Register<NodeClicker>(Lifetime.Singleton);
+            builder.Register<PaddleState>(Lifetime.Singleton);
             builder.Register<ProgressSaver>(Lifetime.Singleton);
             builder.Register<SettingsSaver>(Lifetime.Singleton);
             builder.Register<SettingApplier>(Lifetime.Singleton);
             builder.Register<CameraAnimator>(Lifetime.Singleton);
             builder.Register<WindowProvider>(Lifetime.Singleton);
+            builder.Register<BallPoolService>(Lifetime.Singleton);
             builder.Register<SaveInitializer>(Lifetime.Singleton);
             builder.Register<TransitionRequest>(Lifetime.Singleton);
             builder.Register<LevelsGraphViewBuilder>(Lifetime.Singleton);
@@ -66,6 +80,7 @@ namespace Assets.Game.Scripts.Core
             builder.RegisterEntryPoint<PaddleController>().AsSelf();
 
             builder.Register<MenuHUDPresenter>(Lifetime.Singleton);
+            builder.Register<GameHUDPresenter>(Lifetime.Singleton);
             builder.Register<MenuWindowPresenter>(Lifetime.Singleton);
             builder.Register<LevelPreviewWindowPresenter>(Lifetime.Singleton);
 
