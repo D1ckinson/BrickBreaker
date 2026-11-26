@@ -13,7 +13,7 @@ namespace Assets.Game.Scripts.Configs
     {
         [field: SerializeField]
         private Ball[] _ballPrefabs;
-        
+
         [field: SerializeField]
         private LevelCubes[] _levelCubes;
 
@@ -26,6 +26,10 @@ namespace Assets.Game.Scripts.Configs
         [field: Space]
         [field: SerializeField]
         public Arena Arena { get; private set; }
+
+        [field: Space]
+        [field: SerializeField]
+        public LinkLine LinkPrefab { get; private set; }
 
         [field: Space]
         [field: SerializeField]

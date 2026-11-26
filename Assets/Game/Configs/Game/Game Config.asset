@@ -78,6 +78,7 @@ MonoBehaviour:
         <Value>k__BackingField: 0.2
         <Clamp>k__BackingField: {x: 0, y: 1}
   <Arena>k__BackingField: {fileID: 180816858414224827, guid: e37668347b1892845b30cad5ff621eaf, type: 3}
+  <LinkPrefab>k__BackingField: {fileID: 3443907931719666427, guid: bb4bd1f439c8ac34e900261595ca4307, type: 3}
   <LevelsGraph>k__BackingField:
     _nodes:
     - _levelConfigs:

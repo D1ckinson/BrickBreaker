@@ -1,5 +1,4 @@
-﻿using System;
-using Assets.Game.Scripts.Extensions;
+﻿using Assets.Game.Scripts.Extensions;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Views
@@ -38,7 +37,7 @@ namespace Assets.Game.Scripts.Views
             }
         }
 
-        public override void Hit()
+        protected override void OnHit()
         {
             CallHited();
 

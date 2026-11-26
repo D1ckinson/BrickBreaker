@@ -686,6 +686,7 @@ MonoBehaviour:
   - {fileID: 3683876466254216822}
   - {fileID: 2024843444766461434}
   - {fileID: 7702814751166202502}
+  _fallingCubePrefab: {fileID: 2080730175529044714, guid: a11a570379e3ec24dadf634b99c97c35, type: 3}
 --- !u!1 &7879970730170073000
 GameObject:
   m_ObjectHideFlags: 0

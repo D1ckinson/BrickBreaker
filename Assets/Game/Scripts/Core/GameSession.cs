@@ -80,9 +80,9 @@ namespace Assets.Game.Scripts.Core
             _levelsPrefabs = gameConfig.LevelCubes;
         }
 
+        public event Action<int> BrickSmashed;
         public event Action<int, int> GameWin;
         public event Action<int, int> GameOver;
-        public event Action<int> BrickSmashed;
 
         public void Start()
         {
@@ -109,7 +109,11 @@ namespace Assets.Game.Scripts.Core
             _levelCubes = _levelsPrefabs[_saveData.SelectedLevelIndex].Instantiate(arena.CubesPoint);
             _levelCubes.CubeDestroyed += OnCubeDestroyed;
 
+            CinemachineCamera camera = _cameraFactory.CreateGameCamera();
+            camera.SetPosition(arena.CameraPoint);
+
             _effectContext.Arena = arena;
+            _effectContext.Camera = camera;
             _effectContext.Paddle = paddle;
             _effectContext.LevelCubes = _levelCubes;
             _effectContext.BallPool = _ballPoolService;
@@ -118,9 +122,6 @@ namespace Assets.Game.Scripts.Core
 
             _activeEffects.CancelAll();
             _bonusDrop.Start(arena, _levelCubes);
-
-            CinemachineCamera camera = _cameraFactory.CreateGameCamera();
-            camera.SetPosition(arena.CameraPoint);
 
             _inputReader.Enable();
             _paddleController.Control(paddle, Camera.main);
@@ -140,6 +141,13 @@ namespace Assets.Game.Scripts.Core
 
             _tokenSource?.Cancel();
             _tokenSource = null;
+
+            _effectContext.Camera = null;
+
+            if (_effectContext.Paddle != null)
+            {
+                _effectContext.Paddle.DestroyGameObject();
+            }
 
             if (_levelCubes != null)
             {
@@ -161,12 +169,13 @@ namespace Assets.Game.Scripts.Core
         private void OnDeactivated(Ball ball)
         {
             ball.Deactivated -= OnDeactivated;
-            _activeEffects.OnBallLost();
 
             if (_ballPoolService == null || _ballPoolService.ActiveCount > 0)
             {
                 return;
             }
+
+            _activeEffects.OnBallLost();
 
             if (_lives > 0)
             {
@@ -193,9 +202,10 @@ namespace Assets.Game.Scripts.Core
         {
             _bricksSmashedCount++;
             BrickSmashed?.Invoke(_bricksSmashedCount);
+
             _bonusDrop.OnCubeDestroyed(position);
 
-            if (_bricksSmashedCount >= _levelCubes.CubesCount)
+            if (_levelCubes.CubesCount == 0)
             {
                 GameWin?.Invoke(_bricksSmashedCount, _earnedMoney);
             }

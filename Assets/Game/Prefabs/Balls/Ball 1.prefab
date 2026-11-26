@@ -188,7 +188,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f91c611fe49bcb2468ce06f3a6fc72e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _visualRoot: {fileID: 0}
 --- !u!54 &8216428947656249829
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Assets.Game.Scripts.Factories;
 using Assets.Game.Scripts.Tools;
@@ -20,7 +21,9 @@ namespace Assets.Game.Scripts.Services
         public event Action<Ball> BallSpawned;
 
         public int ActiveCount => _pool?.ActiveCount ?? 0;
-        public Ball FirstActive => _pool.Active.FirstOrDefault();
+        public Ball FirstActive => _pool?.Active.FirstOrDefault();
+
+        public IReadOnlyCollection<Ball> Active => _pool?.Active;
 
         public void Reset()
         {

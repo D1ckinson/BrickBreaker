@@ -23,8 +23,6 @@ namespace Assets.Game.Scripts.Bonuses
         private Pool<BonusPickup> _pool;
         private Arena _arena;
         private LevelCubes _levelCubes;
-        private int _totalCubes;
-        private int _destroyedCubes;
 
         private bool _laserActive;
         private float _laserTimer;
@@ -43,8 +41,6 @@ namespace Assets.Game.Scripts.Bonuses
         {
             _arena = arena.ThrowIfNull();
             _levelCubes = levelCubes.ThrowIfNull();
-            _totalCubes = _levelCubes.CubesCount;
-            _destroyedCubes = 0;
             _laserActive = false;
             _laserTimer = 0f;
 
@@ -54,9 +50,6 @@ namespace Assets.Game.Scripts.Bonuses
 
         public void Stop()
         {
-            _totalCubes = 0;
-            _destroyedCubes = 0;
-
             _laserTimer = 0f;
             _laserActive = false;
 
@@ -69,17 +62,26 @@ namespace Assets.Game.Scripts.Bonuses
 
         public void OnCubeDestroyed(Vector3 position)
         {
-            _destroyedCubes++;
-
             RollRegularDrop(position);
 
-            int remaining = _totalCubes - _destroyedCubes;
-
-            if (remaining <= LaserThreshold && !_laserActive)
+            if (_levelCubes.CubesCount > LaserThreshold || 
+                _laserActive)
             {
-                _laserActive = true;
-                _laserTimer = 0f;
+                return;
             }
+
+            _laserActive = true;
+            _laserTimer = 0f;
+        }
+
+        public void SpawnAt(Bonus bonus, Vector3 position)
+        {
+            if (_arena == null)
+            {
+                return;
+            }
+
+            Spawn(bonus, position);
         }
 
         public void Tick()

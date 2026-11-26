@@ -5,7 +5,7 @@ namespace Assets.Game.Scripts.Views
 {
     public class CommonCube : Cube
     {
-        public override void Hit()
+        protected override void OnHit()
         {
             CallHited();
 

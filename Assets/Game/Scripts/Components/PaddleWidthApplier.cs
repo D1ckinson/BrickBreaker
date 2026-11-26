@@ -21,7 +21,6 @@ namespace Assets.Game.Scripts.Components
         {
             _stats = stats.ThrowIfNull();
             _stats.StatChanged += OnStatChanged;
-            Apply();
         }
 
         private void OnDestroy()

@@ -3,19 +3,22 @@ using Assets.Game.Scripts.Configs;
 using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.Views;
-using UnityEngine.Scripting;
+using VContainer;
+using VContainer.Unity;
 
 namespace Assets.Game.Scripts.Factories
 {
-    [Preserve]
+    [UnityEngine.Scripting.Preserve]
     public class PaddleFactory
     {
+        private readonly IObjectResolver _resolver;
         private readonly IReadOnlyList<PaddleConfig> _paddleConfigs;
 
-        public PaddleFactory(GameConfig gameConfig)
+        public PaddleFactory(GameConfig gameConfig, IObjectResolver resolver)
         {
             gameConfig.ThrowIfNull();
 
+            _resolver = resolver.ThrowIfNull();
             _paddleConfigs = gameConfig.PaddleConfigs;
         }
 
@@ -23,7 +26,7 @@ namespace Assets.Game.Scripts.Factories
         {
             index.ThrowIfNegative();
 
-            return _paddleConfigs[index].Prefab.Instantiate();
+            return _resolver.Instantiate(_paddleConfigs[index].Prefab);
         }
     }
 }

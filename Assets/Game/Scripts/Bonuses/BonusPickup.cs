@@ -3,6 +3,7 @@ using Assets.Game.Scripts.Components;
 using Assets.Game.Scripts.Configs;
 using Assets.Game.Scripts.Enums;
 using Assets.Game.Scripts.Extensions;
+using Assets.Game.Scripts.Services;
 using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.Views;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace Assets.Game.Scripts.Bonuses
         [SerializeField][Min(0f)] private float _speed = 2f;
         [SerializeField] private Image _icon;
 
+        private PaddleState _state;
         private BonusConfig _config;
         private ActiveEffectsService _activeEffects;
 
@@ -24,8 +26,9 @@ namespace Assets.Game.Scripts.Bonuses
         public Bonus Bonus { get; private set; } = Bonus.None;
 
         [Inject]
-        public void Construct(BonusConfig config, ActiveEffectsService activeEffects)
+        public void Construct(PaddleState state, BonusConfig config, ActiveEffectsService activeEffects)
         {
+            _state = state.ThrowIfNull();
             _config = config.ThrowIfNull();
             _activeEffects = activeEffects.ThrowIfNull();
         }
@@ -37,18 +40,21 @@ namespace Assets.Game.Scripts.Bonuses
 
         private void OnTriggerEnter(Collider other)
         {
-            if (other.TryGetComponent(out Paddle _))
+            if (other.TryGetComponent(out DeathWall _))
             {
-                _activeEffects.Apply(Bonus);
                 this.Disable();
 
                 return;
             }
 
-            if (other.TryGetComponent(out DeathWall _))
+            if (other.TryGetComponent(out Paddle _) == false ||
+                _state.IsAuto)
             {
-                this.Disable();
+                return;
             }
+
+            _activeEffects.Apply(Bonus);
+            this.Disable();
         }
 
         private void OnDisable()

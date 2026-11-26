@@ -18,6 +18,7 @@ namespace Assets.Game.Scripts.Controllers
     {
         private readonly Plane _plane;
         private readonly PaddleState _state;
+        private readonly BallPoolService _ballPool;
         private readonly PaddleControllerSettings _settings;
 
         private readonly IReadOnlyInputReader _inputReader;
@@ -31,10 +32,12 @@ namespace Assets.Game.Scripts.Controllers
         public PaddleController(
             PaddleState state,
             GameConfig gameConfig,
+            BallPoolService ballPool,
             IReadOnlyInputReader inputReader,
             IReadOnlyStatsContainer statsContainer)
         {
             _state = state.ThrowIfNull();
+            _ballPool = ballPool.ThrowIfNull();
             gameConfig.ThrowIfNull();
 
             _inputReader = inputReader.ThrowIfNull();
@@ -76,6 +79,17 @@ namespace Assets.Game.Scripts.Controllers
                 return;
             }
 
+            if (_state.IsAuto)
+            {
+                Ball ball = _ballPool.FirstActive;
+
+                if (ball != null)
+                {
+                    Vector3 ballPos = ball.transform.position;
+                    _movePoint = new Vector2(ballPos.x, ballPos.z);
+                }
+            }
+
             Vector2 lockX = new(
                 _settings.LockX.x + _paddle.HalfSize,
                 _settings.LockX.y - _paddle.HalfSize);
@@ -110,6 +124,11 @@ namespace Assets.Game.Scripts.Controllers
 
         private void OnHovering(Vector2 point)
         {
+            if (_state.IsAuto)
+            {
+                return;
+            }
+
             Ray ray = _camera.ScreenPointToRay(point);
 
             if (_plane.Raycast(ray, out float enter) == false)

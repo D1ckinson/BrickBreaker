@@ -26,6 +26,11 @@ namespace Assets.Game.Scripts.Extensions
             component.gameObject.SetActive(false);
         }
 
+        public static void SetActive(this Component component, bool isActive)
+        {
+            component.gameObject.SetActive(isActive);
+        }
+
         public static void SetPosition(this Component component, Component position)
         {
             component.transform.position = position.transform.position;

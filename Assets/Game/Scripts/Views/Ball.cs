@@ -30,6 +30,12 @@ namespace Assets.Game.Scripts.Views
             Deactivated?.Invoke(this);
         }
 
+        public void Teleport(Vector3 position)
+        {
+            _rigidbody.position = position;
+            transform.position = position;
+        }
+
         public void DisablePhysic()
         {
             _rigidbody.isKinematic = true;
@@ -43,6 +49,24 @@ namespace Assets.Game.Scripts.Views
         public void Launch(Vector3 force)
         {
             _rigidbody.velocity = force;
+        }
+
+        public void Steer(Vector3 targetDirection, float strength, float deltaTime)
+        {
+            Vector3 velocity = _rigidbody.velocity;
+            float speed = velocity.magnitude;
+
+            if (speed < 0.01f || targetDirection.sqrMagnitude < 0.0001f)
+            {
+                return;
+            }
+
+            Vector3 direction = Vector3.Slerp(
+                velocity / speed,
+                targetDirection.normalized,
+                Mathf.Clamp01(strength * deltaTime));
+
+            _rigidbody.velocity = direction * speed;
         }
     }
 }
