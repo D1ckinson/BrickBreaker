@@ -105,6 +105,7 @@ namespace Assets.Game.Scripts.Core
             Paddle paddle = _paddleFactory.Create(_saveData.PaddleIndex);
             paddle.SetPosition(arena.PaddlePoint);
             paddle.AttachBall(ball);
+            _statsContainer.Add(paddle.PassiveData);
 
             _levelCubes = _levelsPrefabs[_saveData.SelectedLevelIndex].Instantiate(arena.CubesPoint);
             _levelCubes.CubeDestroyed += OnCubeDestroyed;

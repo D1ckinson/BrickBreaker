@@ -10,20 +10,20 @@ namespace Assets.Game.Scripts.Components
     {
         private IReadOnlyStatsContainer _stats;
 
-        [Inject]
-        public void Construct(IReadOnlyStatsContainer stats)
-        {
-            _stats = stats.ThrowIfNull();
-            _stats.StatChanged += OnStatChanged;
-            Apply();
-        }
-
         private void OnDestroy()
         {
             if (_stats != null)
             {
                 _stats.StatChanged -= OnStatChanged;
             }
+        }
+
+        [Inject]
+        public void Construct(IReadOnlyStatsContainer stats)
+        {
+            _stats = stats.ThrowIfNull();
+            _stats.StatChanged += OnStatChanged;
+            Apply();
         }
 
         private void OnStatChanged(Stat stat, float value)

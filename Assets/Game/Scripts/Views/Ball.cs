@@ -32,8 +32,8 @@ namespace Assets.Game.Scripts.Views
 
         public void Teleport(Vector3 position)
         {
-            _rigidbody.position = position;
             transform.position = position;
+            _rigidbody.position = position;
         }
 
         public void DisablePhysic()

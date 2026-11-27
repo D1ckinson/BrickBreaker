@@ -1,4 +1,5 @@
-﻿using Assets.Game.Scripts.Data;
+﻿using System;
+using Assets.Game.Scripts.Data;
 using Assets.Game.Scripts.Tools;
 using UnityEngine.Scripting;
 
@@ -42,6 +43,15 @@ namespace Assets.Game.Scripts.Services
             {
                 levelData[nextLevelIndex].IsOpen = true;
             }
+
+            _saveData.MarkDirty();
+        }
+
+        public void AddMoney(int money)
+        {
+            money.ThrowIfNegative();
+
+            _saveData.Saves.MoneyCount+= money;
 
             _saveData.MarkDirty();
         }

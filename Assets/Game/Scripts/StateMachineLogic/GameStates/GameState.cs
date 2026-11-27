@@ -106,9 +106,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             gameOverWindow.BricksSmashedText.SetText(bricksSmashedCount);
 
             Unsubscribe(gameOverWindow);
-
-            // earnedMoney — когда добавишь AddMoney в ProgressSaver:
-            // _progressSaver.AddMoney(earnedMoney);
+            _progressSaver.AddMoney(earnedMoney);
 
             gameOverWindow.ExitButton.Subscribe(OnExitButtonClick);
             gameOverWindow.RestartButton.Subscribe(OnRestartButtonClick);
@@ -123,10 +121,8 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             GameWinWindow gameWinWindow = _windowProvider.Get<GameWinWindow>();
             gameWinWindow.BricksSmashedText.SetText(bricksSmashedCount);
 
-            // earnedMoney — когда добавишь AddMoney в ProgressSaver:
-            // _progressSaver.AddMoney(earnedMoney);
-
             Unsubscribe(gameWinWindow);
+            _progressSaver.AddMoney(earnedMoney);
 
             gameWinWindow.RestartButton.Subscribe(OnRestartButtonClick);
             gameWinWindow.ContinueButton.Subscribe(OnContinueButtonClick);

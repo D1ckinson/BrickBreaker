@@ -16,33 +16,34 @@ namespace Assets.Game.Scripts.Bonuses
         private const float LaserCooldown = 15f;
         private const float SpawnPositionY = 0.6f;
 
-        private readonly BonusPickupFactory _factory;
         private readonly BonusRandomService _random;
+        private readonly BonusPickupFactory _factory;
         private readonly IReadOnlyStatsContainer _stats;
 
-        private Pool<BonusPickup> _pool;
         private Arena _arena;
         private LevelCubes _levelCubes;
+        private Pool<BonusPickup> _pool;
 
         private bool _laserActive;
         private float _laserTimer;
 
         public BonusDropService(
-            BonusPickupFactory factory,
             BonusRandomService random,
+            BonusPickupFactory factory,
             IReadOnlyStatsContainer stats)
         {
-            _factory = factory.ThrowIfNull();
-            _random = random.ThrowIfNull();
             _stats = stats.ThrowIfNull();
+            _random = random.ThrowIfNull();
+            _factory = factory.ThrowIfNull();
         }
 
         public void Start(Arena arena, LevelCubes levelCubes)
         {
             _arena = arena.ThrowIfNull();
             _levelCubes = levelCubes.ThrowIfNull();
-            _laserActive = false;
+
             _laserTimer = 0f;
+            _laserActive = false;
 
             _pool?.Dispose();
             _pool = new Pool<BonusPickup>(_factory);
@@ -64,14 +65,14 @@ namespace Assets.Game.Scripts.Bonuses
         {
             RollRegularDrop(position);
 
-            if (_levelCubes.CubesCount > LaserThreshold || 
+            if (_levelCubes.CubesCount > LaserThreshold ||
                 _laserActive)
             {
                 return;
             }
 
-            _laserActive = true;
             _laserTimer = 0f;
+            _laserActive = true;
         }
 
         public void SpawnAt(Bonus bonus, Vector3 position)
@@ -86,7 +87,7 @@ namespace Assets.Game.Scripts.Bonuses
 
         public void Tick()
         {
-            if (!_laserActive || _arena == null)
+            if (_laserActive == false || _arena == null)
             {
                 return;
             }
@@ -141,10 +142,10 @@ namespace Assets.Game.Scripts.Bonuses
 
         private Vector3 GetLaserSpawnPosition()
         {
-            Vector3 pos = _arena.LaserPoint.position;
-            pos.x += Random.Range(-1f, 1f);
+            Vector3 position = _arena.LaserPoint.position;
+            position.x += Random.Range(-1f, 1f);
 
-            return pos;
+            return position;
         }
 
         //
@@ -152,7 +153,7 @@ namespace Assets.Game.Scripts.Bonuses
         {
             if (_arena == null)
             {
-                Debug.LogWarning("BonusDropService.SpawnDebug: no arena (game not in progress)");
+                Debug.LogWarning("No arena (game not in progress)");
 
                 return;
             }

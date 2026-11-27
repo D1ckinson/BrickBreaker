@@ -37,6 +37,33 @@ namespace Assets.Game.Scripts.Data
             SetStat(stat, result);
         }
 
+        public void Add(PassiveData passiveData)
+        {
+            passiveData.ThrowIfNull();
+
+            PlatformPassive platformPassive = passiveData.PlatformPassive;
+
+            if (platformPassive == PlatformPassive.None)
+            {
+                return;
+            }
+
+            Stat stat = platformPassive switch
+            {
+                PlatformPassive.NotLose => Stat.NotLoseChance,
+                PlatformPassive.DropChance => Stat.BonusDropChance,
+                PlatformPassive.ResistNegative => Stat.ResistChance,
+                PlatformPassive.ShieldOnHit => Stat.ShieldOnHitChance,
+                PlatformPassive.MoneyMultiplier => Stat.MoneyMultiplier,
+                _ => throw new ArgumentException(),
+            };
+
+            float result = _stats[stat] + passiveData.PassiveValue;
+            result = result.Clamp(_defaultStats[stat].Clamp);
+
+            SetStat(stat, result);
+        }
+
         public void Set(Stat stat, float value)
         {
             stat.ThrowIfDefault();

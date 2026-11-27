@@ -1,4 +1,5 @@
 ﻿using Assets.Game.Scripts.Components;
+using Assets.Game.Scripts.Data;
 using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Tools;
 using UnityEngine;
@@ -12,6 +13,7 @@ namespace Assets.Game.Scripts.Views
 
         private Ball _ball;
 
+        [field: SerializeField] public PassiveData PassiveData { get; private set; }
         [field: SerializeField] public Weapon Weapon { get; private set; }
         [field: SerializeField] public Gravity Gravity { get; private set; }
         [field: SerializeField] public Rigidbody Rigidbody { get; private set; }
