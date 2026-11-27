@@ -12,6 +12,14 @@ namespace Assets.Game.Scripts.UI.Windows
         [SerializeField] private SerializedDictionary<MenuTab, Button> _tabButtons;
 
         [field: SerializeField] public Button BackButton { get; private set; }
+        [field: SerializeField] public Button CloseButton { get; private set; }
+
+        [field: SerializeField] public RectTransform ShopView { get; private set; }
+        [field: SerializeField] public RectTransform TabsGroup { get; private set; }
+
+        [field: SerializeField] public Transform RaycastBlock { get; private set; }
+        [field: SerializeField] public Transform BallShopParent { get; private set; }
+
         [field: SerializeField] public TMP_Text MoneyValueText { get; private set; }
 
         public IReadOnlyDictionary<MenuTab, Button> TabButtons => _tabButtons;
