@@ -9,6 +9,7 @@ using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.UI.Presenters;
 using Assets.Game.Scripts.UI.Windows;
 using Cysharp.Threading.Tasks;
+using UnityEngine;
 using UnityEngine.Scripting;
 
 namespace Assets.Game.Scripts.StateMachineLogic.GameStates
@@ -24,6 +25,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         private readonly WindowProvider _windowProvider;
         private readonly GameHUDPresenter _gameHUDPresenter;
         private readonly TransitionRequest _transitionRequest;
+        private readonly GamePauseWindowPresenter _gamePausePresenter;
 
         public GameState(
             GameSession gameSession,
@@ -31,7 +33,8 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             ProgressSaver progressSaver,
             WindowProvider windowProvider,
             GameHUDPresenter gameHUDPresenter,
-            TransitionRequest transitionRequest)
+            TransitionRequest transitionRequest,
+            GamePauseWindowPresenter gamePausePresenter)
         {
             _gameSession = gameSession.ThrowIfNull();
             _sceneLoader = sceneLoader.ThrowIfNull();
@@ -39,6 +42,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _windowProvider = windowProvider.ThrowIfNull();
             _gameHUDPresenter = gameHUDPresenter.ThrowIfNull();
             _transitionRequest = transitionRequest.ThrowIfNull();
+            _gamePausePresenter = gamePausePresenter.ThrowIfNull();
         }
 
         public void Enter()
@@ -68,12 +72,20 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _gameSession.GameOver += OnGameOver;
             _gameSession.BrickSmashed += _gameHUDPresenter.Update;
 
-            _gameSession.Start();
+            _gamePausePresenter.ContinuePressed += OnContinuePressed;
+            _gameHUDPresenter.PauseButtonClicked += OnPauseButtonClicked;
+            _gamePausePresenter.ExitPressed += _transitionRequest.Request<MenuState>;
+
             _gameHUDPresenter.View(_windowProvider.Get<GameHUD>());
+            _gamePausePresenter.View(_windowProvider.Get<GamePauseWindow>());
+
+            _gameSession.Start();
         }
 
         public void Exit()
         {
+            Time.timeScale = 1f;
+
             if (_windowProvider.TryGet(out GameOverWindow gameOverWindow))
             {
                 Unsubscribe(gameOverWindow);
@@ -148,6 +160,10 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _gameSession.GameWin -= OnGameWin;
             _gameSession.GameOver -= OnGameOver;
             _gameSession.BrickSmashed -= _gameHUDPresenter.Update;
+
+            _gamePausePresenter.ContinuePressed -= OnContinuePressed;
+            _gameHUDPresenter.PauseButtonClicked -= OnPauseButtonClicked;
+            _gamePausePresenter.ExitPressed -= _transitionRequest.Request<MenuState>;
         }
 
         private void Unsubscribe(GameOverWindow gameOverWindow)
@@ -160,6 +176,22 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         {
             gameWinWindow.RestartButton.Unsubscribe(OnRestartButtonClick);
             gameWinWindow.ContinueButton.Unsubscribe(OnContinueButtonClick);
+        }
+
+        private void OnPauseButtonClicked()
+        {
+            Time.timeScale = 0f;
+
+            _gameHUDPresenter.Window.Disable();
+            _gamePausePresenter.Window.Enable();
+        }
+
+        private void OnContinuePressed()
+        {
+            Time.timeScale = 1f;
+
+            _gameHUDPresenter.Window.Enable();
+            _gamePausePresenter.Window.Disable();
         }
     }
 }

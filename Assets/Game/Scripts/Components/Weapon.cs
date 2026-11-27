@@ -1,5 +1,4 @@
 ﻿using Assets.Game.Scripts.Extensions;
-using Assets.Game.Scripts.Factories;
 using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.Views;
 using UnityEngine;
@@ -20,7 +19,7 @@ namespace Assets.Game.Scripts.Components
 
         private void Awake()
         {
-            _pool = new(new BulletFactory(_bulletPrefab));
+            _pool = new(_bulletPrefab.Instantiate);
             enabled = false;
         }
 
@@ -49,21 +48,6 @@ namespace Assets.Game.Scripts.Components
         private void OnDestroy()
         {
             _pool?.Dispose();
-        }
-
-        private class BulletFactory : IFactory<Bullet>
-        {
-            private readonly Bullet _bulletPrefab;
-
-            public BulletFactory(Bullet bulletPrefab)
-            {
-                _bulletPrefab = bulletPrefab;
-            }
-
-            public Bullet Create()
-            {
-                return _bulletPrefab.Instantiate();
-            }
         }
     }
 }

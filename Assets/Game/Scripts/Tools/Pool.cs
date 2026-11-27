@@ -9,14 +9,21 @@ namespace Assets.Game.Scripts.Tools
     public class Pool<T> : IDisposable
         where T : Component, IPoolable<T>
     {
+        private readonly Func<T> _factoryMethod;
         private readonly List<T> _all = new();
         private readonly Stack<T> _stack = new();
         private readonly HashSet<T> _active = new();
-        private readonly IFactory<T> _factory;
 
         public Pool(IFactory<T> factory)
         {
-            _factory = factory.ThrowIfNull();
+            factory.ThrowIfNull();
+
+            _factoryMethod = factory.Create;
+        }
+
+        public Pool(Func<T> factoryMethod)
+        {
+            _factoryMethod = factoryMethod.ThrowIfNull();
         }
 
         public int ActiveCount => _active.Count;
@@ -56,7 +63,7 @@ namespace Assets.Game.Scripts.Tools
 
         private T Create()
         {
-            T item = _factory.Create();
+            T item = _factoryMethod.Invoke();
             item.Deactivated += OnDeactivated;
 
             _all.Add(item);

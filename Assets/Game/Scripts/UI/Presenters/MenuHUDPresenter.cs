@@ -11,11 +11,10 @@ using UnityEngine.UI;
 namespace Assets.Game.Scripts.UI.Presenters
 {
     [Preserve]
-    public class MenuHUDPresenter
+    public class MenuHUDPresenter : WindowPresenter<MenuHUD>
     {
         private readonly ISaveData _saveData;
 
-        private MenuHUD _window;
         private Action _unsubscribeAction;
 
         public MenuHUDPresenter(ISaveData saveData)
@@ -24,60 +23,38 @@ namespace Assets.Game.Scripts.UI.Presenters
         }
 
         public event Action BackButtonClicked;
-
-        public void View(MenuHUD window)
-        {
-            window.ThrowIfNull();
-
-            Unsubscribe();
-
-            _window = window;
-            _window.Enable();
-
-            Update();
-            Subscribe();
-        }
-
         public event Action<MenuTab> TabClicked;
 
         public void Update()
         {
-            _window.MoneyValueText.SetText(_saveData.MoneyCount);
-        }
-
-        public void StopView()
-        {
-            Unsubscribe();
-
-            if (_window == null)
-            {
-                return;
-            }
-
-            _window.Disable();
-            _window = null;
+            Window.MoneyValueText.SetText(_saveData.MoneyCount);
         }
 
         public void ShowBackButton()
         {
-            _window.BackButton.Enable();
+            Window.BackButton.Enable();
         }
 
         public void HideBackButton()
         {
-            _window.BackButton.Disable();
+            Window.BackButton.Disable();
         }
 
-        private void OnBackButtonClicked()
+        protected override void OnView()
         {
-            BackButtonClicked?.Invoke();
+            Update();
         }
 
-        private void Subscribe()
+        protected override void OnStopView()
         {
-            _window.BackButton.Subscribe(OnBackButtonClicked);
+            Unsubscribe();
+        }
 
-            foreach (KeyValuePair<MenuTab, Button> pair in _window.TabButtons)
+        protected override void Subscribe()
+        {
+            Window.BackButton.Subscribe(OnBackButtonClicked);
+
+            foreach (KeyValuePair<MenuTab, Button> pair in Window.TabButtons)
             {
                 Button button = pair.Value;
                 button.Subscribe(OnTabClicked);
@@ -99,9 +76,20 @@ namespace Assets.Game.Scripts.UI.Presenters
             }
         }
 
-        private void Unsubscribe()
+        protected override void Unsubscribe()
         {
+            if (Window != null)
+            {
+                Window.BackButton.Unsubscribe(OnBackButtonClicked);
+            }
+
             _unsubscribeAction?.Invoke();
+            _unsubscribeAction = null;
+        }
+
+        private void OnBackButtonClicked()
+        {
+            BackButtonClicked?.Invoke();
         }
     }
 }

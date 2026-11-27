@@ -2,80 +2,56 @@
 using Assets.Game.Scripts.Bonuses;
 using Assets.Game.Scripts.Configs;
 using Assets.Game.Scripts.Extensions;
-using Assets.Game.Scripts.Factories;
 using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.UI.Elements;
 using Assets.Game.Scripts.UI.Windows;
+using UnityEngine.Scripting;
 
 namespace Assets.Game.Scripts.UI.Presenters
 {
-    public class GameHUDPresenter : IDisposable
+    [Preserve]
+    public class GameHUDPresenter : WindowPresenter<GameHUD>
     {
         private readonly BonusConfig _bonusConfig;
-        private readonly PowerupViewFactory _powerupViewFactory;
 
-        private GameHUD _window;
         private Pool<PowerupView> _pool;
 
         public GameHUDPresenter(BonusConfig bonusConfig)
         {
             _bonusConfig = bonusConfig.ThrowIfNull();
-            _powerupViewFactory = new(_bonusConfig.PowerupPrefab);
         }
 
         public event Action PauseButtonClicked;
-
-        public void View(GameHUD window)
-        {
-            window.ThrowIfNull();
-
-            Unsubscribe();
-
-            _pool?.Dispose();
-            _pool = new(_powerupViewFactory);
-
-            _window = window;
-            _window.Enable();
-
-            Update(0);
-            Subscribe();
-        }
 
         public void Update(int smashedBricksCount)
         {
             smashedBricksCount.ThrowIfNegative();
 
-            _window.BricksSmashedCountText.SetText(smashedBricksCount);
+            Window.BricksSmashedCountText.SetText(smashedBricksCount);
         }
 
         public void View(BonusEffect effect)
         {
-            if (_window == null)
+            if (Window == null)
             {
                 return;
             }
 
             PowerupView powerupView = _pool.Get();
-            powerupView.SetParent(_window.PowerupsGroup);
+            powerupView.SetParent(Window.PowerupsGroup);
             powerupView.View(effect);
         }
 
-        public void StopView()
+        protected override void OnView()
         {
-            Unsubscribe();
+            _pool?.Dispose();
+            _pool = new(_bonusConfig.PowerupPrefab.Instantiate);
 
-            if (_window == null)
-            {
-                return;
-            }
-
-            _window.Disable();
-            _window = null;
+            Update(0);
         }
 
-        public void Dispose()
+        protected override void OnDispose()
         {
-            Unsubscribe();
             _pool?.Dispose();
         }
 
@@ -84,31 +60,16 @@ namespace Assets.Game.Scripts.UI.Presenters
             PauseButtonClicked?.Invoke();
         }
 
-        private void Subscribe()
+        protected override void Subscribe()
         {
-            _window.PauseButton.Subscribe(OnPauseButtonClicked);
+            Window.PauseButton.Subscribe(OnPauseButtonClicked);
         }
 
-        private void Unsubscribe()
+        protected override void Unsubscribe()
         {
-            if (_window != null)
+            if (Window != null)
             {
-                _window.PauseButton.Unsubscribe(OnPauseButtonClicked);
-            }
-        }
-
-        private class PowerupViewFactory : IFactory<PowerupView>
-        {
-            private readonly PowerupView _powerupViewPrefab;
-
-            public PowerupViewFactory(PowerupView powerupViewPrefab)
-            {
-                _powerupViewPrefab = powerupViewPrefab;
-            }
-
-            public PowerupView Create()
-            {
-                return _powerupViewPrefab.Instantiate();
+                Window.PauseButton.Unsubscribe(OnPauseButtonClicked);
             }
         }
     }

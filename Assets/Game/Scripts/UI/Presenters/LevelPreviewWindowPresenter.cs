@@ -6,56 +6,45 @@ using Assets.Game.Scripts.Views;
 
 namespace Assets.Game.Scripts.UI.Presenters
 {
-    public class LevelPreviewWindowPresenter : IDisposable
+    public class LevelPreviewWindowPresenter : WindowPresenter<LevelPreviewWindow>
     {
         private NodeView _node;
-        private LevelPreviewWindow _window;
 
         public event Action<int> PlayPressed;
-
-        public void View(LevelPreviewWindow window)
-        {
-            window.ThrowIfNull();
-
-            Unsubscribe();
-
-            _window = window;
-            _window.Disable();
-
-            Subscribe();
-        }
 
         public void View(NodeView node)
         {
             _node = node.ThrowIfNull();
 
-            _window.Enable();
-            _window.LevelNameText.SetText(node.Name);
+            Window.Enable();
+            Window.LevelNameText.SetText(node.Name);
         }
 
-        public void Dispose()
+        protected override void OnView()
         {
-            Unsubscribe();
-
-            _window = null;
-            PlayPressed = null;
+            Window.Disable();
         }
 
-        private void Unsubscribe()
+        protected override void Subscribe()
         {
-            if (_window == null)
+            Window.CloseButton.Subscribe(OnCloseButtonClicked);
+            Window.StartButton.Subscribe(OnStartButtonClicked);
+        }
+
+        protected override void Unsubscribe()
+        {
+            if (Window == null)
             {
                 return;
             }
 
-            _window.CloseButton.Unsubscribe(OnCloseButtonClicked);
-            _window.StartButton.Unsubscribe(OnStartButtonClicked);
+            Window.CloseButton.Unsubscribe(OnCloseButtonClicked);
+            Window.StartButton.Unsubscribe(OnStartButtonClicked);
         }
 
-        private void Subscribe()
+        protected override void OnDispose()
         {
-            _window.CloseButton.Subscribe(OnCloseButtonClicked);
-            _window.StartButton.Subscribe(OnStartButtonClicked);
+            PlayPressed = null;
         }
 
         private void OnStartButtonClicked()
@@ -65,7 +54,7 @@ namespace Assets.Game.Scripts.UI.Presenters
 
         private void OnCloseButtonClicked()
         {
-            _window.Disable();
+            Window.Disable();
         }
     }
 }

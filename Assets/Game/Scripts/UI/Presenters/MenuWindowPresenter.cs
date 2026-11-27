@@ -10,7 +10,7 @@ using UnityEngine.Scripting;
 namespace Assets.Game.Scripts.UI.Presenters
 {
     [Preserve]
-    public class MenuWindowPresenter : IDisposable
+    public class MenuWindowPresenter : WindowPresenter<MenuWindow>
     {
         private const float SizeChangeDuration = 0.5f;
 
@@ -18,7 +18,6 @@ namespace Assets.Game.Scripts.UI.Presenters
         private readonly ISaveData _saveData;
 
         private Tween _maskTween;
-        private MenuWindow _window;
 
         public MenuWindowPresenter(SettingsSaver settingsSaver, ISaveData saveData)
         {
@@ -28,75 +27,48 @@ namespace Assets.Game.Scripts.UI.Presenters
 
         public event Action PlayButtonClicked;
 
-        public void View(MenuWindow window)
+        protected override void OnView()
         {
-            window.ThrowIfNull();
+            Window.Enable();
+            Window.BricksSmashedValueText.SetText(_saveData.BricksSmashCount);
 
-            Unsubscribe();
-
-            _window = window;
-            _window.Enable();
-            _window.BricksSmashedValueText.SetText(_saveData.BricksSmashCount);
-
-            Subscribe();
             EnableMainGroup();
         }
 
-        public void StopView()
+        protected override void Subscribe()
         {
-            Unsubscribe();
+            Window.SFXToggle.Subscribe(_settingsSaver.SaveSFX);
+            Window.MusicToggle.Subscribe(_settingsSaver.SaveMusic);
 
-            if (_window == null)
+            Window.PlayButton.Subscribe(OnPlayButtonClick);
+            Window.BackButton.Subscribe(OnBackButtonClick);
+            Window.SettingsButton.Subscribe(OnSettingsButtonClick);
+        }
+
+        protected override void Unsubscribe()
+        {
+            if (Window == null)
             {
                 return;
             }
 
-            _window.Disable();
-            _window = null;
+            Window.SFXToggle.Unsubscribe(_settingsSaver.SaveSFX);
+            Window.MusicToggle.Unsubscribe(_settingsSaver.SaveMusic);
+
+            Window.PlayButton.Unsubscribe(OnPlayButtonClick);
+            Window.BackButton.Unsubscribe(OnBackButtonClick);
+            Window.SettingsButton.Unsubscribe(OnSettingsButtonClick);
         }
 
-        public void Dispose()
+        protected override void OnStopView()
         {
-            Unsubscribe();
             _maskTween?.Kill();
-
-            _window = null;
             _maskTween = null;
         }
 
-        private void Subscribe()
+        protected override void OnDispose()
         {
-            _window.SFXToggle.Subscribe(OnSFXToggleClick);
-            _window.MusicToggle.Subscribe(OnMusicToggleClick);
-
-            _window.PlayButton.Subscribe(OnPlayButtonClick);
-            _window.BackButton.Subscribe(OnBackButtonClick);
-            _window.SettingsButton.Subscribe(OnSettingsButtonClick);
-        }
-
-        private void OnMusicToggleClick(bool isOn)
-        {
-            _settingsSaver.SaveMusic(isOn);
-        }
-
-        private void OnSFXToggleClick(bool isOn)
-        {
-            _settingsSaver.SaveSFX(isOn);
-        }
-
-        private void Unsubscribe()
-        {
-            if (_window == null)
-            {
-                return;
-            }
-
-            _window.SFXToggle.Unsubscribe(OnSFXToggleClick);
-            _window.MusicToggle.Unsubscribe(OnMusicToggleClick);
-
-            _window.PlayButton.Unsubscribe(OnPlayButtonClick);
-            _window.BackButton.Unsubscribe(OnBackButtonClick);
-            _window.SettingsButton.Unsubscribe(OnSettingsButtonClick);
+            OnStopView();
         }
 
         private void OnPlayButtonClick()
@@ -116,40 +88,40 @@ namespace Assets.Game.Scripts.UI.Presenters
 
         private void EnableMainGroup()
         {
-            _window.MenuGroup.Enable();
-            _window.BackButton.Disable();
-            _window.SettingsGroup.Disable();
-            _window.SettingsButton.Enable();
+            Window.MenuGroup.Enable();
+            Window.BackButton.Disable();
+            Window.SettingsGroup.Disable();
+            Window.SettingsButton.Enable();
 
             ResetMask();
         }
 
         private void EnableSettingsGroup()
         {
-            _window.MenuGroup.Disable();
-            _window.BackButton.Enable();
-            _window.SettingsGroup.Enable();
-            _window.SettingsButton.Disable();
+            Window.MenuGroup.Disable();
+            Window.BackButton.Enable();
+            Window.SettingsGroup.Enable();
+            Window.SettingsButton.Disable();
 
             ResetMask();
         }
 
         private void HideGroups(Action onComplete)
         {
-            _window.RaycastBlock.Enable();
+            Window.RaycastBlock.Enable();
 
             _maskTween?.Kill();
-            _maskTween = _window.Mask
-                .DOSizeDelta(new(0f, _window.MaskDefaultSize.y), SizeChangeDuration)
+            _maskTween = Window.Mask
+                .DOSizeDelta(new(0f, Window.MaskDefaultSize.y), SizeChangeDuration)
                 .OnComplete(onComplete.Invoke);
         }
 
         private void ResetMask()
         {
             _maskTween?.Kill();
-            _maskTween = _window.Mask
-                .DOSizeDelta(_window.MaskDefaultSize, SizeChangeDuration)
-                .OnComplete(_window.RaycastBlock.Disable);
+            _maskTween = Window.Mask
+                .DOSizeDelta(Window.MaskDefaultSize, SizeChangeDuration)
+                .OnComplete(Window.RaycastBlock.Disable);
         }
     }
 }
