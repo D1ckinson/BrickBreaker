@@ -8,7 +8,6 @@ using Assets.Game.Scripts.Services;
 using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.UI.Elements;
 using Assets.Game.Scripts.UI.Windows;
-using Assets.Game.Scripts.Views;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Scripting;
@@ -19,25 +18,18 @@ namespace Assets.Game.Scripts.UI.Presenters
     [Preserve]
     public class MenuHUDPresenter : WindowPresenter<MenuHUD>
     {
-        private const float PaddleOffset = 2f;
         private const float ShowDuration = 0.5f;
 
         private readonly EconomySaver _economySaver;
+        private readonly PaddleShopPresenter _paddleShop;
         private readonly ShopItemFactory _shopItemFactory;
-        private readonly PaddleShopView _paddleShopViewPrefab;
-        private readonly PaddleShopItem _paddleShopItemPrefab;
         private readonly ISaveData _saveData;
 
         private readonly List<ShopItem> _shopItems = new();
-        private readonly List<PaddleShopItem> _paddleShopItems = new();
 
         private readonly IReadOnlyList<BallConfig> _ballConfigs;
-        private readonly IReadOnlyList<PaddleConfig> _paddleConfigs;
-
-        private int _paddleIndex;
 
         private Tween _tween;
-        private PaddleShopView _paddleShopView;
 
         private Action _unsubscribeAction;
         private Action _shopUnsubscribeAction;
@@ -45,27 +37,22 @@ namespace Assets.Game.Scripts.UI.Presenters
         public MenuHUDPresenter(
             GameConfig gameConfig,
             EconomySaver economySaver,
+            PaddleShopPresenter paddleShop,
             ShopItemFactory shopItemFactory,
             ISaveData saveData)
         {
             _saveData = saveData.ThrowIfNull();
+            _paddleShop = paddleShop.ThrowIfNull();
             _economySaver = economySaver.ThrowIfNull();
             _shopItemFactory = shopItemFactory.ThrowIfNull();
             gameConfig.ThrowIfNull();
 
             _ballConfigs = gameConfig.BallConfigs;
-            _paddleConfigs = gameConfig.PaddleConfigs;
-            _paddleShopViewPrefab = gameConfig.PaddleShopView;
-            _paddleShopItemPrefab = gameConfig.PaddleShopItem;
+
+            _paddleShop.MoneyChanged += UpdateMoney;
         }
 
         public event Action BackButtonClicked;
-        public event Action<MenuTab> TabClicked;
-
-        public void Update()
-        {
-            Window.MoneyValueText.SetText(_saveData.MoneyCount);
-        }
 
         public void ShowBackButton()
         {
@@ -79,42 +66,28 @@ namespace Assets.Game.Scripts.UI.Presenters
 
         protected override void OnView()
         {
-            _paddleIndex = -1;
-
-            Update();
+            UpdateMoney();
+            _paddleShop.View(Window);
             Window.CloseButton.Disable();
             Window.RaycastBlock.Disable();
-
-            _paddleShopView = _paddleShopViewPrefab.Instantiate();
-            _paddleShopView.Disable();
-
-            FillPaddleShopItems();
-            HighlightPaddle(0);
         }
 
         protected override void OnStopView()
         {
             _tween?.Kill();
-
-            if (_paddleShopView != null)
-            {
-                _paddleShopView.DestroyGameObject();
-            }
+            _paddleShop.StopView();
         }
 
         protected override void OnDispose()
         {
             OnStopView();
+            _paddleShop.MoneyChanged -= UpdateMoney;
         }
 
         protected override void Subscribe()
         {
             Window.BackButton.Subscribe(OnBackButtonClick);
             Window.CloseButton.Subscribe(OnCloseButtonClick);
-            Window.BuyPaddleButton.Subscribe(OnBuyPaddleButtonClick);
-            Window.SelectPaddleButton.Subscribe(OnSelectPaddleButtonClick);
-
-            Window.DragReader.Dragged += OnDragged;
 
             foreach (KeyValuePair<MenuTab, Button> pair in Window.TabButtons)
             {
@@ -125,8 +98,6 @@ namespace Assets.Game.Scripts.UI.Presenters
 
                 void OnTabClicked()
                 {
-                    TabClicked?.Invoke(pair.Key);
-
                     Window.CloseButton.Enable();
                     Window.RaycastBlock.Enable();
                     ShowTab(pair.Key);
@@ -148,10 +119,6 @@ namespace Assets.Game.Scripts.UI.Presenters
             {
                 Window.BackButton.Unsubscribe(OnBackButtonClick);
                 Window.CloseButton.Unsubscribe(OnCloseButtonClick);
-                Window.BuyPaddleButton.Unsubscribe(OnBuyPaddleButtonClick);
-                Window.SelectPaddleButton.Unsubscribe(OnSelectPaddleButtonClick);
-
-                Window.DragReader.Dragged -= OnDragged;
             }
 
             _unsubscribeAction?.Invoke();
@@ -167,21 +134,9 @@ namespace Assets.Game.Scripts.UI.Presenters
             SetShopPosition(positionX);
         }
 
-        private void OnSelectPaddleButtonClick()
+        private void UpdateMoney()
         {
-            _economySaver.SetPaddle(_paddleIndex);
-            HighlightPaddle(_paddleIndex);
-        }
-
-        private void OnBuyPaddleButtonClick()
-        {
-            if (_economySaver.TrySpendMoney(_paddleConfigs[_paddleIndex].UnlockPrice) == false)
-            {
-                return;
-            }
-
-            _economySaver.UnlockPaddle(_paddleIndex);
-            HighlightPaddle(_paddleIndex);
+            Window.MoneyValueText.SetText(_saveData.MoneyCount);
         }
 
         private void SetShopPosition(float positionX)
@@ -213,7 +168,7 @@ namespace Assets.Game.Scripts.UI.Presenters
                     break;
 
                 case MenuTab.Paddles:
-                    FillPaddleShop();
+                    ShowPaddleShop();
                     break;
 
                 case MenuTab.Powerups:
@@ -225,91 +180,16 @@ namespace Assets.Game.Scripts.UI.Presenters
             }
         }
 
-        private void OnDragged(float deltaX)
-        {
-            Transform paddleContainer = _paddleShopView.PaddleContainer;
-
-            Vector3 additive = deltaX * Vector3.left;
-            Vector3 position = paddleContainer.position + additive;
-
-            int lstIndex = _paddleConfigs.Count - 1;
-            float max = lstIndex * PaddleOffset;
-
-            position.x = Mathf.Clamp(position.x, 0f, max);
-            paddleContainer.position = position;
-
-            int paddleIndex = Mathf.RoundToInt(position.x / PaddleOffset);
-            paddleIndex = Mathf.Clamp(paddleIndex, 0, lstIndex);
-
-            if (paddleIndex != _paddleIndex)
-            {
-                HighlightPaddle(paddleIndex);
-            }
-        }
-
-        private void HighlightPaddle(int paddleIndex)
-        {
-            if (paddleIndex != _paddleIndex)
-            {
-                if (_paddleIndex >= 0)
-                {
-                    _paddleShopItems[_paddleIndex].ResetRotation();
-                }
-
-                _paddleIndex = paddleIndex;
-                _paddleShopItems[_paddleIndex].Rotate(_paddleShopView.SelectedPaddlePoint);
-            }
-
-            PaddleConfig paddleConfig = _paddleConfigs[_paddleIndex];
-            bool isPaddleUnlock = _saveData.IsPaddleUnlock[_paddleIndex];
-            bool isActivePaddle = _paddleIndex == _saveData.PaddleIndex;
-
-            Window.PaddleActiveChoseMark.SetActive(isActivePaddle);
-            Window.PaddlePriceText.SetText(paddleConfig.UnlockPrice);
-            Window.BuyPaddleButton.SetActive(isPaddleUnlock == false);
-            Window.PaddlePassiveDescriptionText.SetText(paddleConfig.PassiveDescription);
-            Window.SelectPaddleButton.SetActive(isPaddleUnlock && isActivePaddle == false);
-        }
-
-        private void FillPaddleShop()
+        private void ShowPaddleShop()
         {
             ClearShopItems();
-            _paddleShopView.Enable();
-            Window.PaddleShopView.Enable();
-        }
-
-        private void FillPaddleShopItems()
-        {
-            foreach (PaddleShopItem shopItem in _paddleShopItems)
-            {
-                if (shopItem != null)
-                {
-                    shopItem.DestroyGameObject();
-                }
-            }
-
-            _paddleShopItems.Clear();
-            Transform parent = _paddleShopView.PaddleContainer;
-
-            for (int i = 0; i < _paddleConfigs.Count; i++)
-            {
-                PaddleConfig paddleConfig = _paddleConfigs[i];
-
-                Paddle paddle = paddleConfig.Prefab.Instantiate();
-                PaddleShopItem item = _paddleShopItemPrefab.Instantiate(parent);
-
-                item.transform.localPosition = new(i * PaddleOffset, 0f, 0f);
-                item.SetPaddle(paddle.transform);
-
-                _paddleShopItems.Add(item);
-            }
+            _paddleShop.Show();
         }
 
         private void FillBallsShop()
         {
             ClearShopItems();
-            _paddleShopView.Disable();
-            Window.PaddleShopView.Disable();
+            _paddleShop.Hide();
 
             Transform shopParent = Window.BallShopParent;
 
@@ -352,8 +232,8 @@ namespace Assets.Game.Scripts.UI.Presenters
                         return;
                     }
 
-                    shopItem.UnlockButton.Subscribe(Unlock);
-                    shopItem.SelectButton.Subscribe(SetBall);
+                    shopItem.UnlockButton.Unsubscribe(Unlock);
+                    shopItem.SelectButton.Unsubscribe(SetBall);
                 }
             }
         }
@@ -375,10 +255,13 @@ namespace Assets.Game.Scripts.UI.Presenters
 
         private void UnlockBall(int index, int unlockPrice)
         {
-            if (_economySaver.TrySpendMoney(unlockPrice))
+            if (_economySaver.TrySpendMoney(unlockPrice) == false)
             {
-                _economySaver.UnlockBall(index);
+                return;
             }
+
+            _economySaver.UnlockBall(index);
+            UpdateMoney();
         }
     }
 }

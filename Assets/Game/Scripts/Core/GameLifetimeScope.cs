@@ -85,6 +85,7 @@ namespace Assets.Game.Scripts.Core
             builder.Register<MenuHUDPresenter>(Lifetime.Singleton);
             builder.Register<GameHUDPresenter>(Lifetime.Singleton);
             builder.Register<MenuWindowPresenter>(Lifetime.Singleton);
+            builder.Register<PaddleShopPresenter>(Lifetime.Singleton);
             builder.Register<GamePauseWindowPresenter>(Lifetime.Singleton);
             builder.Register<LevelPreviewWindowPresenter>(Lifetime.Singleton);
 
