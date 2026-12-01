@@ -1,19 +1,35 @@
 {
     "BallIndex": 0,
-    "MoneyCount": 400,
-    "PaddleIndex": 0,
-    "BricksSmashCount": 300,
+    "MoneyCount": 9940,
+    "PaddleIndex": 4,
+    "BricksSmashCount": 0,
     "SelectedLevelIndex": 0,
     "IsSFXEnable": true,
-    "IsMusicEnable": false,
+    "IsMusicEnable": true,
     "IsFirstLaunch": false,
+    "IsBallUnlock": [
+        true,
+        false
+    ],
+    "IsPaddleUnlock": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+    ],
     "LevelData": [
         {
             "IsOpen": true,
-            "IsCompleted": true
+            "IsCompleted": false
         },
         {
-            "IsOpen": true,
+            "IsOpen": false,
             "IsCompleted": false
         },
         {
@@ -117,5 +133,5 @@
             "IsCompleted": false
         }
     ],
-    "idSave": 134
+    "idSave": 9
 }

@@ -21,6 +21,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
         private readonly GameSession _gameSession;
         private readonly SceneLoader _sceneLoader;
+        private readonly EconomySaver _economySaver;
         private readonly ProgressSaver _progressSaver;
         private readonly WindowProvider _windowProvider;
         private readonly GameHUDPresenter _gameHUDPresenter;
@@ -30,6 +31,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         public GameState(
             GameSession gameSession,
             SceneLoader sceneLoader,
+            EconomySaver economySaver,
             ProgressSaver progressSaver,
             WindowProvider windowProvider,
             GameHUDPresenter gameHUDPresenter,
@@ -38,6 +40,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         {
             _gameSession = gameSession.ThrowIfNull();
             _sceneLoader = sceneLoader.ThrowIfNull();
+            _economySaver = economySaver.ThrowIfNull();
             _progressSaver = progressSaver.ThrowIfNull();
             _windowProvider = windowProvider.ThrowIfNull();
             _gameHUDPresenter = gameHUDPresenter.ThrowIfNull();
@@ -118,7 +121,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             gameOverWindow.BricksSmashedText.SetText(bricksSmashedCount);
 
             Unsubscribe(gameOverWindow);
-            _progressSaver.AddMoney(earnedMoney);
+            _economySaver.AddMoney(earnedMoney);
 
             gameOverWindow.ExitButton.Subscribe(OnExitButtonClick);
             gameOverWindow.RestartButton.Subscribe(OnRestartButtonClick);
@@ -134,7 +137,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             gameWinWindow.BricksSmashedText.SetText(bricksSmashedCount);
 
             Unsubscribe(gameWinWindow);
-            _progressSaver.AddMoney(earnedMoney);
+            _economySaver.AddMoney(earnedMoney);
 
             gameWinWindow.RestartButton.Subscribe(OnRestartButtonClick);
             gameWinWindow.ContinueButton.Subscribe(OnContinueButtonClick);

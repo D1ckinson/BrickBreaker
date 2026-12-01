@@ -11,6 +11,7 @@ namespace Assets.Game.Scripts.Configs
         [SerializeField] private Window[] _windows;
 
         [field: SerializeField] public GameCanvas Canvas { get; private set; }
+        [field: SerializeField] public BallShopItem BallShopItem { get; private set; }
 
         public IReadOnlyList<Window> Windows => _windows;
     }

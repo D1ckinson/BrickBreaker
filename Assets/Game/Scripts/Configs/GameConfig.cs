@@ -2,6 +2,7 @@
 using Assets.Game.Scripts.Data;
 using Assets.Game.Scripts.Enums;
 using Assets.Game.Scripts.Settings;
+using Assets.Game.Scripts.UI.Elements;
 using Assets.Game.Scripts.Views;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
@@ -12,10 +13,10 @@ namespace Assets.Game.Scripts.Configs
     public class GameConfig : ScriptableObject
     {
         [field: SerializeField]
-        private Ball[] _ballPrefabs;
+        private LevelCubes[] _levelCubes;
 
         [field: SerializeField]
-        private LevelCubes[] _levelCubes;
+        private BallConfig[] _ballConfigs;
 
         [field: SerializeField]
         private PaddleConfig[] _paddleConfigs;
@@ -34,6 +35,14 @@ namespace Assets.Game.Scripts.Configs
         [field: Space]
         [field: SerializeField]
         public LevelsGraph LevelsGraph { get; private set; }
+
+        [field: Space]
+        [field: SerializeField]
+        public PaddleShopView PaddleShopView { get; private set; }
+
+        [field: Space]
+        [field: SerializeField]
+        public PaddleShopItem PaddleShopItem { get; private set; }
 
         [field: Space]
         [field: SerializeField]
@@ -67,9 +76,10 @@ namespace Assets.Game.Scripts.Configs
         [field: SerializeField]
         public LevelsGraphViewBuilderSettings LevelsGraphViewBuilderSettings { get; private set; }
 
-        public IReadOnlyList<Ball> BallPrefabs => _ballPrefabs;
         public IReadOnlyList<LevelCubes> LevelCubes => _levelCubes;
+        public IReadOnlyList<BallConfig> BallConfigs => _ballConfigs;
         public IReadOnlyList<PaddleConfig> PaddleConfigs => _paddleConfigs;
+
         public IReadOnlyDictionary<Stat, StatValue> Stats => _stats;
     }
 }

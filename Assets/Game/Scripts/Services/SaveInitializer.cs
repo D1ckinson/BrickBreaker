@@ -28,6 +28,22 @@ namespace Assets.Game.Scripts.Services
                 return;
             }
 
+            bool[] isBallUnlock = new bool[_gameConfig.BallConfigs.Count];
+            bool[] isPaddleUnlock = new bool[_gameConfig.PaddleConfigs.Count];
+
+            isBallUnlock[0] = true;
+            isPaddleUnlock[0] = true;
+
+            saves.IsBallUnlock = isBallUnlock;
+            saves.IsPaddleUnlock = isPaddleUnlock;
+            saves.LevelData = InitializeLevelData();
+
+            saves.IsFirstLaunch = false;
+            _saveData.MarkDirty();
+        }
+
+        private LevelData[] InitializeLevelData()
+        {
             LevelsGraph levelsGraph = _gameConfig.LevelsGraph;
             List<LevelData> levelData = new(levelsGraph.LevelsCount);
 
@@ -48,10 +64,7 @@ namespace Assets.Game.Scripts.Services
                 }
             }
 
-            saves.IsFirstLaunch = false;
-            saves.LevelData = levelData.ToArray();
-
-            _saveData.MarkDirty();
+            return levelData.ToArray();
         }
     }
 }

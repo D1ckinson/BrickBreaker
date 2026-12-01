@@ -46,14 +46,5 @@ namespace Assets.Game.Scripts.Services
 
             _saveData.MarkDirty();
         }
-
-        public void AddMoney(int money)
-        {
-            money.ThrowIfNegative();
-
-            _saveData.Saves.MoneyCount+= money;
-
-            _saveData.MarkDirty();
-        }
     }
 }

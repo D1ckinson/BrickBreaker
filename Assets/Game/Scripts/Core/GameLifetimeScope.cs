@@ -53,6 +53,7 @@ namespace Assets.Game.Scripts.Core
             builder.Register<NodePainter>(Lifetime.Singleton);
             builder.Register<NodeClicker>(Lifetime.Singleton);
             builder.Register<PaddleState>(Lifetime.Singleton);
+            builder.Register<EconomySaver>(Lifetime.Singleton);
             builder.Register<ProgressSaver>(Lifetime.Singleton);
             builder.Register<SettingsSaver>(Lifetime.Singleton);
             builder.Register<SettingApplier>(Lifetime.Singleton);
@@ -66,6 +67,7 @@ namespace Assets.Game.Scripts.Core
             builder.Register<CameraFactory>(Lifetime.Singleton);
             builder.Register<WindowFactory>(Lifetime.Singleton);
             builder.Register<PaddleFactory>(Lifetime.Singleton);
+            builder.Register<ShopItemFactory>(Lifetime.Singleton);
             builder.Register<IFactory<Ball>, BallFactory>(Lifetime.Singleton);
 
             builder.Register<StatsContainer>(Lifetime.Singleton)

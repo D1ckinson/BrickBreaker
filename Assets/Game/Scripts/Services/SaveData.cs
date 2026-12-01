@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Assets.Game.Scripts.Data;
 using Assets.Game.Scripts.Extensions;
 using UnityEngine;
@@ -34,7 +35,9 @@ namespace Assets.Game.Scripts.Services
         public bool IsSFXEnable => Saves.IsSFXEnable;
         public bool IsMusicEnable => Saves.IsMusicEnable;
 
-        public IReadOnlyLevelData[] LevelData => Saves.LevelData;
+        public IReadOnlyList<bool> IsBallUnlock => Saves.IsBallUnlock;
+        public IReadOnlyList<bool> IsPaddleUnlock => Saves.IsPaddleUnlock;
+        public IReadOnlyList<IReadOnlyLevelData> LevelData => Saves.LevelData;
 
         public void Tick()
         {
@@ -88,7 +91,7 @@ namespace Assets.Game.Scripts.Services
         {
             int index = LevelData.IndexOf(data => data.IsCompleted == false);
 
-            return index < 0 ? LevelData.Length - 1 : index;
+            return index < 0 ? LevelData.Count - 1 : index;
         }
     }
 }

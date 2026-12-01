@@ -21,3 +21,4 @@ MonoBehaviour:
   - {fileID: 7294023695754371800, guid: aa46655883cff3842bf88c2f994c7799, type: 3}
   - {fileID: 577789864524546080, guid: 756f66cf74c0fa34b92a5332191a65a6, type: 3}
   <Canvas>k__BackingField: {fileID: 2661937564680158274, guid: ac3972484c7a28d4aa92629ac2567586, type: 3}
+  <BallShopItem>k__BackingField: {fileID: 682250057234220469, guid: 9c9419b0605d6474c8735f1ecc002f13, type: 3}

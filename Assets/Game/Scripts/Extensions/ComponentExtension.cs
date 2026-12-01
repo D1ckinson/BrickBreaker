@@ -17,9 +17,9 @@ namespace Assets.Game.Scripts.Extensions
         }
 
         public static T Instantiate<T>(
-            this T component, 
-            Vector3 position, 
-            Quaternion rotation, 
+            this T component,
+            Vector3 position,
+            Quaternion rotation,
             Component parent)
             where T : Component
         {

@@ -14,6 +14,8 @@ namespace YG
         public bool IsMusicEnable = true;
         public bool IsFirstLaunch = true;
 
+        public bool[] IsBallUnlock;
+        public bool[] IsPaddleUnlock;
         public LevelData[] LevelData;
     }
 }

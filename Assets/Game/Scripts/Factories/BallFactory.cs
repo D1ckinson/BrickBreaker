@@ -14,7 +14,7 @@ namespace Assets.Game.Scripts.Factories
     {
         private readonly ISaveData _saveData;
         private readonly IObjectResolver _resolver;
-        private readonly IReadOnlyList<Ball> _balls;
+        private readonly IReadOnlyList<BallConfig> _balls;
 
         public BallFactory(
             GameConfig gameConfig,
@@ -25,12 +25,12 @@ namespace Assets.Game.Scripts.Factories
             _saveData = saveData.ThrowIfNull();
             _resolver = resolver.ThrowIfNull();
 
-            _balls = gameConfig.BallPrefabs;
+            _balls = gameConfig.BallConfigs;
         }
 
         public Ball Create()
         {
-            return _resolver.Instantiate(_balls[_saveData.BallIndex]);
+            return _resolver.Instantiate(_balls[_saveData.BallIndex].Prefab);
         }
     }
 }

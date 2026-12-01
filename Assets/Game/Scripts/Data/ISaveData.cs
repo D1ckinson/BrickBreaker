@@ -1,4 +1,6 @@
-﻿namespace Assets.Game.Scripts.Data
+﻿using System.Collections.Generic;
+
+namespace Assets.Game.Scripts.Data
 {
     public interface ISaveData
     {
@@ -12,6 +14,8 @@
         bool IsSFXEnable { get; }
         bool IsMusicEnable { get; }
 
-        IReadOnlyLevelData[] LevelData { get; }
+        IReadOnlyList<bool> IsBallUnlock { get; }
+        IReadOnlyList<bool> IsPaddleUnlock { get; }
+        IReadOnlyList<IReadOnlyLevelData> LevelData { get; }
     }
 }
