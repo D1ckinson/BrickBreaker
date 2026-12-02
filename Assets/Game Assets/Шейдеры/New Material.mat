@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: New Material
-  m_Shader: {fileID: -6465566751694194690, guid: b1946c1ca97fadd46aee1ecfd12d831b, type: 3}
+  m_Shader: {fileID: 4800000, guid: 6074fda677a1c4145879c9d6750b2dbf, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -61,8 +61,8 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
+        m_Texture: {fileID: 2800000, guid: f7f61904b49993445b3e0385b563a10c, type: 3}
+        m_Scale: {x: 3, y: 3}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
         m_Texture: {fileID: 0}
@@ -74,7 +74,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _Normal:
         m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
+        m_Scale: {x: 1.39, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Normal1:
         m_Texture: {fileID: 0}
@@ -116,7 +116,7 @@ Material:
     - _BUILTIN_ZWriteControl: 1
     - _BlurAmount: 0.0205
     - _BumpScale: 1
-    - _Cull: 0
+    - _Cull: 2
     - _Cutoff: 0.5
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
@@ -141,7 +141,7 @@ Material:
     - _SnowGlossiness: 0.5
     - _SnowMetallic: 0
     - _SpecularHighlights: 1
-    - _Speed: 0.25
+    - _Speed: 1
     - _SrcBlend: 1
     - _UVSec: 0
     - _ZWrite: 1

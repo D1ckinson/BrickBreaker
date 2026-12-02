@@ -67,6 +67,9 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _sceneLoader.SceneLoaded += OnSceneLoaded;
             _menuHUDPresenter.BackButtonClicked += _transitionRequest.Request<MenuState>;
 
+            _menuHUDPresenter.TabClosed += _inputReader.Enable;
+            _menuHUDPresenter.TabOpened += _inputReader.Disable;
+
             _audioPlayer.Play(Ambient.LevelSelection);
             _sceneLoader.Load(GameScene.LevelSelection);
         }
@@ -111,6 +114,9 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _nodeClicker.NodeClicked -= OnNodeClicked;
             _levelPreviewWindowPresenter.PlayPressed -= OnPlayPressed;
             _menuHUDPresenter.BackButtonClicked -= _transitionRequest.Request<MenuState>;
+
+            _menuHUDPresenter.TabClosed -= _inputReader.Enable;
+            _menuHUDPresenter.TabOpened -= _inputReader.Disable;
         }
 
         private void OnPlayPressed(int levelIndex)

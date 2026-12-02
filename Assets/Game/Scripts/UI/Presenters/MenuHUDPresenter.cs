@@ -52,6 +52,8 @@ namespace Assets.Game.Scripts.UI.Presenters
             _paddleShop.MoneyChanged += UpdateMoney;
         }
 
+        public event Action TabOpened;
+        public event Action TabClosed;
         public event Action BackButtonClicked;
 
         public void ShowBackButton()
@@ -101,6 +103,8 @@ namespace Assets.Game.Scripts.UI.Presenters
                     Window.CloseButton.Enable();
                     Window.RaycastBlock.Enable();
                     ShowTab(pair.Key);
+
+                    TabOpened?.Invoke();
                 }
 
                 void Unsubscribe()
@@ -132,6 +136,7 @@ namespace Assets.Game.Scripts.UI.Presenters
             float positionX = Window.ShopView.rect.width - Window.TabsGroup.rect.width;
 
             SetShopPosition(positionX);
+            TabClosed?.Invoke();
         }
 
         private void UpdateMoney()
@@ -149,7 +154,9 @@ namespace Assets.Game.Scripts.UI.Presenters
             }
 
             _tween?.Kill();
-            _tween = Window.ShopView.DOAnchorPos(new(positionX, shopViewPosition.y), ShowDuration);
+            _tween = Window.ShopView
+                .DOAnchorPos(new(positionX, shopViewPosition.y), ShowDuration)
+                .SetLink(Window.ShopView.gameObject);
         }
 
         private void OnBackButtonClick()
