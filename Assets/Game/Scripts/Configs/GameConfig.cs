@@ -46,6 +46,10 @@ namespace Assets.Game.Scripts.Configs
 
         [field: Space]
         [field: SerializeField]
+        public CameraTiltSettings CameraTiltSettings { get; private set; }
+
+        [field: Space]
+        [field: SerializeField]
         public NodePainterSettings NodePainterSettings { get; private set; }
 
         [field: Space]

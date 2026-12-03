@@ -121,6 +121,10 @@ MonoBehaviour:
       - {fileID: 11400000, guid: 24c820ec684dad04092bec5b87447741, type: 2}
   <PaddleShopView>k__BackingField: {fileID: 5361270140944587712, guid: 60d02fdd201eb5143a16a00aa1759d82, type: 3}
   <PaddleShopItem>k__BackingField: {fileID: 4534623371798083663, guid: 589bb28e13d29ce4db4f9513f188c1bf, type: 3}
+  <CameraTiltSettings>k__BackingField:
+    <Sensitivity>k__BackingField: 1
+    <SmoothSpeed>k__BackingField: 7
+    <MaxTiltAngle>k__BackingField: 8
   <NodePainterSettings>k__BackingField:
     <CompleteColor>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
     <NotCompleteColor>k__BackingField: {r: 0, g: 0.505898, b: 1, a: 1}

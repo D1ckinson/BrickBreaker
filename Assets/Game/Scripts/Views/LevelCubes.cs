@@ -2,10 +2,13 @@
 using System.Collections.Generic;
 using Assets.Game.Scripts.Components;
 using Assets.Game.Scripts.Extensions;
-using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 using Random = UnityEngine.Random;
+
+#if UNITY_EDITOR
+using UnityEditor;
+using UnityEditor.SceneManagement;
+#endif
 
 namespace Assets.Game.Scripts.Views
 {
@@ -167,7 +170,7 @@ namespace Assets.Game.Scripts.Views
             CubeDestroyed?.Invoke(cube.transform.position);
         }
 
-        // Editor-only
+#if UNITY_EDITOR
         [ContextMenu(nameof(AddCubesToMoveParts))]
         public void AddCubesToMoveParts()
         {
@@ -184,6 +187,7 @@ namespace Assets.Game.Scripts.Views
                 EditorSceneManager.MarkSceneDirty(prefabStage.scene);
             }
         }
+#endif
 
         private readonly struct CubeData
         {

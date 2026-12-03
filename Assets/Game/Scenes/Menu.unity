@@ -154,9 +154,9 @@ MonoBehaviour:
   _gridSize: 20
   _spacePadding: 1.05
   _prefabs:
-  - {fileID: -8679921383154817045, guid: 70cb4e8990d074246b9750d4d01f83a6, type: 3}
-  - {fileID: -8679921383154817045, guid: 0142348fb15153a41b0784a9576161d4, type: 3}
-  - {fileID: -8679921383154817045, guid: 21281ee4f5b8f954b941d94d678914ca, type: 3}
+  - {fileID: 3831571741285499599, guid: 251c784f2e6657e4189fe1faef9a6db1, type: 3}
+  - {fileID: 7761162459642224833, guid: 6894fd5c2cea5d24e841a2e3a2342a32, type: 3}
+  - {fileID: 6796765639631813033, guid: cc1fad837a2e05d4bbf143d05ef1ea57, type: 3}
   _waveGenerator:
     _fadeOut: 1
     _waveWidth: 1

@@ -35,6 +35,7 @@ namespace Assets.Game.Scripts.Core
         private readonly BallPoolService _ballPoolService;
         private readonly PaddleController _paddleController;
         private readonly ActiveEffectsService _activeEffects;
+        private readonly CameraTiltTracker _cameraTiltTracker;
         private readonly ISaveData _saveData;
         private readonly IReadOnlyList<LevelCubes> _levelsPrefabs;
 
@@ -59,6 +60,7 @@ namespace Assets.Game.Scripts.Core
             BallPoolService ballPoolService,
             PaddleController paddleController,
             ActiveEffectsService activeEffects,
+            CameraTiltTracker cameraTiltTracker,
             ISaveData saveData)
         {
             gameConfig.ThrowIfNull();
@@ -73,6 +75,7 @@ namespace Assets.Game.Scripts.Core
             _statsContainer = statsContainer.ThrowIfNull();
             _ballPoolService = ballPoolService.ThrowIfNull();
             _paddleController = paddleController.ThrowIfNull();
+            _cameraTiltTracker = cameraTiltTracker.ThrowIfNull();
 
             _saveData = saveData.ThrowIfNull();
 
@@ -126,6 +129,7 @@ namespace Assets.Game.Scripts.Core
 
             _inputReader.Enable();
             _paddleController.Control(paddle, Camera.main);
+            _cameraTiltTracker.Track(Vector3.zero, camera.transform, paddle.transform);
         }
 
         public void End()

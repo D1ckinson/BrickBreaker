@@ -81,6 +81,7 @@ namespace Assets.Game.Scripts.Core
             builder.RegisterEntryPoint<SaveData>().AsSelf();
             builder.RegisterEntryPoint<CameraController>().AsSelf();
             builder.RegisterEntryPoint<PaddleController>().AsSelf();
+            builder.RegisterEntryPoint<CameraTiltTracker>().AsSelf();
 
             builder.Register<MenuHUDPresenter>(Lifetime.Singleton);
             builder.Register<GameHUDPresenter>(Lifetime.Singleton);
