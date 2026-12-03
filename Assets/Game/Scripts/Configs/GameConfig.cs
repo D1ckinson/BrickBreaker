@@ -38,6 +38,10 @@ namespace Assets.Game.Scripts.Configs
 
         [field: Space]
         [field: SerializeField]
+        public LevelPreview LevelPreview { get; private set; }
+
+        [field: Space]
+        [field: SerializeField]
         public PaddleShopView PaddleShopView { get; private set; }
 
         [field: Space]

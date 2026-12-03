@@ -1,8 +1,8 @@
 {
     "BallIndex": 0,
-    "MoneyCount": 10240,
+    "MoneyCount": 10340,
     "PaddleIndex": 3,
-    "BricksSmashCount": 60,
+    "BricksSmashCount": 90,
     "SelectedLevelIndex": 0,
     "IsSFXEnable": true,
     "IsMusicEnable": true,
@@ -133,5 +133,5 @@
             "IsCompleted": false
         }
     ],
-    "idSave": 21
+    "idSave": 25
 }
