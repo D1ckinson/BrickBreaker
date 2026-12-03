@@ -155,6 +155,8 @@ namespace Assets.Game.Scripts.Core
                 _levelCubes.CubeDestroyed -= OnCubeDestroyed;
                 _levelCubes = null;
             }
+
+            _statsContainer.Reset();
         }
 
         public void Dispose()

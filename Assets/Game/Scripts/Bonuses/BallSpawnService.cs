@@ -11,13 +11,13 @@ namespace Assets.Game.Scripts.Bonuses
     [Preserve]
     public class BallSpawnService
     {
-        private readonly StatsContainer _stats;
         private readonly BallPoolService _ballPool;
+        private readonly IReadOnlyStatsContainer _stats;
 
-        public BallSpawnService(StatsContainer stats, BallPoolService ballPool)
+        public BallSpawnService(BallPoolService ballPool, IReadOnlyStatsContainer stats)
         {
-            _stats = stats.ThrowIfNull();
             _ballPool = ballPool.ThrowIfNull();
+            _stats = stats.ThrowIfNull();
         }
 
         public void SpawnMultiple(int count)

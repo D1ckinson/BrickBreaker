@@ -6,7 +6,7 @@ namespace Assets.Game.Scripts.Components
     [RequireComponent(typeof(Rigidbody))]
     public class MirrorPaddleSync : MonoBehaviour
     {
-        private Vector3 _pivot;
+        private Vector2 _pivot;
         private Rigidbody _rigidbody;
         private Transform _mainPaddle;
 
@@ -36,7 +36,7 @@ namespace Assets.Game.Scripts.Components
             Vector3 mainPosition = _mainPaddle.position;
 
             float mirrorX = (2f * _pivot.x) - mainPosition.x;
-            float mirrorZ = (2f * _pivot.z) - mainPosition.z;
+            float mirrorZ = (2f * _pivot.y) - mainPosition.z;
 
             Vector3 targetPosition = new(mirrorX, mainPosition.y, mirrorZ);
             _rigidbody.MovePosition(targetPosition);
