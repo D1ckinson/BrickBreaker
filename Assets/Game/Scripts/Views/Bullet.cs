@@ -33,15 +33,7 @@ namespace Assets.Game.Scripts.Views
         {
             if (other.TryGetComponent(out Cube cube))
             {
-                cube.Hit();
-                this.Disable();
-            }
-        }
-
-        private void OnCollisionEnter(Collision collision)
-        {
-            if (collision.gameObject.TryGetComponent(out Cube cube))
-            {
+                cube.SetUnbreakable(false);
                 cube.Hit();
                 this.Disable();
             }

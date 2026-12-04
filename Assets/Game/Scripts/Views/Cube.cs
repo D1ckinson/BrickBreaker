@@ -45,7 +45,9 @@ namespace Assets.Game.Scripts.Views
             _rigidbody.WakeUp();
         }
 
-        protected abstract void OnHit();
+        protected virtual void OnHit()
+        {
+        }
 
         protected void CallHited()
         {

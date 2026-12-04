@@ -16,20 +16,20 @@ namespace Assets.Game.Scripts.Views
     {
         [SerializeField] private CommonCube _fallingCubePrefab;
 
-        [SerializeField] private Cube[] _cubes;
+        [SerializeField] private List<Cube> _cubes = new();
         [SerializeField] private MoveComponent[] _moveComponents;
 
-        private readonly List<Cube> _all = new();
+        private readonly List<Cube> _breakableCubes = new();
 
         private bool _isUnbreakable;
 
         public event Action<Vector3> CubeDestroyed;
 
-        public int CubesCount => _all.Count;
+        public int CubesCount => _breakableCubes.Count;
 
         private void OnDestroy()
         {
-            foreach (Cube cube in _all)
+            foreach (Cube cube in _cubes)
             {
                 if (cube != null)
                 {
@@ -37,7 +37,8 @@ namespace Assets.Game.Scripts.Views
                 }
             }
 
-            _all.Clear();
+            _breakableCubes.Clear();
+            _cubes.Clear();
             CubeDestroyed = null;
         }
 
@@ -50,35 +51,35 @@ namespace Assets.Game.Scripts.Views
         public void SetUnbreakable(bool value)
         {
             _isUnbreakable = value;
+            _breakableCubes.Clear();
 
-            foreach (Cube cube in _all)
+            foreach (Cube cube in _cubes)
             {
-                if (cube != null)
+                if (cube == null)
                 {
-                    cube.SetUnbreakable(value);
+                    continue;
+                }
+
+                cube.SetUnbreakable(value);
+
+                if (!value)
+                {
+                    _breakableCubes.Add(cube);
                 }
             }
         }
 
         public Cube MarkTarget()
         {
-            if (_all.Count == 0)
+            if (_breakableCubes.Count == 0)
             {
                 return null;
             }
 
-            Cube target = _all[Random.Range(0, _all.Count)];
+            Cube target = _breakableCubes[Random.Range(0, _breakableCubes.Count)];
             target.SetMarked(true);
 
             return target;
-        }
-
-        public void UnmarkTarget(Cube cube)
-        {
-            if (cube != null)
-            {
-                cube.SetMarked(false);
-            }
         }
 
         public void SpawnFallingCubes(Vector3 origin, int count)
@@ -99,22 +100,23 @@ namespace Assets.Game.Scripts.Views
                 cube.SetUnbreakable(_isUnbreakable);
                 cube.EnablePhysic();
 
+                _cubes.Add(cube);
                 RegisterCube(cube);
             }
         }
 
         public void ReplaceAllToCommon()
         {
-            if (_all.Count == 0)
+            if (_cubes.Count == 0)
             {
                 return;
             }
 
             List<CubeData> replace = new();
 
-            foreach (Cube cube in _all)
+            foreach (Cube cube in _cubes)
             {
-                if (cube is CommonCube)
+                if (cube == null || cube is CommonCube)
                 {
                     continue;
                 }
@@ -137,8 +139,8 @@ namespace Assets.Game.Scripts.Views
                 }
 
                 cube.Destroyed -= OnCubeDestroyed;
-                _all.Remove(cube);
-
+                _breakableCubes.Remove(cube);
+                _cubes.Remove(cube);
                 cube.DestroyGameObject();
             }
 
@@ -151,6 +153,8 @@ namespace Assets.Game.Scripts.Views
 
                 cube.SetUnbreakable(cubeData.IsUnbreakable);
                 cube.EnablePhysic();
+
+                _cubes.Add(cube);
                 RegisterCube(cube);
             }
         }
@@ -162,15 +166,20 @@ namespace Assets.Game.Scripts.Views
                 return;
             }
 
-            _all.Add(cube);
             cube.Destroyed += OnCubeDestroyed;
             cube.EnablePhysic();
+
+            if (!cube.IsUnbreakable)
+            {
+                _breakableCubes.Add(cube);
+            }
         }
 
         private void OnCubeDestroyed(Cube cube)
         {
             cube.Destroyed -= OnCubeDestroyed;
-            _all.Remove(cube);
+            _breakableCubes.Remove(cube);
+            _cubes.Remove(cube);
             CubeDestroyed?.Invoke(cube.transform.position);
         }
 
@@ -191,7 +200,7 @@ namespace Assets.Game.Scripts.Views
                 EditorSceneManager.MarkSceneDirty(prefabStage.scene);
             }
 
-            _cubes = GetComponentsInChildren<Cube>();
+            _cubes = new List<Cube>(GetComponentsInChildren<Cube>());
             _moveComponents = GetComponentsInChildren<MoveComponent>();
         }
 #endif
