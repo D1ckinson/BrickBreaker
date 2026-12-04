@@ -42,6 +42,7 @@ namespace Assets.Game.Scripts.Views
         public void EnablePhysic()
         {
             _rigidbody.isKinematic = false;
+            _rigidbody.WakeUp();
         }
 
         protected abstract void OnHit();

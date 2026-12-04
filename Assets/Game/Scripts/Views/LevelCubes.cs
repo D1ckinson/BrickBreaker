@@ -14,8 +14,10 @@ namespace Assets.Game.Scripts.Views
 {
     public class LevelCubes : MonoBehaviour
     {
-        [SerializeField] private Cube[] _cubes;
         [SerializeField] private CommonCube _fallingCubePrefab;
+
+        [SerializeField] private Cube[] _cubes;
+        [SerializeField] private MoveComponent[] _moveComponents;
 
         private readonly List<Cube> _all = new();
 
@@ -24,11 +26,6 @@ namespace Assets.Game.Scripts.Views
         public event Action<Vector3> CubeDestroyed;
 
         public int CubesCount => _all.Count;
-
-        private void Awake()
-        {
-            _cubes.ForEach(RegisterCube);
-        }
 
         private void OnDestroy()
         {
@@ -42,6 +39,12 @@ namespace Assets.Game.Scripts.Views
 
             _all.Clear();
             CubeDestroyed = null;
+        }
+
+        public void EnableLevel()
+        {
+            _cubes.ForEach(RegisterCube);
+            _moveComponents.ForEach(component => component.EnableMove());
         }
 
         public void SetUnbreakable(bool value)
@@ -161,6 +164,7 @@ namespace Assets.Game.Scripts.Views
 
             _all.Add(cube);
             cube.Destroyed += OnCubeDestroyed;
+            cube.EnablePhysic();
         }
 
         private void OnCubeDestroyed(Cube cube)
@@ -186,6 +190,9 @@ namespace Assets.Game.Scripts.Views
             {
                 EditorSceneManager.MarkSceneDirty(prefabStage.scene);
             }
+
+            _cubes = GetComponentsInChildren<Cube>();
+            _moveComponents = GetComponentsInChildren<MoveComponent>();
         }
 #endif
 

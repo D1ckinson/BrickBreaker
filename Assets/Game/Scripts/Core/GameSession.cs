@@ -112,6 +112,7 @@ namespace Assets.Game.Scripts.Core
 
             _levelCubes = _levelsPrefabs[_saveData.SelectedLevelIndex].Instantiate(arena.CubesPoint);
             _levelCubes.CubeDestroyed += OnCubeDestroyed;
+            _levelCubes.EnableLevel();
 
             CinemachineCamera camera = _cameraFactory.CreateGameCamera();
             camera.SetPosition(arena.CameraPoint);
