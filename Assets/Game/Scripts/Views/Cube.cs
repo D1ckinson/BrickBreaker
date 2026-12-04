@@ -12,6 +12,8 @@ namespace Assets.Game.Scripts.Views
         public event Action Hited;
         public event Action<Cube> Destroyed;
 
+        [field: SerializeField] public bool IsStartPhysicEnabled { get; private set; } = true;
+
         public bool IsUnbreakable { get; private set; }
 
         private void OnDestroy()

@@ -167,9 +167,13 @@ namespace Assets.Game.Scripts.Views
             }
 
             cube.Destroyed += OnCubeDestroyed;
-            cube.EnablePhysic();
 
-            if (!cube.IsUnbreakable)
+            if (cube.IsStartPhysicEnabled)
+            {
+                cube.EnablePhysic();
+            }
+
+            if (cube.IsUnbreakable == false)
             {
                 _breakableCubes.Add(cube);
             }
