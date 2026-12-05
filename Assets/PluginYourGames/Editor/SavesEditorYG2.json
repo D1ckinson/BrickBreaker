@@ -1,9 +1,9 @@
 {
     "BallIndex": 0,
-    "MoneyCount": 11360,
+    "MoneyCount": 11460,
     "PaddleIndex": 3,
-    "BricksSmashCount": 279,
-    "SelectedLevelIndex": 3,
+    "BricksSmashCount": 347,
+    "SelectedLevelIndex": 6,
     "IsSFXEnable": true,
     "IsMusicEnable": true,
     "IsFirstLaunch": false,
@@ -50,10 +50,10 @@
         },
         {
             "IsOpen": false,
-            "IsCompleted": false
+            "IsCompleted": true
         },
         {
-            "IsOpen": false,
+            "IsOpen": true,
             "IsCompleted": false
         },
         {
@@ -133,5 +133,5 @@
             "IsCompleted": false
         }
     ],
-    "idSave": 52
+    "idSave": 57
 }
