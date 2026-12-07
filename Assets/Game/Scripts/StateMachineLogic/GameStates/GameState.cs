@@ -19,6 +19,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
     {
         private readonly CancellationTokenSource _tokenSource = new();
 
+        private readonly AudioPlayer _audioPlayer;
         private readonly GameSession _gameSession;
         private readonly SceneLoader _sceneLoader;
         private readonly EconomySaver _economySaver;
@@ -29,6 +30,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
         private readonly GamePauseWindowPresenter _gamePausePresenter;
 
         public GameState(
+            AudioPlayer audioPlayer,
             GameSession gameSession,
             SceneLoader sceneLoader,
             EconomySaver economySaver,
@@ -38,6 +40,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             TransitionRequest transitionRequest,
             GamePauseWindowPresenter gamePausePresenter)
         {
+            _audioPlayer = audioPlayer.ThrowIfNull();
             _gameSession = gameSession.ThrowIfNull();
             _sceneLoader = sceneLoader.ThrowIfNull();
             _economySaver = economySaver.ThrowIfNull();
@@ -83,6 +86,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _gamePausePresenter.View(_windowProvider.Get<GamePauseWindow>());
 
             _gameSession.Start();
+            _audioPlayer.Play(Ambient.Game);
         }
 
         public void Exit()
