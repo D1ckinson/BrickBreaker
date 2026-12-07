@@ -3,7 +3,7 @@
     "MoneyCount": 12660,
     "PaddleIndex": 3,
     "BricksSmashCount": 843,
-    "SelectedLevelIndex": 12,
+    "SelectedLevelIndex": 13,
     "IsSFXEnable": true,
     "IsMusicEnable": true,
     "IsFirstLaunch": false,
@@ -133,5 +133,5 @@
             "IsCompleted": false
         }
     ],
-    "idSave": 95
+    "idSave": 99
 }
