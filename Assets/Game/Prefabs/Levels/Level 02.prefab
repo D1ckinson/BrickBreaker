@@ -45,11 +45,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0.1
   _moveTime: 1
-  _movePoint: {x: 0, y: 0, z: -2.5}
+  _movePoints:
+  - {x: 0, y: 0, z: -2.5}
   _startPoint: {x: 0, y: 0, z: 0}
   _useCustomStartPoint: 0
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1 &87543835343052227
@@ -144,11 +147,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0.1
   _moveTime: 1
-  _movePoint: {x: 0, y: 0, z: 3.5}
+  _movePoints:
+  - {x: 0, y: 0, z: 3.5}
   _startPoint: {x: 0, y: 0, z: 0}
   _useCustomStartPoint: 0
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1 &1330078022285216956
@@ -196,11 +202,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0.1
   _moveTime: 1
-  _movePoint: {x: 0, y: 0, z: -3.5}
+  _movePoints:
+  - {x: 0, y: 0, z: -3.5}
   _startPoint: {x: 0, y: 0, z: 0}
   _useCustomStartPoint: 0
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1 &1604414981060486771
@@ -442,11 +451,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0.1
   _moveTime: 1
-  _movePoint: {x: 0, y: 0, z: -1.5}
+  _movePoints:
+  - {x: 0, y: 0, z: -1.5}
   _startPoint: {x: 0, y: 0, z: 0}
   _useCustomStartPoint: 0
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1 &3549941115389700605
@@ -541,11 +553,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0.1
   _moveTime: 1
-  _movePoint: {x: 0, y: 0, z: -4.5}
+  _movePoints:
+  - {x: 0, y: 0, z: -4.5}
   _startPoint: {x: 0, y: 0, z: 0}
   _useCustomStartPoint: 0
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1 &5804487870288818006
@@ -642,11 +657,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0.1
   _moveTime: 1
-  _movePoint: {x: 0, y: 0, z: 2.5}
+  _movePoints:
+  - {x: 0, y: 0, z: 2.5}
   _startPoint: {x: 0, y: 0, z: 0}
   _useCustomStartPoint: 0
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1 &7090851669528489307
@@ -694,11 +712,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0.1
   _moveTime: 1
-  _movePoint: {x: 0, y: 0, z: 1.5}
+  _movePoints:
+  - {x: 0, y: 0, z: 1.5}
   _startPoint: {x: 0, y: 0, z: 0}
   _useCustomStartPoint: 0
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1 &7844914510036631284
@@ -781,6 +802,7 @@ MonoBehaviour:
   - {fileID: 5786315362770491300}
   - {fileID: 2488792236500028602}
   - {fileID: 5423946531974767295}
+  _mimics: []
   _moveComponents:
   - {fileID: 6182292159161147399}
   - {fileID: 6872366923984193579}
@@ -886,11 +908,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0.1
   _moveTime: 1
-  _movePoint: {x: 0, y: 0, z: 4.5}
+  _movePoints:
+  - {x: 0, y: 0, z: 4.5}
   _startPoint: {x: 0, y: 0, z: 0}
   _useCustomStartPoint: 0
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1001 &21186489818374439
@@ -901,6 +926,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8931670385199304807}
     m_Modifications:
+    - target: {fileID: 2080730175529044714, guid: a11a570379e3ec24dadf634b99c97c35, type: 3}
+      propertyPath: <IsStartPhysicEnabled>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5141183883415304523, guid: a11a570379e3ec24dadf634b99c97c35, type: 3}
       propertyPath: m_Name
       value: Cube 1 (1)
@@ -1209,6 +1238,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5183382892832072179}
     m_Modifications:
+    - target: {fileID: 2080730175529044714, guid: a11a570379e3ec24dadf634b99c97c35, type: 3}
+      propertyPath: <IsStartPhysicEnabled>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5141183883415304523, guid: a11a570379e3ec24dadf634b99c97c35, type: 3}
       propertyPath: m_Name
       value: Cube 1 (2)
@@ -1440,6 +1473,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4636725027811276118}
     m_Modifications:
+    - target: {fileID: 2080730175529044714, guid: a11a570379e3ec24dadf634b99c97c35, type: 3}
+      propertyPath: <IsStartPhysicEnabled>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5141183883415304523, guid: a11a570379e3ec24dadf634b99c97c35, type: 3}
       propertyPath: m_Name
       value: Cube 1 (1)
@@ -1517,6 +1554,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5431301967014397517}
     m_Modifications:
+    - target: {fileID: 2080730175529044714, guid: a11a570379e3ec24dadf634b99c97c35, type: 3}
+      propertyPath: <IsStartPhysicEnabled>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5141183883415304523, guid: a11a570379e3ec24dadf634b99c97c35, type: 3}
       propertyPath: m_Name
       value: Cube 1 (1)
@@ -1594,6 +1635,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5183382892832072179}
     m_Modifications:
+    - target: {fileID: 2080730175529044714, guid: a11a570379e3ec24dadf634b99c97c35, type: 3}
+      propertyPath: <IsStartPhysicEnabled>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5141183883415304523, guid: a11a570379e3ec24dadf634b99c97c35, type: 3}
       propertyPath: m_Name
       value: Cube 1 (1)
@@ -1979,6 +2024,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5431301967014397517}
     m_Modifications:
+    - target: {fileID: 2080730175529044714, guid: a11a570379e3ec24dadf634b99c97c35, type: 3}
+      propertyPath: <IsStartPhysicEnabled>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5141183883415304523, guid: a11a570379e3ec24dadf634b99c97c35, type: 3}
       propertyPath: m_Name
       value: Cube 1 (2)

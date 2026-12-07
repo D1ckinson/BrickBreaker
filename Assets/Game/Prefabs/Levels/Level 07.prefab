@@ -104,11 +104,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0
   _moveTime: 0.7
-  _movePoint: {x: 0, y: 0, z: -0.5}
+  _movePoints:
+  - {x: 0, y: 0, z: -0.5}
   _startPoint: {x: 0, y: 0, z: 0.5}
   _useCustomStartPoint: 1
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1 &2100520701113042370
@@ -215,11 +218,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0
   _moveTime: 0.7
-  _movePoint: {x: 0, y: 0, z: -1}
+  _movePoints:
+  - {x: 0, y: 0, z: -1}
   _startPoint: {x: 0, y: 0, z: 0}
   _useCustomStartPoint: 0
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1 &5349561819571054772
@@ -267,11 +273,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0
   _moveTime: 0.7
-  _movePoint: {x: 0, y: 0, z: -1}
+  _movePoints:
+  - {x: 0, y: 0, z: -1}
   _startPoint: {x: 0, y: 0, z: 0}
   _useCustomStartPoint: 0
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1 &5907515518452548876
@@ -606,6 +615,7 @@ MonoBehaviour:
   - {fileID: 9168888730598474633}
   - {fileID: 1477469417217170475}
   - {fileID: 2712371381640559838}
+  _mimics: []
   _moveComponents:
   - {fileID: 6427522117542503959}
   - {fileID: 6754019482678408690}
@@ -821,11 +831,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0
   _moveTime: 0.7
-  _movePoint: {x: 0, y: 0, z: -0.5}
+  _movePoints:
+  - {x: 0, y: 0, z: -0.5}
   _startPoint: {x: 0, y: 0, z: 0.5}
   _useCustomStartPoint: 1
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1 &9165644438086736989

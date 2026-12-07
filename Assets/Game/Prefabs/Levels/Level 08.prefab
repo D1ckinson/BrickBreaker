@@ -45,11 +45,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0.4
   _moveTime: 4
-  _movePoint: {x: 0, y: 0, z: 4}
+  _movePoints:
+  - {x: 0, y: 0, z: 4}
   _startPoint: {x: 0, y: 0, z: 0}
   _useCustomStartPoint: 0
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1 &1422539023407262687
@@ -97,11 +100,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0.4
   _moveTime: 4
-  _movePoint: {x: 0, y: 0, z: 8}
+  _movePoints:
+  - {x: 0, y: 0, z: 8}
   _startPoint: {x: 0, y: 0, z: 0}
   _useCustomStartPoint: 0
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1 &1840809885452145387
@@ -482,11 +488,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0.4
   _moveTime: 4
-  _movePoint: {x: 0, y: 0, z: 6}
+  _movePoints:
+  - {x: 0, y: 0, z: 6}
   _startPoint: {x: 0, y: 0, z: 0}
   _useCustomStartPoint: 0
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1 &6466413006163668922
@@ -615,11 +624,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0.4
   _moveTime: 4
-  _movePoint: {x: 0, y: 0, z: 2}
+  _movePoints:
+  - {x: 0, y: 0, z: 2}
   _startPoint: {x: 0, y: 0, z: 0}
   _useCustomStartPoint: 0
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1 &7844914510036631284
@@ -746,6 +758,7 @@ MonoBehaviour:
   - {fileID: 3154663713535084979}
   - {fileID: 4391602589347111572}
   - {fileID: 6609016470696891073}
+  _mimics: []
   _moveComponents:
   - {fileID: 4119912171347232290}
   - {fileID: 2358468404628300663}
@@ -797,11 +810,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544b776af9961a04985f03be82765e17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _movePoint: {x: 0, y: 0, z: 0}
   _moveDelay: 0.4
   _moveTime: 4
-  _movePoint: {x: 0, y: 0, z: 10}
+  _movePoints:
+  - {x: 0, y: 0, z: 10}
   _startPoint: {x: 0, y: 0, z: 0}
   _useCustomStartPoint: 0
+  _returnToStart: 1
   _ease: 2
   _loopType: 0
 --- !u!1001 &50260631322878916
