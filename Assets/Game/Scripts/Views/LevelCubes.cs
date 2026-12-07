@@ -14,12 +14,13 @@ namespace Assets.Game.Scripts.Views
 {
     public class LevelCubes : MonoBehaviour
     {
+        private readonly List<Cube> _breakableCubes = new();
+
         [SerializeField] private CommonCube _fallingCubePrefab;
 
-        [SerializeField] private List<Cube> _cubes = new();
+        [SerializeField] private List<Cube> _cubes;
+        [SerializeField] private PaddleMimic[] _mimics;
         [SerializeField] private MoveComponent[] _moveComponents;
-
-        private readonly List<Cube> _breakableCubes = new();
 
         private bool _isUnbreakable;
 
@@ -42,9 +43,10 @@ namespace Assets.Game.Scripts.Views
             CubeDestroyed = null;
         }
 
-        public void EnableLevel()
+        public void EnableLevel(Paddle paddle)
         {
             _cubes.ForEach(RegisterCube);
+            _mimics.ForEach(mimic => mimic.Mimic(paddle));
             _moveComponents.ForEach(component => component.EnableMove());
         }
 

@@ -18,5 +18,25 @@ namespace Assets.Game.Scripts.Extensions
 
             return value;
         }
+
+        public static float ClampMin(this float value, float min)
+        {
+            if (value < min)
+            {
+                return min;
+            }
+
+            return value;
+        }
+
+        public static float ClampMax(this float value, float max)
+        {
+            if (value > max)
+            {
+                return max;
+            }
+
+            return value;
+        }
     }
 }

@@ -33,8 +33,7 @@ namespace Assets.Game.Scripts.Bonuses
         {
             _mirrorPaddle = _paddleFactory.Create(0);
 
-            MirrorPaddleSync MirrorPaddle = _mirrorPaddle.gameObject.AddComponent<MirrorPaddleSync>();
-            MirrorPaddle.Initialize(
+            _mirrorPaddle.gameObject.AddComponent<MirrorPaddleSync>().Initialize(
                 _mainPaddle.transform,
                 _controllerSettings.LockX,
                 _controllerSettings.LockZ);
