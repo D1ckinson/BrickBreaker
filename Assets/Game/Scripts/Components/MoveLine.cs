@@ -62,17 +62,16 @@ namespace Assets.Game.Scripts.Components
                 {
                     Vector3 childOffset = child2.position - transform.position;
                     Vector3 worldCurrent = child2.position;
-                    worldCurrent.y = 1f;
 
                     Vector3 pointA = _useCustomStartPoint
                         ? (transform.parent != null ? transform.parent.TransformPoint(_startPoint) : _startPoint) + childOffset
                         : worldCurrent;
-                    pointA.y = 1f;
+                    pointA.y += 0.5f;
 
                     Vector3 pointB = _useCustomStartPoint
                         ? (transform.parent != null ? transform.parent.TransformPoint(_movePoint) : _movePoint) + childOffset
                         : _movePoint + worldCurrent;
-                    pointB.y = 1f;
+                    pointB.y += 0.5f;
 
                     if (_useCustomStartPoint)
                     {
