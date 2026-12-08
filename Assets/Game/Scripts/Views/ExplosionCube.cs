@@ -70,6 +70,7 @@ namespace Assets.Game.Scripts.Views
             {
                 if (_colliders[i].TryGetComponent(out Cube cube))
                 {
+                    cube.SetUnbreakable(false);
                     cube.Hit();
                 }
             }
