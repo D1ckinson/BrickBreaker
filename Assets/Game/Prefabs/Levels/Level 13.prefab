@@ -111,7 +111,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7432544233298392732}
-  - component: {fileID: 7003645153793814910}
+  - component: {fileID: 7211435024709240070}
   m_Layer: 0
   m_Name: Form
   m_TagString: Untagged
@@ -159,7 +159,7 @@ Transform:
   - {fileID: 2276969375519160380}
   m_Father: {fileID: 4406722299075385287}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7003645153793814910
+--- !u!114 &7211435024709240070
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -288,7 +288,7 @@ MonoBehaviour:
   - {fileID: 4974993888809783843}
   - {fileID: 90588200885422851}
   _mimics:
-  - {fileID: 7003645153793814910}
+  - {fileID: 7211435024709240070}
   _moveComponents: []
 --- !u!1001 &253052280740088835
 PrefabInstance:
