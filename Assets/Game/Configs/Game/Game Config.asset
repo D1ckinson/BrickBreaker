@@ -37,9 +37,9 @@ MonoBehaviour:
   - {fileID: 4300346980657602348, guid: 5009cfaef0b631f42a55a91af3a1f2e3, type: 3}
   - {fileID: 4300346980657602348, guid: e49a21e751847ff458c13ff41f756bd2, type: 3}
   - {fileID: 4300346980657602348, guid: 5c1a2631db8d2174f8223009adff3a8d, type: 3}
-  - {fileID: 6250972487250907749, guid: f89fd9e6849310443a2a0355d2ef1043, type: 3}
-  - {fileID: 6250972487250907749, guid: f89fd9e6849310443a2a0355d2ef1043, type: 3}
-  - {fileID: 6250972487250907749, guid: f89fd9e6849310443a2a0355d2ef1043, type: 3}
+  - {fileID: 4300346980657602348, guid: da9f3e9eba3165943ac88064c0cd116d, type: 3}
+  - {fileID: 4300346980657602348, guid: a41b917b8ee68974faa5ba76dff0e859, type: 3}
+  - {fileID: 4300346980657602348, guid: c35c8fad8b499c343a83b70beb17194e, type: 3}
   _ballConfigs:
   - {fileID: 11400000, guid: 521e9124fc7fdaf468d99e967e67172f, type: 2}
   - {fileID: 11400000, guid: ca3549ee4fa60704e9db8eb4ea15be93, type: 2}
