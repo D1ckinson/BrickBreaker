@@ -5,6 +5,5 @@
         None,
         Balls,
         Paddles,
-        Powerups,
     }
 }

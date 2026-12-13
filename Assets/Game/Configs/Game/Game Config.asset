@@ -43,6 +43,13 @@ MonoBehaviour:
   _ballConfigs:
   - {fileID: 11400000, guid: 521e9124fc7fdaf468d99e967e67172f, type: 2}
   - {fileID: 11400000, guid: ca3549ee4fa60704e9db8eb4ea15be93, type: 2}
+  - {fileID: 11400000, guid: f4cd697775a00f04c95848c3ab8cb748, type: 2}
+  - {fileID: 11400000, guid: 48ed37289b0ed904c94a9471122da7ad, type: 2}
+  - {fileID: 11400000, guid: dc10e1db271c31b47b569a04c640ab59, type: 2}
+  - {fileID: 11400000, guid: 328ccbe16c5fe22448355247619af9c6, type: 2}
+  - {fileID: 11400000, guid: 22ef6c2870759b244b92c3322aac3bf6, type: 2}
+  - {fileID: 11400000, guid: ef0c9425d7079134a9544acb85bbe5e2, type: 2}
+  - {fileID: 11400000, guid: b84086b89d3dc8c468d6cd4c70ec2cba, type: 2}
   _paddleConfigs:
   - {fileID: 11400000, guid: f74ece93e9fd6d14c94f382eaf85e757, type: 2}
   - {fileID: 11400000, guid: d0fd7d12b6d12e9439fd7045d167cf80, type: 2}

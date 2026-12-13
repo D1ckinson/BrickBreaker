@@ -4,8 +4,10 @@ using Assets.Game.Scripts.Configs;
 using Assets.Game.Scripts.Enums;
 using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Services;
+using Assets.Game.Scripts.Settings;
 using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.Views;
+using AYellowpaper.SerializedCollections;
 using UnityEngine;
 using UnityEngine.UI;
 using VContainer;
@@ -14,8 +16,11 @@ namespace Assets.Game.Scripts.Bonuses
 {
     public class BonusPickup : MonoBehaviour, IPoolable<BonusPickup>
     {
-        [SerializeField][Min(0f)] private float _speed = 2f;
         [SerializeField] private Image _icon;
+        [SerializeField] private Image _background;
+        [SerializeField][Min(0f)] private float _speed = 2f;
+
+        [SerializeField] private SerializedDictionary<BonusType, Color> _colors;
 
         private PaddleState _state;
         private BonusConfig _config;
@@ -26,7 +31,10 @@ namespace Assets.Game.Scripts.Bonuses
         public Bonus Bonus { get; private set; } = Bonus.None;
 
         [Inject]
-        public void Construct(PaddleState state, BonusConfig config, ActiveEffectsService activeEffects)
+        public void Construct(
+            PaddleState state,
+            BonusConfig config,
+            ActiveEffectsService activeEffects)
         {
             _state = state.ThrowIfNull();
             _config = config.ThrowIfNull();
@@ -64,8 +72,12 @@ namespace Assets.Game.Scripts.Bonuses
 
         public void Initialize(Bonus bonus)
         {
-            Bonus = bonus;
-            _icon.sprite = _config.Settings[bonus].Icon;
+            Bonus = bonus.ThrowIfDefault();
+
+            BonusSettings bonusSettings = _config.Settings[bonus];
+
+            _icon.sprite = bonusSettings.Icon;
+            _background.color = _colors[bonusSettings.Type];
         }
     }
 }

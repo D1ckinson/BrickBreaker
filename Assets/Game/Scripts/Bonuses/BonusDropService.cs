@@ -5,11 +5,13 @@ using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.Views;
 using UnityEngine;
+using UnityEngine.Scripting;
 using VContainer.Unity;
 using Random = UnityEngine.Random;
 
 namespace Assets.Game.Scripts.Bonuses
 {
+    [Preserve]
     public class BonusDropService : ITickable, IDisposable
     {
         private const int LaserThreshold = 3;

@@ -13,25 +13,26 @@ namespace Assets.Game.Scripts.Bonuses
     {
         private readonly LinkLine _linkPrefab;
         private readonly StatsContainer _stats;
-        private readonly EffectContext _context;
         private readonly PaddleState _paddleState;
         private readonly BonusConfig _bonusConfig;
         private readonly PaddleFactory _paddleFactory;
         private readonly PaddleControllerSettings _paddleSettings;
+        private readonly IReadOnlyEffectContext _context;
 
         public BonusEffectFactory(
             StatsContainer stats,
             GameConfig gameConfig,
-            EffectContext context,
             BonusConfig bonusConfig,
             PaddleState paddleState,
-            PaddleFactory paddleFactory)
+            PaddleFactory paddleFactory,
+            IReadOnlyEffectContext context)
         {
             _stats = stats.ThrowIfNull();
-            _context = context.ThrowIfNull();
             _bonusConfig = bonusConfig.ThrowIfNull();
             _paddleState = paddleState.ThrowIfNull();
             _paddleFactory = paddleFactory.ThrowIfNull();
+
+            _context = context.ThrowIfNull();
 
             gameConfig.ThrowIfNull();
             _linkPrefab = gameConfig.LinkPrefab;

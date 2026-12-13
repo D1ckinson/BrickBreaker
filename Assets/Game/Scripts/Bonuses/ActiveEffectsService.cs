@@ -16,7 +16,6 @@ namespace Assets.Game.Scripts.Bonuses
     public class ActiveEffectsService : ITickable, IDisposable
     {
         private readonly BonusConfig _config;
-        private readonly EffectContext _context;
         private readonly BonusRandomService _random;
         private readonly BallSpawnService _ballSpawn;
         private readonly StatsContainer _statsContainer;
@@ -24,29 +23,31 @@ namespace Assets.Game.Scripts.Bonuses
         private readonly BonusEffectFactory _effectFactory;
         private readonly FallingCubesService _fallingCubes;
         private readonly GameHUDPresenter _gameHUDPresenter;
+        private readonly IReadOnlyEffectContext _context;
 
         private readonly List<BonusEffect> _active = new();
 
         public ActiveEffectsService(
             BonusConfig config,
-            EffectContext context,
             BonusRandomService random,
             BallSpawnService ballSpawn,
             StatsContainer statsContainer,
             BonusTargetService bonusTarget,
             BonusEffectFactory effectFactory,
             FallingCubesService fallingCubes,
-            GameHUDPresenter gameHUDPresenter)
+            GameHUDPresenter gameHUDPresenter,
+            IReadOnlyEffectContext context)
         {
             _config = config.ThrowIfNull();
             _random = random.ThrowIfNull();
-            _context = context.ThrowIfNull();
             _ballSpawn = ballSpawn.ThrowIfNull();
             _bonusTarget = bonusTarget.ThrowIfNull();
             _fallingCubes = fallingCubes.ThrowIfNull();
             _effectFactory = effectFactory.ThrowIfNull();
             _statsContainer = statsContainer.ThrowIfNull();
             _gameHUDPresenter = gameHUDPresenter.ThrowIfNull();
+
+            _context = context.ThrowIfNull();
         }
 
         public event Action Changed;

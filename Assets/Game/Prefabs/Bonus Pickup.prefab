@@ -257,8 +257,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 911c996356bc0ab41b2ffdcb62e4ce83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _speed: 5
   _icon: {fileID: 3520435788898721164}
+  _background: {fileID: 1764720007857566229}
+  _speed: 5
+  _colors:
+    _serializedList:
+    - Key: 0
+      Value: {r: 0, g: 0, b: 0, a: 1}
+    - Key: 1
+      Value: {r: 0, g: 0, b: 1, a: 0}
+    - Key: 2
+      Value: {r: 1, g: 0, b: 0, a: 1}
+    - Key: 3
+      Value: {r: 1, g: 0, b: 1, a: 1}
 --- !u!135 &8631127140946171010
 SphereCollider:
   m_ObjectHideFlags: 0

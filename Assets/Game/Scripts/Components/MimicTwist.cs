@@ -18,7 +18,7 @@ namespace Assets.Game.Scripts.Components
         {
             Vector3 position = transform.position;
             Vector3 center1 = new(position.x + _mimicBoundsX.x, position.y + 0.5f, position.z);
-            Vector3 center2 = new(position.x + _mimicBoundsX.x, position.y + 0.5f, position.z);
+            Vector3 center2;
             center2 = new(position.x + _mimicBoundsX.y, position.y + 0.5f, position.z);
 
             Gizmos.color = Color.yellow;
@@ -53,7 +53,7 @@ namespace Assets.Game.Scripts.Components
                     float zRatio = z / maxZ;
                     float angle = maxAngle * zRatio;
 
-                    Vector3 localPos = new Vector3(0, 0, z);
+                    Vector3 localPos = new(0, 0, z);
                     Vector3 rotatedPos = Quaternion.Euler(0, angle, 0) * localPos;
 
                     Vector3 currentPoint = transform.TransformPoint(rotatedPos);
@@ -105,7 +105,7 @@ namespace Assets.Game.Scripts.Components
             float maxBound = (_mimicBoundsX.y - paddleHalfSize).ClampMin(0f);
 
             float progress = Mathf.InverseLerp(minBound, maxBound, differenceX);
-            float currentMaxTwist = Mathf.Lerp(_twistBounds.x, _twistBounds.y, progress);
+            float maxTwist = Mathf.Lerp(_twistBounds.x, _twistBounds.y, progress);
 
             for (int i = 0; i < _children.Length; i++)
             {
@@ -117,7 +117,7 @@ namespace Assets.Game.Scripts.Components
                 }
 
                 float ratioZ = _initialLocalPositions[i].z / _maxLocalZ;
-                float childAngle = currentMaxTwist * ratioZ;
+                float childAngle = maxTwist * ratioZ;
 
                 Quaternion twistRotation = Quaternion.Euler(0f, childAngle, 0f);
                 transform.SetLocalPositionAndRotation(

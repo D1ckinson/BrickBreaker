@@ -35,7 +35,9 @@ namespace Assets.Game.Scripts.Core
             builder.RegisterInstance(_audioConfig);
             builder.RegisterInstance(_bonusConfig);
 
-            builder.Register<EffectContext>(Lifetime.Singleton);
+            builder.Register<EffectContext>(Lifetime.Singleton)
+                .As<IReadOnlyEffectContext>()
+                .AsSelf();
 
             builder.Register<BallSpawnService>(Lifetime.Singleton);
             builder.Register<BonusPickupFactory>(Lifetime.Singleton);

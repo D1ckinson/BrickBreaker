@@ -5,7 +5,7 @@ using Unity.Cinemachine;
 
 namespace Assets.Game.Scripts.Bonuses
 {
-    public class EffectContext
+    public class EffectContext : IReadOnlyEffectContext
     {
         public Arena Arena { get; set; }
         public Paddle Paddle { get; set; }

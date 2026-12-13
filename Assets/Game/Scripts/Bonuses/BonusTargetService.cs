@@ -9,20 +9,20 @@ namespace Assets.Game.Scripts.Bonuses
     [Preserve]
     public class BonusTargetService : IDisposable
     {
-        private readonly EffectContext _context;
         private readonly BonusRandomService _random;
         private readonly BonusDropService _bonusDrop;
+        private readonly IReadOnlyEffectContext _context;
 
         private Cube _target;
 
         public BonusTargetService(
-            EffectContext context, 
-            BonusRandomService random, 
-            BonusDropService bonusDrop)
+            BonusRandomService random,
+            BonusDropService bonusDrop,
+            IReadOnlyEffectContext context)
         {
             _random = random.ThrowIfNull();
-            _context = context.ThrowIfNull();
             _bonusDrop = bonusDrop.ThrowIfNull();
+            _context = context.ThrowIfNull();
         }
 
         public void Apply()

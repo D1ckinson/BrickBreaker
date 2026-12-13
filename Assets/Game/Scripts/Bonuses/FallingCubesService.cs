@@ -9,9 +9,9 @@ namespace Assets.Game.Scripts.Bonuses
     {
         private const float OffsetY = 6f;
 
-        private readonly EffectContext _context;
+        private readonly IReadOnlyEffectContext _context;
 
-        public FallingCubesService(EffectContext context)
+        public FallingCubesService(IReadOnlyEffectContext context)
         {
             _context = context.ThrowIfNull();
         }

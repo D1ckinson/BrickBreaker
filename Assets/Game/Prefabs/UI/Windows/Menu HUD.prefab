@@ -558,7 +558,6 @@ RectTransform:
   m_Children:
   - {fileID: 555314583777300978}
   - {fileID: 8346796913606178355}
-  - {fileID: 1593010469377217744}
   - {fileID: 6130710965502056223}
   - {fileID: 8788841625622495027}
   m_Father: {fileID: 775471441936988291}
@@ -2028,8 +2027,6 @@ MonoBehaviour:
       Value: {fileID: 8465827683408065271}
     - Key: 2
       Value: {fileID: 80415354379425078}
-    - Key: 3
-      Value: {fileID: 7265419263364724693}
   <DragReader>k__BackingField: {fileID: 7218913667108611106}
   <ShopView>k__BackingField: {fileID: 775471441936988291}
   <TabsGroup>k__BackingField: {fileID: 7599323412995310136}
@@ -2146,123 +2143,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 218550637431223605, guid: 77759616dbc2c904c87c5229960937ce, type: 3}
   m_PrefabInstance: {fileID: 2562015017214327726}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &3289877385110421754
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 7599323412995310136}
-    m_Modifications:
-    - target: {fileID: 2388726179290615758, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: 9b2a0ebeb3bef6d408e1c19c793c5aa9, type: 3}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6263910600195206434, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-      propertyPath: m_Name
-      value: Powerups Tab Button
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
---- !u!224 &1593010469377217744 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 4304452344469001258, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-  m_PrefabInstance: {fileID: 3289877385110421754}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &7265419263364724693 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5292866863581853487, guid: 1007985b4236244498fa1883e0ec13cc, type: 3}
-  m_PrefabInstance: {fileID: 3289877385110421754}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &4325886877368305112
 PrefabInstance:
   m_ObjectHideFlags: 0

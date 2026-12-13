@@ -178,9 +178,6 @@ namespace Assets.Game.Scripts.UI.Presenters
                     ShowPaddleShop();
                     break;
 
-                case MenuTab.Powerups:
-                    break;
-
                 case MenuTab.None:
                 default:
                     throw new ArgumentException();

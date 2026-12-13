@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <UnlockPrice>k__BackingField: 0
   <Prefab>k__BackingField: {fileID: 4993807481207384449, guid: b213f1ee34a23fb4fb9fbbd36c74ec42, type: 3}
-  <Icon>k__BackingField: {fileID: 21300000, guid: 66479f49ffdc8f34a824c641589b668c, type: 3}
+  <Icon>k__BackingField: {fileID: 21300000, guid: 5fcc62a699addb341ae7b09454d48611, type: 3}
