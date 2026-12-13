@@ -1,5 +1,4 @@
-﻿using System;
-using Assets.Game.Scripts.Controllers;
+﻿using Assets.Game.Scripts.Controllers;
 using Assets.Game.Scripts.Data;
 using Assets.Game.Scripts.Enums;
 using Assets.Game.Scripts.Factories;
@@ -16,9 +15,8 @@ using UnityEngine.Scripting;
 namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 {
     [Preserve]
-    public class LevelSelectionState : IState, IDisposable
+    public class LevelSelectionState : GameStateBase
     {
-        private readonly SceneLoader _sceneLoader;
         private readonly AudioPlayer _audioPlayer;
         private readonly InputReader _inputReader;
         private readonly NodeClicker _nodeClicker;
@@ -46,8 +44,8 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             LevelsGraphViewBuilder levelsGraphViewBuilder,
             LevelPreviewWindowPresenter levelPreviewWindowPresenter,
             ISaveData saveData)
+            : base(sceneLoader)
         {
-            _sceneLoader = sceneLoader.ThrowIfNull();
             _audioPlayer = audioPlayer.ThrowIfNull();
             _inputReader = inputReader.ThrowIfNull();
             _nodeClicker = nodeClicker.ThrowIfNull();
@@ -62,34 +60,17 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _saveData = saveData.ThrowIfNull();
         }
 
-        public void Enter()
-        {
-            _sceneLoader.SceneLoaded += OnSceneLoaded;
-            _menuHUDPresenter.BackButtonClicked += _transitionRequest.Request<MenuState>;
+        public override GameScene Scene => GameScene.LevelSelection;
 
-            _menuHUDPresenter.TabClosed += _inputReader.Enable;
-            _menuHUDPresenter.TabOpened += _inputReader.Disable;
-
-            _audioPlayer.Play(Ambient.LevelSelection);
-            _sceneLoader.Load(GameScene.LevelSelection);
-        }
-
-        public void Exit()
+        public override void Exit()
         {
             Unsubscribe();
             _inputReader.Disable();
             _nodeClicker.Disable();
         }
 
-        public void Dispose()
+        protected override void OnEnterSuccesses()
         {
-            Unsubscribe();
-        }
-
-        private void OnSceneLoaded()
-        {
-            _sceneLoader.SceneLoaded -= OnSceneLoaded;
-
             _levelPreviewWindowPresenter.View(_windowProvider.Get<LevelPreviewWindow>());
             _menuHUDPresenter.View(_windowProvider.Get<MenuHUD>());
             _menuHUDPresenter.ShowBackButton();
@@ -106,11 +87,21 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
             _nodeClicker.NodeClicked += OnNodeClicked;
             _levelPreviewWindowPresenter.PlayPressed += OnPlayPressed;
+
+            _menuHUDPresenter.TabClosed += _inputReader.Enable;
+            _menuHUDPresenter.TabOpened += _inputReader.Disable;
+            _menuHUDPresenter.BackButtonClicked += _transitionRequest.Request<MenuState>;
+
+            _audioPlayer.Play(Ambient.LevelSelection);
+        }
+
+        protected override void OnDispose()
+        {
+            Unsubscribe();
         }
 
         private void Unsubscribe()
         {
-            _sceneLoader.SceneLoaded -= OnSceneLoaded;
             _nodeClicker.NodeClicked -= OnNodeClicked;
             _levelPreviewWindowPresenter.PlayPressed -= OnPlayPressed;
             _menuHUDPresenter.BackButtonClicked -= _transitionRequest.Request<MenuState>;

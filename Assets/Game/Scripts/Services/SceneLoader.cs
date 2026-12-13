@@ -15,19 +15,10 @@ namespace Assets.Game.Scripts.Services
 
         public SceneLoader()
         {
-            SceneManager.sceneLoaded += OnSceneLoaded;
-
             foreach (GameScene scene in EnumExtension.GetValues<GameScene>())
             {
                 _loadKeys[scene] = scene.ToString();
             }
-        }
-
-        public event Action SceneLoaded;
-
-        public void Load(GameScene scene)
-        {
-            SceneManager.LoadScene(_loadKeys[scene]);
         }
 
         public UniTask LoadAsync(GameScene scene, CancellationToken token = default)
@@ -38,14 +29,7 @@ namespace Assets.Game.Scripts.Services
 
         public void Dispose()
         {
-            SceneManager.sceneLoaded -= OnSceneLoaded;
-
             _loadKeys.Clear();
-        }
-
-        private void OnSceneLoaded(Scene _, LoadSceneMode _1)
-        {
-            SceneLoaded?.Invoke();
         }
     }
 }

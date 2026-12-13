@@ -1,5 +1,4 @@
-﻿using System;
-using Assets.Game.Scripts.Enums;
+﻿using Assets.Game.Scripts.Enums;
 using Assets.Game.Scripts.Services;
 using Assets.Game.Scripts.StateMachineLogic.Base;
 using Assets.Game.Scripts.Tools;
@@ -10,9 +9,8 @@ using UnityEngine.Scripting;
 namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 {
     [Preserve]
-    public class MenuState : IState, IDisposable
+    public class MenuState : GameStateBase
     {
-        private readonly SceneLoader _sceneLoader;
         private readonly AudioPlayer _audioPlayer;
         private readonly WindowProvider _windowProvider;
         private readonly MenuHUDPresenter _menuHUDPresenter;
@@ -26,8 +24,8 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             MenuHUDPresenter menuHUDPresenter,
             TransitionRequest transitionRequest,
             MenuWindowPresenter menuWindowPresenter)
+            : base(sceneLoader)
         {
-            _sceneLoader = sceneLoader.ThrowIfNull();
             _audioPlayer = audioPlayer.ThrowIfNull();
             _windowProvider = windowProvider.ThrowIfNull();
             _menuHUDPresenter = menuHUDPresenter.ThrowIfNull();
@@ -35,42 +33,27 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _menuWindowPresenter = menuWindowPresenter.ThrowIfNull();
         }
 
-        public void Enter()
+        public override GameScene Scene => GameScene.Menu;
+
+        public override void Exit()
         {
-            _sceneLoader.SceneLoaded += OnSceneLoaded;
-            _menuWindowPresenter.PlayButtonClicked += _transitionRequest.Request<LevelSelectionState>;
-
-            _audioPlayer.Play(Ambient.Menu);
-            _sceneLoader.Load(GameScene.Menu);
-        }
-
-        public void Exit()
-        {
-            Unsubscribe();
-
+            OnDispose();
             _menuHUDPresenter.StopView();
             _menuWindowPresenter.StopView();
-
         }
 
-        public void Dispose()
+        protected override void OnEnterSuccesses()
         {
-            Unsubscribe();
-        }
-
-        private void OnSceneLoaded()
-        {
-            _sceneLoader.SceneLoaded -= OnSceneLoaded;
-
+            _audioPlayer.Play(Ambient.Menu);
             _menuHUDPresenter.View(_windowProvider.Get<MenuHUD>());
             _menuWindowPresenter.View(_windowProvider.Get<MenuWindow>());
 
             _menuHUDPresenter.HideBackButton();
+            _menuWindowPresenter.PlayButtonClicked += _transitionRequest.Request<LevelSelectionState>;
         }
 
-        private void Unsubscribe()
+        protected override void OnDispose()
         {
-            _sceneLoader.SceneLoaded -= OnSceneLoaded;
             _menuWindowPresenter.PlayButtonClicked -= _transitionRequest.Request<LevelSelectionState>;
         }
     }

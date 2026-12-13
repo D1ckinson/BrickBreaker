@@ -1,6 +1,4 @@
-﻿using System;
-using System.Threading;
-using Assets.Game.Scripts.Core;
+﻿using Assets.Game.Scripts.Core;
 using Assets.Game.Scripts.Enums;
 using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Services;
@@ -8,20 +6,16 @@ using Assets.Game.Scripts.StateMachineLogic.Base;
 using Assets.Game.Scripts.Tools;
 using Assets.Game.Scripts.UI.Presenters;
 using Assets.Game.Scripts.UI.Windows;
-using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Scripting;
 
 namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 {
     [Preserve]
-    public class GameState : IState, IDisposable
+    public class GameState : GameStateBase
     {
-        private readonly CancellationTokenSource _tokenSource = new();
-
         private readonly AudioPlayer _audioPlayer;
         private readonly GameSession _gameSession;
-        private readonly SceneLoader _sceneLoader;
         private readonly EconomySaver _economySaver;
         private readonly ProgressSaver _progressSaver;
         private readonly WindowProvider _windowProvider;
@@ -39,10 +33,10 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             GameHUDPresenter gameHUDPresenter,
             TransitionRequest transitionRequest,
             GamePauseWindowPresenter gamePausePresenter)
+            : base(sceneLoader)
         {
             _audioPlayer = audioPlayer.ThrowIfNull();
             _gameSession = gameSession.ThrowIfNull();
-            _sceneLoader = sceneLoader.ThrowIfNull();
             _economySaver = economySaver.ThrowIfNull();
             _progressSaver = progressSaver.ThrowIfNull();
             _windowProvider = windowProvider.ThrowIfNull();
@@ -51,27 +45,24 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _gamePausePresenter = gamePausePresenter.ThrowIfNull();
         }
 
-        public void Enter()
+        public override GameScene Scene => GameScene.Game;
+
+        public override void Exit()
         {
-            OnEnter().Forget();
+            Time.timeScale = 1f;
+
+            if (_windowProvider.TryGet(out GameOverWindow gameOverWindow))
+            {
+                Unsubscribe(gameOverWindow);
+            }
+
+            Unsubscribe();
+            _gameHUDPresenter.StopView();
+            _gameSession.End();
         }
 
-        public async UniTaskVoid OnEnter()
+        protected override void OnEnterSuccesses()
         {
-            try
-            {
-                await _sceneLoader.LoadAsync(GameScene.Game, _tokenSource.Token);
-            }
-            catch (OperationCanceledException)
-            {
-                return;
-            }
-
-            if (_tokenSource.IsCancellationRequested)
-            {
-                return;
-            }
-
             Unsubscribe();
 
             _gameSession.GameWin += OnGameWin;
@@ -89,21 +80,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _audioPlayer.Play(Ambient.Game);
         }
 
-        public void Exit()
-        {
-            Time.timeScale = 1f;
-
-            if (_windowProvider.TryGet(out GameOverWindow gameOverWindow))
-            {
-                Unsubscribe(gameOverWindow);
-            }
-
-            Unsubscribe();
-            _gameHUDPresenter.StopView();
-            _gameSession.End();
-        }
-
-        public void Dispose()
+        protected override void OnDispose()
         {
             if (_windowProvider.TryGet(out GameOverWindow gameOverWindow))
             {
@@ -116,7 +93,6 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             }
 
             Unsubscribe();
-            _tokenSource.Cancel();
         }
 
         private void OnGameOver(int bricksSmashedCount, int earnedMoney)
@@ -128,7 +104,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             _economySaver.AddMoney(earnedMoney);
 
             gameOverWindow.ExitButton.Subscribe(OnExitButtonClick);
-            gameOverWindow.RestartButton.Subscribe(OnRestartButtonClick);
+            gameOverWindow.RestartButton.Subscribe(Enter);
         }
 
         private void OnGameWin(int bricksSmashedCount, int earnedMoney)
@@ -143,18 +119,13 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
             Unsubscribe(gameWinWindow);
             _economySaver.AddMoney(earnedMoney);
 
-            gameWinWindow.RestartButton.Subscribe(OnRestartButtonClick);
+            gameWinWindow.RestartButton.Subscribe(Enter);
             gameWinWindow.ContinueButton.Subscribe(OnContinueButtonClick);
         }
 
         private void OnExitButtonClick()
         {
             _transitionRequest.Request<MenuState>();
-        }
-
-        private void OnRestartButtonClick()
-        {
-            OnEnter().Forget();
         }
 
         private void OnContinueButtonClick()
@@ -175,13 +146,13 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
         private void Unsubscribe(GameOverWindow gameOverWindow)
         {
+            gameOverWindow.RestartButton.Unsubscribe(Enter);
             gameOverWindow.ExitButton.Unsubscribe(OnExitButtonClick);
-            gameOverWindow.RestartButton.Unsubscribe(OnRestartButtonClick);
         }
 
         private void Unsubscribe(GameWinWindow gameWinWindow)
         {
-            gameWinWindow.RestartButton.Unsubscribe(OnRestartButtonClick);
+            gameWinWindow.RestartButton.Unsubscribe(Enter);
             gameWinWindow.ContinueButton.Unsubscribe(OnContinueButtonClick);
         }
 
